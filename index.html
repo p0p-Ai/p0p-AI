@@ -1674,8 +1674,9 @@ a { color: var(--primary-text); }
   font-size: 11pt;
 }
 .ece-meta-table .ece-val {
-  font-weight: 700;
-  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  color: #16365c;
   font-size: 11pt;
   unicode-bidi: plaintext;
 }
@@ -1803,14 +1804,14 @@ a { color: var(--primary-text); }
   padding: 2px 6px;
 }
 
-/* Page 3 — Terms & Conditions (Matches PDF exact teal column + underlined Arabic) */
+/* Page 3 — Terms & Conditions (Matches PDF exact teal column + underlined Arabic, 20pt) */
 .ece-terms-title {
   text-align: center;
   font-family: 'Times New Roman', Times, serif;
-  font-size: 18pt;
+  font-size: 24pt;
   font-weight: 700;
   color: #16365c;
-  padding: 10px 14px 16px;
+  padding: 12px 14px 16px;
 }
 .ece-terms-table {
   width: 100%;
@@ -1823,27 +1824,29 @@ a { color: var(--primary-text); }
   vertical-align: middle;
 }
 .ece-terms-table .ece-t-lbl {
-  width: 215px;
+  width: 245px;
   background: #4bacc6;
   color: #ffffff;
   font-family: 'Times New Roman', Times, serif;
   font-weight: 700;
-  font-size: 12pt;
+  font-size: 18pt;
   border-right: 1.5px solid #000000;
   text-align: left;
+  line-height: 1.25;
 }
 .ece-terms-table .ece-t-val {
   text-align: center;
   direction: rtl;
   font-family: 'Times New Roman', 'Traditional Arabic', 'Segoe UI', serif;
   font-weight: 700;
-  font-size: 12.5pt;
+  font-size: 20pt;
   color: #000000;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 5px;
+  line-height: 1.35;
 }
 .ece-terms-table tr.ece-t-tall td {
-  padding: 22px 12px;
+  padding: 20px 12px;
 }
 
 .ece-page3-bottom {
@@ -2696,7 +2699,7 @@ a { color: var(--primary-text); }
   <!-- Modal & Toast Roots -->
   <div id="modalRoot"></div>
   <div id="toastContainer" class="toast-container"></div>
-    <!-- p0p App Core (inlined so GitHub Pages always loads design & scripts identically) -->
+      <!-- p0p App Core (inlined so GitHub Pages always loads design & scripts identically) -->
   <script>
 /* === db.js === */
 /* p0p — IndexedDB Persistence & Settings Store */
@@ -5560,7 +5563,7 @@ a { color: var(--primary-text); }
 
       const cv = ws1.getCell(`B${r}`);
       cv.value = val;
-      cv.font = fontTNR(11, true, 'FF000000');
+      cv.font = fontTNR(11, false, 'FF16365C');
       cv.alignment = { horizontal: 'left', vertical: 'middle' };
       for (let c = 2; c <= 9; c++) {
         ws1.getCell(r, c).border = { top: thin, bottom: thin, right: c === 9 ? med : undefined };
@@ -5725,31 +5728,31 @@ a { color: var(--primary-text); }
       pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 1 }
     });
     ws3.views = [{ showGridLines: false }];
-    ws3.columns = [{ width: 32 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 16 }];
-    for (let r = 1; r <= 5; r++) ws3.getRow(r).height = 24;
+    ws3.columns = [{ width: 42 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }];
+    for (let r = 1; r <= 5; r++) ws3.getRow(r).height = 28;
     ws3.addImage(bannerId, { tl: { col: 0, row: 0 }, br: { col: 8, row: 5 } });
 
     ws3.mergeCells('A6:H6');
-    ws3.getRow(6).height = 38;
+    ws3.getRow(6).height = 46;
     ws3.getCell('A6').value = 'Terms & Conditions';
-    ws3.getCell('A6').font = fontTNR(20, true, 'FF16365C');
+    ws3.getCell('A6').font = fontTNR(26, true, 'FF16365C');
     ws3.getCell('A6').alignment = { horizontal: 'center', vertical: 'middle' };
 
     let curR = 8;
     offer.terms.forEach((t) => {
       const isPay = /payment/i.test(t.label || '');
-      ws3.getRow(curR).height = isPay ? 64 : 36;
+      ws3.getRow(curR).height = isPay ? 86 : 54;
       ws3.mergeCells(`B${curR}:H${curR}`);
       const cl = ws3.getCell(`A${curR}`);
       cl.value = t.label;
       cl.fill = tealFill;
-      cl.font = fontTNR(13, true, 'FFFFFFFF');
-      cl.alignment = { horizontal: 'left', vertical: 'middle' };
+      cl.font = fontTNR(20, true, 'FFFFFFFF');
+      cl.alignment = { horizontal: 'left', vertical: 'middle', wrapText: true };
       cl.border = { top: thin, bottom: thin, left: med, right: thin };
 
       const cv = ws3.getCell(`B${curR}`);
       cv.value = t.value;
-      cv.font = fontTNR(14, true, 'FF000000', true);
+      cv.font = fontTNR(20, true, 'FF000000', true);
       cv.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true, readingOrder: 'rtl' };
       for (let c = 2; c <= 8; c++) {
         ws3.getCell(curR, c).border = { top: thin, bottom: thin, right: c === 8 ? med : undefined };
