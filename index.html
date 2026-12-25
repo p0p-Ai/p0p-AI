@@ -1423,6 +1423,392 @@ a { color: var(--primary-text); }
   .table-scroll { overflow: visible !important; border: none !important; }
 }
 
+/* ==========================================================================
+   Commercial Offer Builder (Official 3-Page Electro Cable Egypt Format)
+   ========================================================================== */
+.cat-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 6px;
+  background: var(--surface-2);
+}
+.cat-pick-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 8px 11px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.cat-pick-item:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.cat-pick-item strong {
+  display: inline-block;
+  direction: ltr;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-left: 8px;
+}
+.cat-pick-desc {
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.cat-pick-price {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary-text);
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.term-edit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.offer-totals-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.offer-total-box {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  text-align: center;
+}
+.offer-total-box.grand {
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.offer-total-box span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+.offer-total-box strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--text);
+  direction: ltr;
+  margin-top: 2px;
+}
+.offer-total-box.grand strong { color: var(--primary-text); }
+
+/* 3-Page Official A4 Document Preview */
+.ece-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ece-page {
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+  padding: 0;
+  box-shadow: var(--shadow);
+  direction: ltr;
+  text-align: left;
+  font-family: 'Segoe UI', 'Cairo', Tahoma, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 760px;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.ece-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.ece-banner {
+  background: linear-gradient(125deg, #0b8793 0%, #1ba1b0 58%, #22b2be 100%);
+  color: #ffffff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 3px solid #0f172a;
+}
+.ece-banner-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ece-logo {
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+}
+.ece-company-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1.15;
+}
+.ece-company-sub {
+  font-size: 0.76rem;
+  opacity: 0.92;
+  margin-top: 2px;
+}
+.ece-banner-left {
+  text-align: right;
+  max-width: 340px;
+}
+.ece-tagline {
+  display: inline-block;
+  background: #ffffff;
+  color: #0b8793;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 4px 12px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+.ece-contact {
+  font-size: 0.67rem;
+  line-height: 1.45;
+  opacity: 0.96;
+}
+
+.ece-cover-title {
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.35rem;
+  font-weight: 600;
+  color: #16365c;
+  padding: 28px 18px 22px;
+  border-bottom: 1.5px solid #0f172a;
+  letter-spacing: 0.5px;
+}
+.ece-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.ece-meta-table td {
+  border-bottom: 1.5px solid #0f172a;
+  padding: 8px 12px;
+  font-size: 1rem;
+}
+.ece-meta-table .ece-lbl {
+  width: 130px;
+  border-right: 1.5px solid #0f172a;
+  color: #16365c;
+  font-weight: 700;
+}
+.ece-meta-table .ece-val {
+  font-weight: 700;
+  color: #0f172a;
+  unicode-bidi: plaintext;
+}
+
+.ece-letter {
+  padding: 20px 22px 40px;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #16365c;
+  flex: 1;
+}
+.ece-salutation {
+  font-size: 1.02rem;
+  margin-bottom: 10px;
+}
+.ece-letter p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+  white-space: pre-wrap;
+}
+
+.ece-sigs {
+  display: grid;
+  gap: 16px;
+  padding: 28px 24px 36px;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.ece-sig-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #16365c;
+  margin-bottom: 8px;
+}
+.ece-sig-name {
+  font-size: 0.94rem;
+  color: #16365c;
+  font-weight: 600;
+  unicode-bidi: plaintext;
+}
+
+.ece-table-wrap {
+  padding: 0;
+  flex: 1;
+  overflow-x: auto;
+}
+.ece-price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.ece-price-table th,
+.ece-price-table td {
+  border: 1.2px solid #0f172a;
+  padding: 8px 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+.ece-price-table th {
+  background: #4bacc6;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.ece-price-table tbody tr td {
+  color: #0f172a;
+  font-weight: 600;
+}
+.ece-price-table .ece-total-row td {
+  font-weight: 800;
+  background: #f8fafc;
+}
+.ece-price-table .ece-total-lbl {
+  text-align: center;
+  font-size: 0.9rem;
+}
+.ece-price-table .ece-total-val {
+  direction: ltr;
+  font-size: 0.92rem;
+}
+.ece-price-table .ece-total-row.grand td {
+  background: #e6f7f5;
+  font-size: 0.96rem;
+}
+
+.ece-terms-title {
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #16365c;
+  padding: 18px 14px;
+  border-bottom: 1.5px solid #0f172a;
+}
+.ece-terms-table {
+  width: 100%;
+  border-collapse: collapse;
+  flex: 1;
+}
+.ece-terms-table td {
+  border-bottom: 1.5px solid #0f172a;
+  padding: 13px 14px;
+  vertical-align: middle;
+}
+.ece-terms-table .ece-t-lbl {
+  width: 210px;
+  background: #4bacc6;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-right: 1.5px solid #0f172a;
+  text-align: left;
+}
+.ece-terms-table .ece-t-val {
+  text-align: center;
+  direction: rtl;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #0f172a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ece-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-top: 1.5px solid #0f172a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.8rem;
+  background: #ffffff;
+  margin-top: auto;
+}
+.ece-form-code {
+  border: 1.5px solid #0f172a;
+  padding: 2px 12px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.ece-page-num {
+  color: #334155;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .offer-totals-bar { grid-template-columns: 1fr; }
+  .ece-banner { flex-direction: column; text-align: center; padding: 14px; }
+  .ece-banner-left { text-align: center; max-width: none; }
+  .ece-page { min-height: auto; }
+  .ece-cover-title { font-size: 1.7rem; padding: 18px 12px; }
+  .ece-meta-table .ece-lbl { width: 92px; font-size: 0.88rem; }
+  .ece-terms-table .ece-t-lbl { width: 132px; font-size: 0.82rem; }
+  .ece-terms-table .ece-t-val { font-size: 0.86rem; }
+  .ece-sigs { grid-template-columns: 1fr !important; gap: 18px; padding: 18px 14px 24px; }
+}
+
+@media print {
+  .ece-doc { gap: 0 !important; }
+  .ece-page {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    min-height: 266mm !important;
+    height: auto !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .ece-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .ece-banner, .ece-price-table th, .ece-terms-table .ece-t-lbl {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
 </style>
 
   <!-- Lightweight client-side PDF/Excel engines (cached offline by sw.js after first load) -->
@@ -1448,6 +1834,10 @@ a { color: var(--primary-text); }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span>المكتبة والتقارير</span>
           <span class="nav-badge" id="navLibCount">0</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="offer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>إنشاء عرض سعر</span>
         </button>
         <button type="button" class="nav-item" data-nav="report">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
@@ -1491,6 +1881,9 @@ a { color: var(--primary-text); }
         </div>
       </div>
       <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost btn-icon" data-nav="settings" aria-label="الإعدادات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
         <button type="button" class="btn btn-ghost btn-icon" id="themeToggleMob" aria-label="تغيير المظهر"></button>
       </div>
     </header>
@@ -1620,6 +2013,198 @@ a { color: var(--primary-text); }
               <p>أضف تقارير PDF أو Excel من الأعلى لتحفظها وتسترجعها وتعمل منها تقارير شاملة في أي وقت.</p>
             </div>
           </div>
+        </section>
+
+        <!-- ==================== VIEW: COMMERCIAL OFFER ==================== -->
+        <section class="view" id="view-offer">
+          <div class="page-header no-print">
+            <div>
+              <h2>إنشاء عرض سعر رسمي (Commercial Offer)</h2>
+              <p>عرض سعر احترافي من 3 صفحات مطابق لنموذج Electro Cable Egypt مع لستة الأسعار الرسمية ونسبة الخصم والضريبة.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-sm" id="btnOffManagePrices">لستة الأسعار</button>
+              <button type="button" class="btn btn-sm" id="btnOffCompanyCfg">بيانات الشركة</button>
+              <button type="button" class="btn btn-sm" id="btnOffOpenHistory">السجل</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnOffSaveHistory">حفظ مسودة</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btnOffNew">عرض جديد</button>
+            </div>
+          </div>
+
+          <div class="card no-print">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+              <div class="seg-tabs">
+                <button type="button" class="seg-tab active" data-offer-step="1">1) بيانات العميل والتوقيعات</button>
+                <button type="button" class="seg-tab" data-offer-step="2">2) المقاسات والكميات والخصم</button>
+                <button type="button" class="seg-tab" data-offer-step="3">3) الشروط والأحكام</button>
+              </div>
+            </div>
+
+            <!-- STEP 1: COVER / INFORMATION -->
+            <div id="offerStepPane1">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="offTo">اسم شركة العميل (TO:)</label>
+                  <input type="text" class="input" id="offTo" placeholder="مثال: Madkour">
+                </div>
+                <div class="field">
+                  <label for="offAttention">الموجه له العرض (Attention:)</label>
+                  <input type="text" class="input" id="offAttention" placeholder="مثال: م/محمود عبد العزيز">
+                </div>
+                <div class="field">
+                  <label for="offDate">تاريخ إنشاء العرض (Date)</label>
+                  <input type="date" class="input" id="offDate">
+                </div>
+                <div class="field">
+                  <label for="offRef">الرقم المرجعي للعرض (Ref:)</label>
+                  <input type="text" class="input" id="offRef" placeholder="مثال: MK/99" style="direction:ltr;text-align:left;">
+                </div>
+                <div class="field full">
+                  <label for="offSubject">اسم المشروع / الموضوع (Subject)</label>
+                  <input type="text" class="input" id="offSubject" placeholder="مثال: مشروع توريد كابلات جهد متوسط ومنخفض">
+                </div>
+                <div class="field full">
+                  <label for="offLetter">نص الخطاب الترحيبي (قابل للتعديل)</label>
+                  <textarea class="textarea" id="offLetter" style="min-height:80px;direction:ltr;text-align:left;"></textarea>
+                </div>
+              </div>
+
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+                <h4 style="margin:0 0 10px;font-size:0.94rem;color:var(--primary-text);">أسماء التوقيعات أسفل الصفحة الأولى</h4>
+                <div class="form-grid cols-3">
+                  <div class="field">
+                    <label for="offSalesName">اسم البياع</label>
+                    <input type="text" class="input" id="offSalesName" placeholder="مثال: Mohamed elkady">
+                    <input type="text" class="input" id="offSalesTitle" style="margin-top:4px;font-size:0.8rem;direction:ltr;" value="Account Sales Manager">
+                  </div>
+                  <div class="field">
+                    <label for="offManagerName">مدير المبيعات (اختياري)</label>
+                    <input type="text" class="input" id="offManagerName" placeholder="مثال: Mostafa alanany">
+                    <input type="text" class="input" id="offManagerTitle" style="margin-top:4px;font-size:0.8rem;direction:ltr;" value="Private Sales Manager">
+                  </div>
+                  <div class="field">
+                    <label for="offCommercialName">المدير التجاري</label>
+                    <input type="text" class="input" id="offCommercialName" placeholder="مثال: Haitham Aly">
+                    <input type="text" class="input" id="offCommercialTitle" style="margin-top:4px;font-size:0.8rem;direction:ltr;" value="Commercial manager">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: PRICE & ITEMS -->
+            <div id="offerStepPane2" class="hidden">
+              <div class="form-grid cols-3" style="margin-bottom:12px;">
+                <div class="field">
+                  <label for="offDiscountMode">نوع النسبة</label>
+                  <select class="select" id="offDiscountMode">
+                    <option value="discount">خصم % من سعر اللستة (-)</option>
+                    <option value="markup">زيادة % فوق سعر اللستة (+)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="offGlobalDiscount">النسبة العامة (%)</label>
+                  <div style="display:flex;gap:6px;">
+                    <input type="number" step="any" class="input" id="offGlobalDiscount" value="0" style="direction:ltr;text-align:center;">
+                    <button type="button" class="btn btn-sm btn-primary" id="btnOffApplyDiscount">تطبيق على الكل</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>العملة والضريبة (VAT)</label>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <input type="text" class="input" id="offCurrency" value="L.E" style="width:68px;direction:ltr;text-align:center;">
+                    <label class="check-row" style="white-space:nowrap;"><input type="checkbox" id="offVatEnabled" checked> VAT</label>
+                    <input type="number" step="any" class="input" id="offVatRate" value="14" style="width:64px;direction:ltr;text-align:center;">
+                    <span class="hint">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Catalog Picker -->
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+                <div style="font-size:0.86rem;font-weight:800;margin-bottom:8px;color:var(--primary-text);">اختيار سريع من لستة الأسعار الرسمية</div>
+                <div class="toolbar" style="margin-bottom:8px;">
+                  <select class="select" id="offCatSelect" style="width:auto;min-width:170px;"></select>
+                  <input type="search" class="input" id="offSizeSearch" placeholder="ابحث بالمقاس مثل: 3x240+120 أو 4x25 أو 1x16" style="flex:1;min-width:180px;">
+                  <input type="number" step="any" class="input" id="offQuickQty" value="1000" placeholder="الكمية" style="width:110px;direction:ltr;text-align:center;" title="الكمية الافتراضية عند الإضافة">
+                </div>
+                <div class="cat-pick-list" id="offCatalogPick"></div>
+              </div>
+
+              <!-- Bulk Paste -->
+              <details style="margin-bottom:12px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface-2);">
+                <summary style="cursor:pointer;font-size:0.86rem;font-weight:700;color:var(--text-muted);">لصق سريع لعدة مقاسات وكميات دفعة واحدة (اختياري)</summary>
+                <textarea class="textarea" id="offBulkPaste" style="margin-top:8px;min-height:85px;direction:ltr;text-align:left;" placeholder="مثال (سطر لكل صنف):&#10;3X240+120 AL/XLPE/STA/PVC 79500&#10;4X25 AL/XLPE/STA/PVC 31000&#10;3X70+35 CU/XLPE/PVC 500"></textarea>
+                <div style="margin-top:8px;">
+                  <button type="button" class="btn btn-sm btn-primary" id="btnOffBulkAdd">تحليل وإضافة للعرض</button>
+                </div>
+              </details>
+
+              <!-- Offer Items Editable Table -->
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <strong style="font-size:0.9rem;">بنود العرض (يمكن تعديل أي خانة أو سعر مباشرة)</strong>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-sm btn-indigo" id="btnOffAddManual">+ بند يدوي</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="btnOffClearItems" style="color:var(--danger);">مسح الكل</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="edit-table" style="min-width:860px;">
+                  <thead>
+                    <tr>
+                      <th class="row-idx">#</th>
+                      <th>Size</th>
+                      <th>DESCRIPTION</th>
+                      <th>VOLTAGE</th>
+                      <th>Unit</th>
+                      <th>Qty</th>
+                      <th>سعر اللستة</th>
+                      <th>النسبة %</th>
+                      <th>Unit Price</th>
+                      <th>Total</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="offItemsBody"></tbody>
+                </table>
+              </div>
+
+              <div class="offer-totals-bar">
+                <div class="offer-total-box">
+                  <span>Total excluding VAT</span>
+                  <strong id="offSubTotal">0.00 L.E</strong>
+                </div>
+                <div class="offer-total-box">
+                  <span>VAT (ضريبة القيمة المضافة)</span>
+                  <strong id="offVatTotal">0.00 L.E</strong>
+                </div>
+                <div class="offer-total-box grand">
+                  <span>TOTAL including VAT</span>
+                  <strong id="offGrandTotal">0.00 L.E</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: TERMS & CONDITIONS -->
+            <div id="offerStepPane3" class="hidden">
+              <p class="hint" style="margin:0 0 12px;">عدّل مدة التصنيع، مكان التسليم، نسبة الدفع، الضمان، أو أي بند آخر — وستظهر فوراً في الصفحة رقم 3.</p>
+              <div id="offTermsList"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                <button type="button" class="btn btn-sm btn-primary" id="btnOffAddTerm">+ إضافة بند جديد</button>
+                <button type="button" class="btn btn-sm" id="btnOffResetTerms">استعادة الشروط الافتراضية</button>
+              </div>
+            </div>
+
+            <!-- Export Bar -->
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+              <button type="button" class="btn btn-pdf" id="btnOffDownloadPdf">تحميل PDF (3 صفحات)</button>
+              <button type="button" class="btn btn-primary" id="btnOffPrintPdf">طباعة / حفظ PDF (جودة فائقة)</button>
+              <button type="button" class="btn btn-excel" id="btnOffExportExcel">تصدير Excel (3 أوراق)</button>
+              <button type="button" class="btn btn-indigo" id="btnOffSaveLib">حفظ في مكتبة p0p</button>
+            </div>
+          </div>
+
+          <!-- Official 3-Page Offer Preview -->
+          <div id="offerPreview"></div>
         </section>
 
         <!-- ==================== VIEW 2: COMPOSITE REPORT ==================== -->
@@ -1988,6 +2573,10 @@ a { color: var(--primary-text); }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>المكتبة</span>
       </button>
+      <button type="button" class="bnav-item" data-nav="offer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>عرض سعر</span>
+      </button>
       <button type="button" class="bnav-item" data-nav="report">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
         <span>تقرير</span>
@@ -1999,10 +2588,6 @@ a { color: var(--primary-text); }
       <button type="button" class="bnav-item" data-nav="data">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
         <span>بيانات</span>
-      </button>
-      <button type="button" class="bnav-item" data-nav="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>الإعدادات</span>
       </button>
     </nav>
   </div>
@@ -2028,7 +2613,7 @@ a { color: var(--primary-text); }
     author: '',
     geminiKey: '',
     geminiModel: 'gemini-2.5-flash',
-    tags: ['مبيعات', 'مالية', 'عمليات', 'عملاء', 'موارد بشرية', 'مخزون', 'عام']
+    tags: ['عروض أسعار', 'مبيعات', 'مالية', 'عمليات', 'عملاء', 'موارد بشرية', 'مخزون', 'عام']
   };
 
   let dbPromise = null;
@@ -3713,6 +4298,2784 @@ a { color: var(--primary-text); }
 </style>
 </head>
 <body>${reportInnerHtml}</body>
+</html>`;
+    const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+    downloadBlob(blob, `${safeName}.html`);
+    return { blob, filename: `${safeName}.html` };
+  }
+
+  /** Print / Save as Vector Searchable Arabic PDF using browser engine */
+  function printView(viewId, landscape = false) {
+    let styleEl = document.getElementById('p0pDynamicPrintStyle');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'p0pDynamicPrintStyle';
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = `@media print { @page { size: A4 ${landscape ? 'landscape' : 'portrait'}; margin: 12mm; } }`;
+
+    document.querySelectorAll('.view').forEach((v) => v.classList.remove('print-target'));
+    const target = document.getElementById(viewId);
+    if (target) target.classList.add('print-target');
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => target && target.classList.remove('print-target'), 600);
+    }, 80);
+  }
+
+  /** Direct PDF file download using html2pdf (perfect Arabic shaping via browser canvas) */
+  async function downloadDirectPDF(element, filename, landscape = false) {
+    const safeName = UI().sanitizeFilename(filename, 'p0p-report') + '.pdf';
+    if (!window.html2pdf || !element) {
+      throw new Error('NO_HTML2PDF');
+    }
+    const opt = {
+      margin: [10, 10, 10, 10],
+      filename: safeName,
+      image: { type: 'jpeg', quality: 0.96 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: landscape ? 'landscape' : 'portrait' },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+    const worker = window.html2pdf().set(opt).from(element);
+    const pdfBlob = await worker.outputPdf('blob');
+    downloadBlob(pdfBlob, safeName);
+    const buffer = await pdfBlob.arrayBuffer();
+    return { blob: pdfBlob, buffer, filename: safeName, size: pdfBlob.size };
+  }
+
+  window.P0P.Exporters = {
+    downloadBlob,
+    parsePageRanges,
+    mergePDFs,
+    exportExcelFromTables,
+    exportCompositeReportExcel,
+    buildCompositeReportHTML,
+    buildDataReportHTML,
+    exportStandaloneHTML,
+    printView,
+    downloadDirectPDF
+  };
+})();
+
+
+/* === pricelist.js === */
+/* p0p — Official Cable Price List Catalog (Transcribed from قائمة أسعار الكابلات.pdf) */
+(function () {
+  window.P0P = window.P0P || {};
+
+  const STORAGE_KEY = 'p0p_pricelist_v1';
+
+  const CATEGORIES = [
+    { id: 'all', label: 'كل الفئات' },
+    { id: 'lv_cu_thermo', label: 'نحاس ترمو (LV)' },
+    { id: 'lv_cu_arm', label: 'نحاس مسلح (LV)' },
+    { id: 'lv_al_thermo', label: 'ألومنيوم ترمو (LV)' },
+    { id: 'lv_al_arm', label: 'ألومنيوم مسلح (LV)' },
+    { id: 'cu_stranded', label: 'نحاس مجدول مصمت' },
+    { id: 'cu_flex_cable', label: 'نحاس شعر (كابل)' },
+    { id: 'wire_cu', label: 'أسلاك نحاس (لفة)' },
+    { id: 'wire_al', label: 'أسلاك ألومنيوم' },
+    { id: 'wire_flex', label: 'أسلاك شعر (لفة)' },
+    { id: 'control', label: 'كنترول شعر' },
+    { id: 'fire', label: 'إنذار حريق' },
+    { id: 'tel', label: 'تليفون ترمو 0.6' },
+    { id: 'mv', label: 'ضغط متوسط (MV)' }
+  ];
+
+  // Build clean default catalog matching the PDF price list exactly
+  function buildDefaultCatalog() {
+    const items = [];
+    const add = (cat, size, description, voltage, unit, price, notes = '') => {
+      items.push({
+        id: `${cat}_${size}_${description}`.replace(/[^a-zA-Z0-9+_.-]/g, '_'),
+        cat,
+        size,
+        description,
+        voltage,
+        unit,
+        price: price === null || price === undefined ? null : Number(price),
+        notes
+      });
+    };
+
+    // 1. Low Voltage Power Cables (0.6/1 K.V, Mt)
+    const lv = [
+      ['4X4', 172, 203, null, null],
+      ['4X6', 249, 283, null, null],
+      ['4X10', 383, 420, null, null],
+      ['4X16', 593, 638, 160, 199],
+      ['4X25', 939, 966, 229, 274],
+      ['4X35', 1292, 1320, 284, 341],
+      ['3X35+16', 1292, 1320, 284, 341],
+      ['3X50+25', 1529, 1561, 332, 382],
+      ['3X70+35', 2221, 2262, 451, 525],
+      ['3X95+50', 3057, 3116, 584, 685],
+      ['3X120+70', 3918, 3977, 654, 767],
+      ['3X150+70', 4677, 4748, 783, 917],
+      ['3X185+95', 5946, 6031, 979, 1122],
+      ['3X240+120', 7740, 7830, 1233, 1410],
+      ['3X300+150', 9685, 9780, 1529, 1713]
+    ];
+    lv.forEach(([s, ct, ca, at, aa]) => {
+      if (ct !== null) add('lv_cu_thermo', s, 'CU/XLPE/PVC', '0.6/1 K.V', 'Mt', ct);
+      if (ca !== null) add('lv_cu_arm', s, 'CU/XLPE/STA/PVC', '0.6/1 K.V', 'Mt', ca);
+      if (at !== null) add('lv_al_thermo', s, 'AL/XLPE/PVC', '0.6/1 K.V', 'Mt', at);
+      if (aa !== null) add('lv_al_arm', s, 'AL/XLPE/STA/PVC', '0.6/1 K.V', 'Mt', aa);
+    });
+
+    // 2. Stranded & Flexible Copper Multi-core Cables (0.6/1 K.V, Mt)
+    const multi = [
+      ['2X1', 30, 32], ['3X1', 41, 42], ['4X1', null, 55],
+      ['2X1.5', 44, 45], ['3X1.5', 59, 61], ['4X1.5', 74, 78],
+      ['2X2', 54, 58], ['3X2', null, 81], ['4X2', 95, 101],
+      ['2X2.5', 64, 69], ['3X2.5', 87, 96], ['4X2.5', 111, 122],
+      ['2X3', 75, 79], ['3X3', 103, 111], ['4X3', 132, 144],
+      ['2X4', null, 106], ['3X4', 132, 144], ['4X4', 172, 190],
+      ['2X6', 138, 148], ['3X6', 193, 210], ['4X6', 249, 275],
+      ['2X10', 205, 241], ['3X10', 291, 344], ['4X10', 383, 447],
+      ['2X16', 313, 345], ['3X16', 454, 527], ['4X16', 593, 688],
+      ['4X25', 939, 1111], ['4X35', 1292, 1550]
+    ];
+    multi.forEach(([s, str, flx]) => {
+      if (str !== null) add('cu_stranded', s, 'CU/XLPE/PVC', '0.6/1 K.V', 'Mt', str);
+      if (flx !== null) add('cu_flex_cable', s, 'CU/XLPE/PVC (FLEX)', '0.6/1 K.V', 'Mt', flx);
+    });
+
+    // 3. Single Core Copper Wires (450/750 V)
+    const wireCuRoll = [
+      ['1X1', 932], ['1X1.5', 1352], ['1X2', 1798], ['1X2.5', 2190],
+      ['1X3', 2619], ['1X4', 3402], ['1X6', 5122], ['1X10', 8415], ['1X16', 13469]
+    ];
+    wireCuRoll.forEach(([s, p]) => add('wire_cu', s, 'CU/PVC', '450/750 V', 'Roll 100m', p, 'لفة 100 متر'));
+
+    const wireCuMt = [
+      ['1X25', 228.88], ['1X35', 316.16], ['1X50', 431.25], ['1X70', 616.81],
+      ['1X95', 854.10], ['1X120', 1076.51], ['1X150', 1335.77], ['1X185', 1667.46],
+      ['1X240', 2171.77], ['1X300', 2723.28], ['1X400', 3517.24], ['1X500', 4563.37], ['1X630', 5828.67]
+    ];
+    wireCuMt.forEach(([s, p]) => add('wire_cu', s, 'CU/PVC', '450/750 V', 'Mt', p));
+
+    // 4. Single Core Aluminum Wires (450/750 V, Mt)
+    const wireAl = [
+      ['1X16', 32], ['1X25', 47], ['1X35', 61], ['1X50', 84],
+      ['1X70', 112], ['1X95', 150], ['1X120', 168], ['1X150', 208],
+      ['1X185', 259], ['1X240', 331], ['1X300', 414], ['1X400', 523]
+    ];
+    wireAl.forEach(([s, p]) => add('wire_al', s, 'AL/PVC', '450/750 V', 'Mt', p));
+
+    // 5. Flexible Single Core Wires (450/750 V, Roll 100m)
+    const wireFlex = [
+      ['1X1', 1061], ['1X1.5', 1507], ['1X2', 1972], ['1X2.5', 2466],
+      ['1X3', 3893], ['1X4', 3811], ['1X6', 5633], ['1X10', 9971],
+      ['1X16', 15705], ['1X25', 26638], ['1X35', 37435], ['1X50', 52888],
+      ['1X70', 74288], ['1X95', 97112], ['1X120', 124073], ['1X150', 157306]
+    ];
+    wireFlex.forEach(([s, p]) => add('wire_flex', s, 'CU/PVC (FLEX)', '450/750 V', 'Roll 100m', p, 'لفة 100 متر'));
+
+    // 6. Control Flexible Copper Cables (Mt)
+    const control = [
+      ['5X1', 76.38], ['7X1', 99.18], ['12X1', 166.44],
+      ['5X1.5', 109.44], ['7X1.5', 144.78], ['12X1.5', 242.82]
+    ];
+    control.forEach(([s, p]) => add('control', s, 'CONTROL CU/PVC (FLEX)', '300/500 V', 'Mt', p));
+
+    // 7. Fire Alarm Cables (Mt)
+    const fire = [
+      ['2X1', 39.90, 49.02],
+      ['2X1.5', 55.86, 66.12],
+      ['2X2', 71.82, 80.94],
+      ['2X2.5', 85.50, 94.62]
+    ];
+    fire.forEach(([s, un, sh]) => {
+      add('fire', s, 'FIRE ALARM (UNSHIELDED)', '300/500 V', 'Mt', un, 'بدون شيلد');
+      add('fire', s, 'FIRE ALARM (SHIELDED)', '300/500 V', 'Mt', sh, 'شيلد');
+    });
+
+    // 8. Telephone Thermo Cables 0.6mm (Mt)
+    const tel = [
+      ['3X0.6', 26.58], ['4X0.6', 39.15], ['5X0.6', 42.38], ['10X0.6', 88.54],
+      ['15X0.6', 137.62], ['20X0.6', 173.17], ['25X0.6', 213.21], ['30X0.6', 252.69],
+      ['40X0.6', 336.42], ['50X0.6', 427.31], ['60X0.6', null], ['100X0.6', 829.09],
+      ['150X0.6', 1246.98], ['200X0.6', 1628.65], ['250X0.6', 1901.89]
+    ];
+    tel.forEach(([s, p]) => add('tel', s, 'TELEPHONE CU/PE/PVC', '0.6 mm', 'Mt', p));
+
+    // 9. Medium Voltage Cables (prices entered manually or updated in Price List Manager)
+    const mvSizes = ['3X50', '3X70', '3X95', '3X120', '3X150', '3X185', '3X240', '3X300', '3X400'];
+    mvSizes.forEach((s) => {
+      add('mv', s, 'AL/XLPE/STA/PVC', '12/20', 'MT', null, 'أدخل السعر يدوياً أو من مدير اللستة');
+      add('mv', s, 'AL/XLPE/STA/PVC', '18/30', 'MT', null, 'أدخل السعر يدوياً أو من مدير اللستة');
+      add('mv', s, 'CU/XLPE/STA/PVC', '12/20', 'MT', null, 'أدخل السعر يدوياً أو من مدير اللستة');
+      add('mv', s, 'CU/XLPE/STA/PVC', '18/30', 'MT', null, 'أدخل السعر يدوياً أو من مدير اللستة');
+    });
+
+    return items;
+  }
+
+  function loadCatalog() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch {}
+    return buildDefaultCatalog();
+  }
+
+  function saveCatalog(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    return items;
+  }
+
+  function resetCatalog() {
+    localStorage.removeItem(STORAGE_KEY);
+    return buildDefaultCatalog();
+  }
+
+  function normalizeSizeKey(s) {
+    return String(s || '')
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[×*✕]/g, 'X')
+      .replace(/\s+/g, '')
+      .toUpperCase();
+  }
+
+  function searchCatalog(items, query = '', cat = 'all') {
+    const q = normalizeSizeKey(query);
+    const qText = String(query || '').trim().toLowerCase();
+    return items.filter((it) => {
+      if (cat && cat !== 'all' && it.cat !== cat) return false;
+      if (!qText) return true;
+      const sKey = normalizeSizeKey(it.size);
+      const hay = `${it.size} ${it.description} ${it.voltage} ${it.notes || ''}`.toLowerCase();
+      return sKey.includes(q) || hay.includes(qText);
+    });
+  }
+
+  /** Try to match a free-text line (e.g. "3x240+120 AL/XLPE/STA/PVC 18/30 15200") to a catalog item */
+  function matchLineToCatalog(items, line) {
+    const norm = String(line || '')
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[×*✕]/g, 'X')
+      .trim();
+    if (!norm) return null;
+
+    // Extract size pattern like 3X240+120, 4X25, 2X1.5, 1X16
+    const sizeMatch = norm.match(/\b(\d+\s*[Xx]\s*\d+(?:\.\d+)?(?:\s*\+\s*\d+(?:\.\d+)?)?)\b/);
+    const qtyCandidates = norm.replace(sizeMatch ? sizeMatch[0] : '', ' ')
+      .replace(/0\.6\/1|12\/20|18\/30|450\/750|300\/500/g, ' ')
+      .match(/\d+(?:[.,]\d+)?/g);
+    const qty = qtyCandidates ? Number(qtyCandidates[qtyCandidates.length - 1].replace(/,/g, '')) : 1000;
+
+    if (!sizeMatch) return { size: norm.slice(0, 24), qty: Number.isFinite(qty) && qty > 0 ? qty : 1000, item: null };
+    const sizeKey = normalizeSizeKey(sizeMatch[1]);
+    const upper = norm.toUpperCase();
+
+    const candidates = items.filter((it) => normalizeSizeKey(it.size) === sizeKey);
+    if (!candidates.length) {
+      return { size: sizeKey, qty: Number.isFinite(qty) && qty > 0 ? qty : 1000, item: null };
+    }
+
+    // Score candidates by description / voltage / Arabic hints
+    let best = candidates[0];
+    let bestScore = -1;
+    for (const c of candidates) {
+      let sc = c.price !== null ? 2 : 0;
+      const descU = c.description.toUpperCase();
+      if (upper.includes(descU)) sc += 10;
+      if (upper.includes(c.voltage.toUpperCase())) sc += 8;
+      if ((upper.includes('AL') || /الوم|ألوم|ألمن/.test(norm)) && descU.startsWith('AL')) sc += 6;
+      if ((upper.includes('CU') || /نحاس/.test(norm)) && descU.startsWith('CU')) sc += 6;
+      if ((upper.includes('STA') || /مسلح/.test(norm)) && descU.includes('STA')) sc += 5;
+      if ((/ترمو/.test(norm) || (upper.includes('XLPE/PVC') && !upper.includes('STA'))) && !descU.includes('STA') && descU.includes('XLPE/PVC')) sc += 4;
+      if ((upper.includes('FLEX') || /شعر/.test(norm)) && descU.includes('FLEX')) sc += 5;
+      if ((upper.includes('SHIELD') || /شيلد/.test(norm)) && descU.includes('SHIELDED')) sc += 5;
+      if ((upper.includes('UNSHIELD') || /بدون/.test(norm)) && descU.includes('UNSHIELDED')) sc += 5;
+      if (upper.includes('18/30') && c.voltage.includes('18/30')) sc += 9;
+      if (upper.includes('12/20') && c.voltage.includes('12/20')) sc += 9;
+      if (sc > bestScore) { bestScore = sc; best = c; }
+    }
+
+    return { size: best.size, qty: Number.isFinite(qty) && qty > 0 ? qty : 1000, item: best };
+  }
+
+  window.P0P.PriceList = {
+    CATEGORIES,
+    buildDefaultCatalog,
+    loadCatalog,
+    saveCatalog,
+    resetCatalog,
+    normalizeSizeKey,
+    searchCatalog,
+    matchLineToCatalog
+  };
+})();
+
+
+/* === offer.js === */
+/* p0p — Commercial Offer Builder (Exact 3-Page Electro Cable Egypt Format CR.F-08-02-02) */
+(function () {
+  window.P0P = window.P0P || {};
+  const UI = () => window.P0P.UI;
+  const PL = () => window.P0P.PriceList;
+  const EXP = () => window.P0P.Exporters;
+
+  const DRAFT_KEY = 'p0p_offer_draft_v1';
+  const HISTORY_KEY = 'p0p_offer_history_v1';
+  const COMPANY_KEY = 'p0p_offer_company_v1';
+
+  const DEFAULT_COMPANY = {
+    name: 'Electro Cable Egypt',
+    subtitle: 'Member of Pioneers Holding',
+    tagline: '60 Years Of Perfection',
+    address: 'Mostorod Industrial Zone 4.6 Km, 6th October Road (Ismailia Canal Road) Qalubia Governorate, EGYPT',
+    fax: '(+2) 02 4220 21 03',
+    hotline: '16406',
+    email: 'ece@ececables.com',
+    website: 'www.ececables.com',
+    formCode: 'CR.F-08-02-02',
+    letter: 'We would like to thank you for your interest in our product range, We have the pleasure to enclose herewith our commercial offer for your pre-mentioned RFQ. If you have any questions or clarifications do not hesitate to contact me straight away.'
+  };
+
+  const DEFAULT_TERMS = [
+    { label: '1- Delivery Period', value: 'يتم الاتفاق على جدول زمني لاحقاً عند التعاقد' },
+    { label: '2- Delivery Place', value: 'التسليم مخازننا' },
+    { label: '3- Payment', value: '50% دفعة مقدمة & 50% عند الاستلام' },
+    { label: '4- Warranty', value: 'الضمان 12 شهر من الاستلام' },
+    { label: '5- Validity', value: '48 ساعة' },
+    { label: '6- Lengths', value: 'الأطوال + أو - 5%' },
+    { label: '7- Min Order Qty.', value: 'أقل كمية للتصنيع 1000 متر' },
+    { label: '8- Packing', value: 'التوريد بكر خشب ولفات' }
+  ];
+
+  let catalog = [];
+  let company = {};
+  let offer = null;
+  let activeStep = 1;
+
+  function $(id) { return document.getElementById(id); }
+
+  function formatMoney(n) {
+    const num = Number(n);
+    if (!Number.isFinite(num)) return '0.00';
+    return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function formatDateDDMMYYYY(iso) {
+    if (!iso) return '';
+    const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+    return iso;
+  }
+
+  function loadCompany() {
+    try {
+      const raw = localStorage.getItem(COMPANY_KEY);
+      if (raw) return { ...DEFAULT_COMPANY, ...JSON.parse(raw) };
+    } catch {}
+    return { ...DEFAULT_COMPANY };
+  }
+
+  function saveCompany() {
+    localStorage.setItem(COMPANY_KEY, JSON.stringify(company));
+  }
+
+  function defaultOffer() {
+    return {
+      to: '',
+      attention: '',
+      date: UI().todayISO(),
+      subject: '',
+      ref: '',
+      letter: company.letter || DEFAULT_COMPANY.letter,
+      salesName: '',
+      salesTitle: 'Account Sales Manager',
+      managerName: '',
+      managerTitle: 'Private Sales Manager',
+      commercialName: '',
+      commercialTitle: 'Commercial manager',
+      globalDiscount: 0,
+      discountMode: 'discount', // 'discount' (%) or 'markup' (+%)
+      vatEnabled: true,
+      vatRate: 14,
+      currency: 'L.E',
+      items: [],
+      terms: DEFAULT_TERMS.map((t) => ({ ...t }))
+    };
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            ...defaultOffer(),
+            ...parsed,
+            items: Array.isArray(parsed.items) ? parsed.items : [],
+            terms: Array.isArray(parsed.terms) && parsed.terms.length ? parsed.terms : DEFAULT_TERMS.map((t) => ({ ...t }))
+          };
+        }
+      }
+    } catch {}
+    return defaultOffer();
+  }
+
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(offer)); } catch {}
+  }
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch { return []; }
+  }
+
+  function saveOfferToHistory() {
+    const list = loadHistory();
+    const entry = {
+      id: 'off_' + Date.now().toString(36),
+      savedAt: new Date().toISOString(),
+      title: `${offer.to || 'عميل'} — ${offer.ref || offer.date}`,
+      data: JSON.parse(JSON.stringify(offer))
+    };
+    list.unshift(entry);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 25)));
+    UI().toast('تم حفظ العرض في سجل العروض!');
+  }
+
+  function calcUnitPrice(item) {
+    if (item.manualUnitPrice !== null && item.manualUnitPrice !== undefined && item.manualUnitPrice !== '') {
+      const mp = Number(item.manualUnitPrice);
+      if (Number.isFinite(mp)) return mp;
+    }
+    const base = Number(item.listPrice) || 0;
+    const pct = Number(item.discount ?? offer.globalDiscount) || 0;
+    if (offer.discountMode === 'markup') return Number((base * (1 + pct / 100)).toFixed(2));
+    return Number((base * (1 - pct / 100)).toFixed(2));
+  }
+
+  function calcTotals() {
+    const subtotal = offer.items.reduce((sum, it) => {
+      const up = calcUnitPrice(it);
+      const q = Number(it.qty) || 0;
+      return sum + up * q;
+    }, 0);
+    const vat = offer.vatEnabled ? subtotal * ((Number(offer.vatRate) || 14) / 100) : 0;
+    return { subtotal, vat, total: subtotal + vat };
+  }
+
+  /* ---------------- Branded Vector Header SVG (100% offline, razor-sharp) ---------------- */
+  function buildHeaderHTML() {
+    const esc = UI().escapeHtml;
+    return `
+      <div class="ece-banner">
+        <div class="ece-banner-right">
+          <svg class="ece-logo" viewBox="0 0 88 88" aria-hidden="true">
+            <circle cx="44" cy="44" r="40" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="44" cy="44" r="33" fill="#475569"/>
+            <ellipse cx="29" cy="36" rx="11" ry="13" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+            <text x="29" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">E</text>
+            <ellipse cx="59" cy="36" rx="11" ry="13" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+            <text x="59" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">E</text>
+            <ellipse cx="44" cy="57" rx="12" ry="13" fill="#334155" stroke="#fff" stroke-width="2"/>
+            <text x="44" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">C</text>
+          </svg>
+          <div>
+            <div class="ece-company-name">${esc(company.name)}</div>
+            <div class="ece-company-sub">${esc(company.subtitle)}</div>
+          </div>
+        </div>
+        <div class="ece-banner-left">
+          <div class="ece-tagline">${esc(company.tagline)}</div>
+          <div class="ece-contact">
+            <div>${esc(company.address)}</div>
+            <div>
+              <span>F: ${esc(company.fax)}</span> &nbsp;|&nbsp;
+              <span>E: ${esc(company.email)}</span>
+            </div>
+            <div>
+              <strong>Hot line: ${esc(company.hotline)}</strong> &nbsp;|&nbsp;
+              <span>${esc(company.website)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildFooterHTML(pageNum) {
+    const esc = UI().escapeHtml;
+    return `
+      <div class="ece-footer">
+        <span class="ece-form-code">${esc(company.formCode || 'CR.F-08-02-02')}</span>
+        <span class="ece-page-num">Page ${pageNum} of 3</span>
+      </div>
+    `;
+  }
+
+  /* ---------------- Official 3-Page Offer HTML Preview ---------------- */
+  function buildOfferDocumentHTML() {
+    const esc = UI().escapeHtml;
+    const { subtotal, total } = calcTotals();
+    const cur = esc(offer.currency || 'L.E');
+    const dateStr = formatDateDDMMYYYY(offer.date);
+
+    const sigs = [];
+    if (offer.salesName || offer.salesTitle) {
+      sigs.push({ title: offer.salesTitle || 'Account Sales Manager', name: offer.salesName || '—' });
+    }
+    if (offer.managerName && offer.managerName.trim()) {
+      sigs.push({ title: offer.managerTitle || 'Private Sales Manager', name: offer.managerName.trim() });
+    }
+    if (offer.commercialName || offer.commercialTitle) {
+      sigs.push({ title: offer.commercialTitle || 'Commercial manager', name: offer.commercialName || '—' });
+    }
+
+    const page1 = `
+      <div class="ece-page">
+        ${buildHeaderHTML()}
+        <div class="ece-cover-title">Commercial Offer</div>
+        <table class="ece-meta-table">
+          <tbody>
+            <tr><td class="ece-lbl">TO:</td><td class="ece-val">${esc(offer.to)}</td></tr>
+            <tr><td class="ece-lbl">Attention:</td><td class="ece-val">${esc(offer.attention)}</td></tr>
+            <tr><td class="ece-lbl">Date</td><td class="ece-val">${esc(dateStr)}</td></tr>
+            <tr><td class="ece-lbl">Subject</td><td class="ece-val">${esc(offer.subject)}</td></tr>
+            <tr><td class="ece-lbl">Ref:</td><td class="ece-val">${esc(offer.ref)}</td></tr>
+          </tbody>
+        </table>
+        <div class="ece-letter">
+          <div class="ece-salutation">Dear Sir,</div>
+          <p>${esc(offer.letter || DEFAULT_COMPANY.letter)}</p>
+        </div>
+        <div class="ece-sigs" style="grid-template-columns:repeat(${Math.max(1, sigs.length)},1fr);">
+          ${sigs.map((s) => `
+            <div class="ece-sig">
+              <div class="ece-sig-title">${esc(s.title)}</div>
+              <div class="ece-sig-name">${esc(s.name)}</div>
+            </div>
+          `).join('')}
+        </div>
+        ${buildFooterHTML(1)}
+      </div>
+    `;
+
+    const page2 = `
+      <div class="ece-page">
+        ${buildHeaderHTML()}
+        <div class="ece-table-wrap">
+          <table class="ece-price-table">
+            <thead>
+              <tr>
+                <th style="width:40px;">No.</th>
+                <th style="width:105px;">Size</th>
+                <th>DESCRIPTION</th>
+                <th style="width:92px;">VOLTAGE</th>
+                <th style="width:66px;">Unit</th>
+                <th style="width:76px;">Qty</th>
+                <th style="width:105px;">Unit Price / ${cur}</th>
+                <th style="width:118px;">Total / ${cur}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${offer.items.length ? offer.items.map((it, i) => {
+                const up = calcUnitPrice(it);
+                const qty = Number(it.qty) || 0;
+                const lineTotal = up * qty;
+                return `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${esc(it.size)}</strong></td>
+                    <td>${esc(it.description)}</td>
+                    <td>${esc(it.voltage)}</td>
+                    <td>${esc(it.unit || 'Mt')}</td>
+                    <td>${qty.toLocaleString('en-US')}</td>
+                    <td>${formatMoney(up)}</td>
+                    <td>${formatMoney(lineTotal)}</td>
+                  </tr>
+                `;
+              }).join('') : `<tr><td colspan="8" style="padding:28px;color:#64748b;">أضف المقاسات والكميات من الخطوة رقم 2 لعرض جدول الأسعار هنا</td></tr>`}
+              <tr class="ece-total-row">
+                <td></td>
+                <td colspan="6" class="ece-total-lbl">Total excluding VAT</td>
+                <td class="ece-total-val">${formatMoney(subtotal)}</td>
+              </tr>
+              ${offer.vatEnabled ? `
+                <tr class="ece-total-row grand">
+                  <td></td>
+                  <td colspan="6" class="ece-total-lbl">TOTAL including vat (${esc(offer.vatRate)}%)</td>
+                  <td class="ece-total-val">${formatMoney(total)}</td>
+                </tr>
+              ` : ''}
+            </tbody>
+          </table>
+        </div>
+        ${buildFooterHTML(2)}
+      </div>
+    `;
+
+    const page3 = `
+      <div class="ece-page">
+        ${buildHeaderHTML()}
+        <div class="ece-terms-title">Terms &amp; Conditions</div>
+        <table class="ece-terms-table">
+          <tbody>
+            ${offer.terms.map((t) => `
+              <tr>
+                <td class="ece-t-lbl">${esc(t.label)}</td>
+                <td class="ece-t-val">${esc(t.value)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        ${buildFooterHTML(3)}
+      </div>
+    `;
+
+    return `<div class="ece-doc">${page1}${page2}${page3}</div>`;
+  }
+
+  /* ---------------- UI Sync & Rendering ---------------- */
+  function setStep(step) {
+    activeStep = step;
+    document.querySelectorAll('[data-offer-step]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.offerStep) === step);
+    });
+    for (let i = 1; i <= 3; i++) {
+      $(`offerStepPane${i}`)?.classList.toggle('hidden', i !== step);
+    }
+  }
+
+  function syncFormInputs() {
+    const map = {
+      offTo: 'to', offAttention: 'attention', offDate: 'date', offSubject: 'subject', offRef: 'ref',
+      offLetter: 'letter', offSalesName: 'salesName', offSalesTitle: 'salesTitle',
+      offManagerName: 'managerName', offManagerTitle: 'managerTitle',
+      offCommercialName: 'commercialName', offCommercialTitle: 'commercialTitle',
+      offGlobalDiscount: 'globalDiscount', offDiscountMode: 'discountMode',
+      offVatRate: 'vatRate', offCurrency: 'currency'
+    };
+    Object.entries(map).forEach(([id, key]) => {
+      const el = $(id);
+      if (el) el.value = offer[key] ?? '';
+    });
+    if ($('offVatEnabled')) $('offVatEnabled').checked = Boolean(offer.vatEnabled);
+  }
+
+  function renderCatalogDropdown() {
+    const catSel = $('offCatSelect');
+    if (catSel && !catSel.options.length) {
+      catSel.innerHTML = PL().CATEGORIES.map((c) => `<option value="${c.id}">${UI().escapeHtml(c.label)}</option>`).join('');
+    }
+    const cat = catSel?.value || 'all';
+    const q = $('offSizeSearch')?.value || '';
+    const matches = PL().searchCatalog(catalog, q, cat).slice(0, 80);
+    const listEl = $('offCatalogPick');
+    if (!listEl) return;
+    if (!matches.length) {
+      listEl.innerHTML = `<div style="padding:10px;text-align:center;font-size:0.82rem;color:var(--text-soft);">لا توجد مقاسات مطابقة — يمكنك الإضافة يدوياً بالزر أدناه.</div>`;
+      return;
+    }
+    listEl.innerHTML = matches.map((m) => `
+      <button type="button" class="cat-pick-item" data-pick-id="${UI().escapeHtml(m.id)}">
+        <div style="text-align:right;">
+          <strong>${UI().escapeHtml(m.size)}</strong>
+          <span class="cat-pick-desc">${UI().escapeHtml(m.description)} • ${UI().escapeHtml(m.voltage)}${m.notes ? ` • ${UI().escapeHtml(m.notes)}` : ''}</span>
+        </div>
+        <span class="cat-pick-price">${m.price !== null ? formatMoney(m.price) + ' ' + UI().escapeHtml(m.unit) : 'سعر يدوي'}</span>
+      </button>
+    `).join('');
+  }
+
+  function renderItemsTable() {
+    const tbody = $('offItemsBody');
+    if (!tbody) return;
+    if (!offer.items.length) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:18px;color:var(--text-soft);">لم تُضف أي بنود بعد. اختر من لستة الأسعار أو استخدم الإدخال السريع أو "+ بند يدوي".</td></tr>`;
+    } else {
+      tbody.innerHTML = offer.items.map((it, idx) => {
+        const up = calcUnitPrice(it);
+        const total = up * (Number(it.qty) || 0);
+        const discVal = it.discount ?? offer.globalDiscount ?? 0;
+        return `
+          <tr data-item-idx="${idx}">
+            <td class="row-idx">${idx + 1}</td>
+            <td><input type="text" data-k="size" value="${UI().escapeHtml(it.size)}" style="min-width:84px;direction:ltr;text-align:center;font-weight:700;"></td>
+            <td><input type="text" data-k="description" value="${UI().escapeHtml(it.description)}" style="min-width:130px;direction:ltr;text-align:center;"></td>
+            <td><input type="text" data-k="voltage" value="${UI().escapeHtml(it.voltage)}" style="min-width:74px;direction:ltr;text-align:center;"></td>
+            <td><input type="text" data-k="unit" value="${UI().escapeHtml(it.unit || 'Mt')}" style="min-width:64px;direction:ltr;text-align:center;"></td>
+            <td><input type="number" step="any" data-k="qty" value="${UI().escapeHtml(it.qty)}" style="min-width:82px;direction:ltr;text-align:center;font-weight:700;"></td>
+            <td><input type="number" step="any" data-k="listPrice" value="${UI().escapeHtml(it.listPrice ?? '')}" placeholder="0" style="min-width:84px;direction:ltr;text-align:center;"></td>
+            <td><input type="number" step="any" data-k="discount" value="${UI().escapeHtml(discVal)}" style="min-width:62px;direction:ltr;text-align:center;"></td>
+            <td><input type="number" step="any" data-k="manualUnitPrice" value="${UI().escapeHtml(it.manualUnitPrice !== null && it.manualUnitPrice !== undefined && it.manualUnitPrice !== '' ? it.manualUnitPrice : up)}" style="min-width:92px;direction:ltr;text-align:center;font-weight:800;color:var(--primary-text);"></td>
+            <td style="text-align:center;font-weight:800;white-space:nowrap;padding:0 8px;direction:ltr;">${formatMoney(total)}</td>
+            <td style="text-align:center;">
+              <button type="button" class="btn btn-ghost btn-icon-sm" data-del-item="${idx}" style="color:var(--danger);width:28px;height:28px;min-height:28px;" title="حذف">${UI().icons.trash}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+    const { subtotal, vat, total } = calcTotals();
+    if ($('offSubTotal')) $('offSubTotal').textContent = formatMoney(subtotal) + ' ' + (offer.currency || 'L.E');
+    if ($('offVatTotal')) $('offVatTotal').textContent = formatMoney(vat) + ' ' + (offer.currency || 'L.E');
+    if ($('offGrandTotal')) $('offGrandTotal').textContent = formatMoney(total) + ' ' + (offer.currency || 'L.E');
+  }
+
+  function renderTermsEditor() {
+    const wrap = $('offTermsList');
+    if (!wrap) return;
+    wrap.innerHTML = offer.terms.map((t, idx) => `
+      <div class="term-edit-row" data-term-idx="${idx}">
+        <input type="text" class="input" data-tk="label" value="${UI().escapeHtml(t.label)}" style="width:180px;direction:ltr;text-align:left;font-weight:700;">
+        <input type="text" class="input" data-tk="value" value="${UI().escapeHtml(t.value)}" style="flex:1;min-width:200px;">
+        <button type="button" class="btn btn-ghost btn-icon-sm" data-del-term="${idx}" style="color:var(--danger);" title="حذف">${UI().icons.trash}</button>
+      </div>
+    `).join('');
+  }
+
+  function renderPreview() {
+    const el = $('offerPreview');
+    if (el) el.innerHTML = buildOfferDocumentHTML();
+  }
+
+  function renderAll() {
+    syncFormInputs();
+    renderCatalogDropdown();
+    renderItemsTable();
+    renderTermsEditor();
+    renderPreview();
+  }
+
+  /* ---------------- Actions ---------------- */
+  function addCatalogItemToOffer(item, qty = null) {
+    const q = qty !== null ? qty : (Number($('offQuickQty')?.value) || 1000);
+    const hasPrice = item.price !== null && item.price !== undefined;
+    offer.items.push({
+      size: item.size,
+      description: item.description,
+      voltage: item.voltage,
+      unit: item.unit || 'Mt',
+      qty: q,
+      listPrice: hasPrice ? Number(item.price) : 0,
+      discount: Number(offer.globalDiscount) || 0,
+      manualUnitPrice: ''
+    });
+    saveDraft();
+    renderItemsTable();
+    renderPreview();
+    UI().toast(`تمت إضافة ${item.size} (${item.description})${hasPrice ? '' : ' — أدخل سعر الوحدة يدوياً'}`);
+  }
+
+  function applyBulkPaste() {
+    const raw = $('offBulkPaste')?.value || '';
+    const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) { UI().toast('اكتب مقاساً واحداً على الأقل.', 'warn'); return; }
+    let added = 0;
+    let manual = 0;
+    lines.forEach((line) => {
+      const m = PL().matchLineToCatalog(catalog, line);
+      if (!m) return;
+      if (m.item) {
+        const hasP = m.item.price !== null && m.item.price !== undefined;
+        offer.items.push({
+          size: m.item.size,
+          description: m.item.description,
+          voltage: m.item.voltage,
+          unit: m.item.unit || 'Mt',
+          qty: m.qty,
+          listPrice: hasP ? Number(m.item.price) : 0,
+          discount: Number(offer.globalDiscount) || 0,
+          manualUnitPrice: ''
+        });
+        if (!hasP) manual++;
+      } else {
+        offer.items.push({
+          size: m.size,
+          description: 'AL/XLPE/STA/PVC',
+          voltage: '0.6/1 K.V',
+          unit: 'Mt',
+          qty: m.qty,
+          listPrice: 0,
+          discount: 0,
+          manualUnitPrice: ''
+        });
+        manual++;
+      }
+      added++;
+    });
+    saveDraft();
+    renderItemsTable();
+    renderPreview();
+    if ($('offBulkPaste')) $('offBulkPaste').value = '';
+    UI().toast(`تمت إضافة ${added} بند${manual ? ` (${manual} يحتاج تحديد السعر يدوياً)` : ''}`);
+  }
+
+  function openPriceListManager() {
+    let filterCat = 'all';
+    let filterQ = '';
+
+    const buildRows = () => {
+      const rows = PL().searchCatalog(catalog, filterQ, filterCat).slice(0, 120);
+      return rows.map((it) => `
+        <tr data-pl-id="${UI().escapeHtml(it.id)}">
+          <td style="direction:ltr;font-weight:700;">${UI().escapeHtml(it.size)}</td>
+          <td style="direction:ltr;font-size:0.78rem;">${UI().escapeHtml(it.description)}</td>
+          <td style="direction:ltr;font-size:0.76rem;">${UI().escapeHtml(it.voltage)}</td>
+          <td style="direction:ltr;font-size:0.76rem;">${UI().escapeHtml(it.unit)}</td>
+          <td><input type="number" step="any" class="input" style="padding:4px 7px;min-width:95px;direction:ltr;text-align:center;" value="${it.price !== null ? it.price : ''}" data-pl-price="${UI().escapeHtml(it.id)}" placeholder="يدوي"></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="text-align:center;padding:12px;">لا توجد نتائج</td></tr>';
+    };
+
+    UI().openModal({
+      title: 'إدارة وتعديل لستة الأسعار الرسمية',
+      wide: true,
+      body: `
+        <div class="toolbar" style="margin-bottom:10px;">
+          <input type="search" class="input" id="plMgrSearch" placeholder="ابحث بالمقاس أو النوع..." style="flex:1;">
+          <select class="select" id="plMgrCat" style="width:auto;min-width:155px;">
+            ${PL().CATEGORIES.map((c) => `<option value="${c.id}">${UI().escapeHtml(c.label)}</option>`).join('')}
+          </select>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;">
+          <input type="text" class="input" id="plNewSize" placeholder="المقاس (مثال: 3X400)" style="width:120px;direction:ltr;">
+          <input type="text" class="input" id="plNewDesc" placeholder="الوصف (مثال: AL/XLPE/STA/PVC)" style="flex:1;min-width:150px;direction:ltr;">
+          <input type="text" class="input" id="plNewVolt" placeholder="الجهد (18/30)" style="width:95px;direction:ltr;">
+          <input type="text" class="input" id="plNewUnit" value="MT" style="width:72px;direction:ltr;">
+          <input type="number" step="any" class="input" id="plNewPrice" placeholder="السعر" style="width:95px;direction:ltr;">
+          <button type="button" class="btn btn-sm btn-primary" id="plAddNewBtn">+ إضافة</button>
+        </div>
+        <div class="table-scroll" style="max-height:360px;">
+          <table class="rpt-table" style="font-size:0.8rem;">
+            <thead><tr><th>Size</th><th>Description</th><th>Voltage</th><th>Unit</th><th>سعر اللستة (L.E)</th></tr></thead>
+            <tbody id="plMgrBody">${buildRows()}</tbody>
+          </table>
+        </div>
+      `,
+      footer: `
+        <button type="button" class="btn btn-danger btn-sm" id="plResetBtn">استعادة اللستة الأصلية</button>
+        <button type="button" class="btn btn-primary" id="plSaveCloseBtn">${UI().icons.save} حفظ وإغلاق</button>
+      `,
+      onOpen: (m) => {
+        const refresh = () => { m.querySelector('#plMgrBody').innerHTML = buildRows(); };
+        m.querySelector('#plMgrSearch').oninput = (e) => { filterQ = e.target.value; refresh(); };
+        m.querySelector('#plMgrCat').onchange = (e) => { filterCat = e.target.value; refresh(); };
+        m.querySelector('#plMgrBody').addEventListener('input', (e) => {
+          const inp = e.target.closest('[data-pl-price]');
+          if (!inp) return;
+          const item = catalog.find((x) => x.id === inp.dataset.plPrice);
+          if (item) item.price = inp.value === '' ? null : Number(inp.value);
+        });
+        m.querySelector('#plAddNewBtn').onclick = () => {
+          const size = m.querySelector('#plNewSize').value.trim();
+          const description = m.querySelector('#plNewDesc').value.trim() || 'AL/XLPE/STA/PVC';
+          const voltage = m.querySelector('#plNewVolt').value.trim() || '0.6/1 K.V';
+          const unit = m.querySelector('#plNewUnit').value.trim() || 'Mt';
+          const pRaw = m.querySelector('#plNewPrice').value;
+          if (!size) { UI().toast('أدخل المقاس أولاً.', 'warn'); return; }
+          catalog.unshift({
+            id: 'custom_' + Date.now().toString(36),
+            cat: voltage.includes('18/30') || voltage.includes('12/20') ? 'mv' : 'lv_cu_thermo',
+            size, description, voltage, unit,
+            price: pRaw === '' ? null : Number(pRaw),
+            notes: 'مضاف يدوياً'
+          });
+          PL().saveCatalog(catalog);
+          m.querySelector('#plNewSize').value = '';
+          m.querySelector('#plNewPrice').value = '';
+          refresh();
+          renderCatalogDropdown();
+          UI().toast('تمت إضافة المقاس إلى اللستة!');
+        };
+        m.querySelector('#plResetBtn').onclick = async () => {
+          const ok = await UI().confirmDialog('استعادة قائمة أسعار الكابلات الأصلية؟', 'استعادة', true);
+          if (!ok) return;
+          catalog = PL().resetCatalog();
+          refresh();
+          renderCatalogDropdown();
+          UI().toast('تمت استعادة اللستة الأصلية');
+        };
+        m.querySelector('#plSaveCloseBtn').onclick = () => {
+          PL().saveCatalog(catalog);
+          renderCatalogDropdown();
+          UI().closeModal();
+          UI().toast('تم حفظ تحديثات لستة الأسعار!');
+        };
+      }
+    });
+  }
+
+  function openCompanySettingsModal() {
+    UI().openModal({
+      title: 'بيانات الشركة وترويسة عرض السعر',
+      body: `
+        <div class="form-grid">
+          <div class="field"><label>اسم الشركة</label><input class="input" id="cmpName" value="${UI().escapeHtml(company.name)}" style="direction:ltr;"></div>
+          <div class="field"><label>الوصف الفرعي</label><input class="input" id="cmpSub" value="${UI().escapeHtml(company.subtitle)}" style="direction:ltr;"></div>
+          <div class="field"><label>الشعار الجانبي</label><input class="input" id="cmpTag" value="${UI().escapeHtml(company.tagline)}" style="direction:ltr;"></div>
+          <div class="field"><label>كود النموذج</label><input class="input" id="cmpCode" value="${UI().escapeHtml(company.formCode)}" style="direction:ltr;"></div>
+          <div class="field full"><label>العنوان</label><input class="input" id="cmpAddr" value="${UI().escapeHtml(company.address)}" style="direction:ltr;"></div>
+          <div class="field"><label>الفاكس</label><input class="input" id="cmpFax" value="${UI().escapeHtml(company.fax)}" style="direction:ltr;"></div>
+          <div class="field"><label>الخط الساخن</label><input class="input" id="cmpHot" value="${UI().escapeHtml(company.hotline)}" style="direction:ltr;"></div>
+          <div class="field"><label>البريد الإلكتروني</label><input class="input" id="cmpEmail" value="${UI().escapeHtml(company.email)}" style="direction:ltr;"></div>
+          <div class="field"><label>الموقع الإلكتروني</label><input class="input" id="cmpWeb" value="${UI().escapeHtml(company.website)}" style="direction:ltr;"></div>
+        </div>
+      `,
+      footer: `
+        <button type="button" class="btn" data-modal-close>إلغاء</button>
+        <button type="button" class="btn btn-primary" id="cmpSaveBtn">${UI().icons.save} حفظ البيانات</button>
+      `,
+      onOpen: (m) => {
+        m.querySelector('#cmpSaveBtn').onclick = () => {
+          company.name = m.querySelector('#cmpName').value.trim() || DEFAULT_COMPANY.name;
+          company.subtitle = m.querySelector('#cmpSub').value.trim();
+          company.tagline = m.querySelector('#cmpTag').value.trim();
+          company.formCode = m.querySelector('#cmpCode').value.trim() || 'CR.F-08-02-02';
+          company.address = m.querySelector('#cmpAddr').value.trim();
+          company.fax = m.querySelector('#cmpFax').value.trim();
+          company.hotline = m.querySelector('#cmpHot').value.trim();
+          company.email = m.querySelector('#cmpEmail').value.trim();
+          company.website = m.querySelector('#cmpWeb').value.trim();
+          saveCompany();
+          renderPreview();
+          UI().closeModal();
+          UI().toast('تم تحديث بيانات الشركة في عرض السعر!');
+        };
+      }
+    });
+  }
+
+  function openOfferHistoryModal() {
+    const hist = loadHistory();
+    if (!hist.length) { UI().toast('لا توجد عروض محفوظة في السجل بعد.', 'warn'); return; }
+    UI().openModal({
+      title: 'سجل عروض الأسعار المحفوظة',
+      body: `
+        <div class="picker-list">
+          ${hist.map((h) => `
+            <div class="picker-item" style="justify-content:space-between;">
+              <div>
+                <div class="picker-item-title">${UI().escapeHtml(h.title)}</div>
+                <div class="picker-item-sub">${UI().formatDateAr(h.savedAt.slice(0, 10))} • ${(h.data?.items || []).length} صنف</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-sm btn-primary" data-load-hist="${h.id}">فتح</button>
+                <button type="button" class="btn btn-sm btn-ghost" data-del-hist="${h.id}" style="color:var(--danger);">${UI().icons.trash}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `,
+      onOpen: (m) => {
+        m.addEventListener('click', (e) => {
+          const loadBtn = e.target.closest('[data-load-hist]');
+          if (loadBtn) {
+            const found = hist.find((x) => x.id === loadBtn.dataset.loadHist);
+            if (found) {
+              offer = { ...defaultOffer(), ...found.data };
+              saveDraft();
+              renderAll();
+              UI().closeModal();
+              UI().toast('تم فتح عرض السعر');
+            }
+          }
+          const delBtn = e.target.closest('[data-del-hist]');
+          if (delBtn) {
+            const next = loadHistory().filter((x) => x.id !== delBtn.dataset.delHist);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+            UI().closeModal();
+            if (next.length) openOfferHistoryModal();
+          }
+        });
+      }
+    });
+  }
+
+  function exportOfferExcel() {
+    const { subtotal, vat, total } = calcTotals();
+    const filename = UI().sanitizeFilename(`Offer-${offer.to || 'Client'}-${offer.ref || offer.date}`, 'p0p-offer');
+    const sheets = [
+      {
+        name: 'InFormation',
+        title: `${company.name} — Commercial Offer`,
+        headers: ['Field', 'Value'],
+        rows: [
+          ['TO:', offer.to],
+          ['Attention:', offer.attention],
+          ['Date', formatDateDDMMYYYY(offer.date)],
+          ['Subject', offer.subject],
+          ['Ref:', offer.ref],
+          ['Message', offer.letter],
+          [offer.salesTitle || 'Account Sales Manager', offer.salesName],
+          [offer.managerTitle || 'Private Sales Manager', offer.managerName],
+          [offer.commercialTitle || 'Commercial manager', offer.commercialName],
+          ['Form Code', company.formCode]
+        ]
+      },
+      {
+        name: 'Price',
+        title: `Price Offer — ${offer.to || ''} (${offer.ref || ''})`,
+        headers: ['No.', 'Size', 'DESCRIPTION', 'VOLTAGE', 'Unit', 'Qty', `Unit Price / ${offer.currency}`, `Total / ${offer.currency}`, 'List Price', 'Discount %'],
+        rows: [
+          ...offer.items.map((it, i) => {
+            const up = calcUnitPrice(it);
+            const qty = Number(it.qty) || 0;
+            return [i + 1, it.size, it.description, it.voltage, it.unit || 'Mt', qty, up, Number((up * qty).toFixed(2)), it.listPrice || 0, it.discount ?? offer.globalDiscount ?? 0];
+          }),
+          ['', '', '', '', '', '', 'Total excluding VAT', Number(subtotal.toFixed(2)), '', ''],
+          ...(offer.vatEnabled ? [
+            ['', '', '', '', '', '', `VAT (${offer.vatRate}%)`, Number(vat.toFixed(2)), '', ''],
+            ['', '', '', '', '', '', 'TOTAL including vat', Number(total.toFixed(2)), '', '']
+          ] : [])
+        ]
+      },
+      {
+        name: 'Terms & Conditions',
+        title: 'Terms & Conditions',
+        headers: ['Term', 'Details'],
+        rows: offer.terms.map((t) => [t.label, t.value])
+      }
+    ];
+    const res = EXP().exportExcelFromTables({ filename, sheets });
+    UI().toast(res.fallback ? 'تم التصدير كملف CSV متوافق مع Excel!' : `تم تحميل ${res.filename} بنجاح!`);
+  }
+
+  async function downloadOfferPDF() {
+    const docEl = $('offerPreview')?.querySelector('.ece-doc');
+    if (!docEl) return;
+    const fname = UI().sanitizeFilename(`Offer-${offer.to || 'Client'}-${offer.ref || offer.date}`, 'p0p-offer');
+    try {
+      UI().toast('جاري تجهيز عرض السعر (3 صفحات PDF)...');
+      await EXP().downloadDirectPDF(docEl, fname, false);
+      UI().toast('تم تحميل ملف PDF (3 صفحات) بنجاح!');
+    } catch (err) {
+      if (err.message === 'NO_HTML2PDF') {
+        UI().toast('تم فتح الطباعة / الحفظ كـ PDF بجودة فائقة (3 صفحات)!', 'warn', 4000);
+        EXP().printView('view-offer', false);
+      } else {
+        UI().toast('تعذّر التصدير المباشر: ' + err.message, 'error');
+      }
+    }
+  }
+
+  function printOfferPDF() {
+    renderPreview();
+    EXP().printView('view-offer', false);
+  }
+
+  function bindOfferEvents() {
+    // Step tabs
+    document.querySelectorAll('[data-offer-step]').forEach((b) => {
+      b.addEventListener('click', () => setStep(Number(b.dataset.offerStep)));
+    });
+
+    // Cover & global inputs
+    const fieldMap = {
+      offTo: 'to', offAttention: 'attention', offDate: 'date', offSubject: 'subject', offRef: 'ref',
+      offLetter: 'letter', offSalesName: 'salesName', offSalesTitle: 'salesTitle',
+      offManagerName: 'managerName', offManagerTitle: 'managerTitle',
+      offCommercialName: 'commercialName', offCommercialTitle: 'commercialTitle',
+      offGlobalDiscount: 'globalDiscount', offDiscountMode: 'discountMode',
+      offVatRate: 'vatRate', offCurrency: 'currency'
+    };
+    Object.entries(fieldMap).forEach(([id, key]) => {
+      $(id)?.addEventListener('input', (e) => {
+        offer[key] = e.target.value;
+        saveDraft();
+        renderItemsTable();
+        renderPreview();
+      });
+      $(id)?.addEventListener('change', (e) => {
+        offer[key] = e.target.value;
+        saveDraft();
+        renderItemsTable();
+        renderPreview();
+      });
+    });
+
+    $('offVatEnabled')?.addEventListener('change', (e) => {
+      offer.vatEnabled = e.target.checked;
+      saveDraft();
+      renderItemsTable();
+      renderPreview();
+    });
+
+    // Apply global discount to all items
+    $('btnOffApplyDiscount')?.addEventListener('click', () => {
+      const pct = Number($('offGlobalDiscount').value) || 0;
+      offer.globalDiscount = pct;
+      offer.items.forEach((it) => { it.discount = pct; it.manualUnitPrice = ''; });
+      saveDraft();
+      renderItemsTable();
+      renderPreview();
+      UI().toast(`تم تطبيق ${offer.discountMode === 'markup' ? 'نسبة الزيادة' : 'الخصم'} (${pct}%) على جميع البنود`);
+    });
+
+    // Catalog search & pick
+    $('offCatSelect')?.addEventListener('change', renderCatalogDropdown);
+    $('offSizeSearch')?.addEventListener('input', renderCatalogDropdown);
+    $('offCatalogPick')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick-id]');
+      if (!btn) return;
+      const item = catalog.find((x) => x.id === btn.dataset.pickId);
+      if (item) addCatalogItemToOffer(item);
+    });
+
+    // Bulk paste
+    $('btnOffBulkAdd')?.addEventListener('click', applyBulkPaste);
+
+    // Add manual empty row
+    $('btnOffAddManual')?.addEventListener('click', () => {
+      offer.items.push({
+        size: '',
+        description: 'AL/XLPE/STA/PVC',
+        voltage: '0.6/1 K.V',
+        unit: 'Mt',
+        qty: 1000,
+        listPrice: 0,
+        discount: Number(offer.globalDiscount) || 0,
+        manualUnitPrice: ''
+      });
+      saveDraft();
+      renderItemsTable();
+      renderPreview();
+    });
+
+    // Clear items
+    $('btnOffClearItems')?.addEventListener('click', async () => {
+      if (!offer.items.length) return;
+      const ok = await UI().confirmDialog('حذف جميع بنود جدول الأسعار الحالي؟', 'مسح', true);
+      if (!ok) return;
+      offer.items = [];
+      saveDraft();
+      renderItemsTable();
+      renderPreview();
+    });
+
+    // Editable items table
+    $('offItemsBody')?.addEventListener('input', (e) => {
+      const tr = e.target.closest('tr[data-item-idx]');
+      if (!tr) return;
+      const idx = Number(tr.dataset.itemIdx);
+      const k = e.target.dataset.k;
+      const it = offer.items[idx];
+      if (!it || !k) return;
+      if (k === 'listPrice' || k === 'discount') {
+        it[k] = e.target.value;
+        it.manualUnitPrice = '';
+      } else {
+        it[k] = e.target.value;
+      }
+      saveDraft();
+      // Update only total cell & preview without losing focus
+      const up = calcUnitPrice(it);
+      const tot = up * (Number(it.qty) || 0);
+      if (k !== 'manualUnitPrice') {
+        const upInp = tr.querySelector('[data-k="manualUnitPrice"]');
+        if (upInp) upInp.value = up;
+      }
+      const tdTot = tr.children[9];
+      if (tdTot) tdTot.textContent = formatMoney(tot);
+      const totals = calcTotals();
+      if ($('offSubTotal')) $('offSubTotal').textContent = formatMoney(totals.subtotal) + ' ' + (offer.currency || 'L.E');
+      if ($('offVatTotal')) $('offVatTotal').textContent = formatMoney(totals.vat) + ' ' + (offer.currency || 'L.E');
+      if ($('offGrandTotal')) $('offGrandTotal').textContent = formatMoney(totals.total) + ' ' + (offer.currency || 'L.E');
+      renderPreview();
+    });
+    $('offItemsBody')?.addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-item]');
+      if (!del) return;
+      offer.items.splice(Number(del.dataset.delItem), 1);
+      saveDraft();
+      renderItemsTable();
+      renderPreview();
+    });
+
+    // Terms editor
+    $('offTermsList')?.addEventListener('input', (e) => {
+      const row = e.target.closest('[data-term-idx]');
+      if (!row) return;
+      const idx = Number(row.dataset.termIdx);
+      const k = e.target.dataset.tk;
+      if (offer.terms[idx] && k) {
+        offer.terms[idx][k] = e.target.value;
+        saveDraft();
+        renderPreview();
+      }
+    });
+    $('offTermsList')?.addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-term]');
+      if (!del) return;
+      offer.terms.splice(Number(del.dataset.delTerm), 1);
+      saveDraft();
+      renderTermsEditor();
+      renderPreview();
+    });
+    $('btnOffAddTerm')?.addEventListener('click', () => {
+      offer.terms.push({ label: `${offer.terms.length + 1}- Term`, value: '' });
+      saveDraft();
+      renderTermsEditor();
+      renderPreview();
+    });
+    $('btnOffResetTerms')?.addEventListener('click', () => {
+      offer.terms = DEFAULT_TERMS.map((t) => ({ ...t }));
+      saveDraft();
+      renderTermsEditor();
+      renderPreview();
+      UI().toast('تمت استعادة الشروط الافتراضية');
+    });
+
+    // Top toolbar buttons
+    $('btnOffManagePrices')?.addEventListener('click', openPriceListManager);
+    $('btnOffCompanyCfg')?.addEventListener('click', openCompanySettingsModal);
+    $('btnOffSaveHistory')?.addEventListener('click', saveOfferToHistory);
+    $('btnOffOpenHistory')?.addEventListener('click', openOfferHistoryModal);
+    $('btnOffNew')?.addEventListener('click', async () => {
+      const ok = await UI().confirmDialog('بدء عرض سعر جديد؟ (يمكنك حفظ العرض الحالي في السجل أولاً)', 'عرض جديد', false);
+      if (!ok) return;
+      offer = defaultOffer();
+      saveDraft();
+      renderAll();
+      setStep(1);
+    });
+
+    // Export buttons
+    $('btnOffPrintPdf')?.addEventListener('click', printOfferPDF);
+    $('btnOffDownloadPdf')?.addEventListener('click', downloadOfferPDF);
+    $('btnOffExportExcel')?.addEventListener('click', exportOfferExcel);
+    $('btnOffSaveLib')?.addEventListener('click', async () => {
+      const { subtotal, vat, total } = calcTotals();
+      const filename = UI().sanitizeFilename(`Offer-${offer.to || 'Client'}-${offer.ref || offer.date}`, 'p0p-offer');
+      const sheets = [
+        { name: 'InFormation', headers: ['Field', 'Value'], rows: [['TO:', offer.to], ['Attention:', offer.attention], ['Date', formatDateDDMMYYYY(offer.date)], ['Subject', offer.subject], ['Ref:', offer.ref], ['Sales', offer.salesName], ['Manager', offer.managerName], ['Commercial Manager', offer.commercialName]] },
+        { name: 'Price', headers: ['No.', 'Size', 'DESCRIPTION', 'VOLTAGE', 'Unit', 'Qty', `Unit Price / ${offer.currency}`, `Total / ${offer.currency}`], rows: [...offer.items.map((it, i) => { const up = calcUnitPrice(it); const q = Number(it.qty) || 0; return [i + 1, it.size, it.description, it.voltage, it.unit || 'Mt', q, up, Number((up * q).toFixed(2))]; }), ['', '', '', '', '', '', 'Total excl. VAT', Number(subtotal.toFixed(2))], ['', '', '', '', '', '', `TOTAL incl. VAT (${offer.vatRate}%)`, Number(total.toFixed(2))]] },
+        { name: 'Terms & Conditions', headers: ['Term', 'Details'], rows: offer.terms.map((t) => [t.label, t.value]) }
+      ];
+      const res = EXP().exportExcelFromTables({ filename, sheets });
+      const analysis = await window.P0P.Parsers.analyzeFile({ kind: 'excel', ext: res.ext, name: res.filename }, res.buffer);
+      await window.P0P.DB.saveFile({
+        name: res.filename, ext: res.ext, kind: 'excel', mime: res.mime, size: res.blob.size,
+        tag: 'عروض أسعار', note: `عرض سعر: ${offer.to || ''} — ${offer.ref || ''}`,
+        reportDate: offer.date || UI().todayISO(), source: 'generated', buffer: res.buffer, analysis
+      });
+      if (window.P0P.refreshLibrary) await window.P0P.refreshLibrary();
+      UI().toast('تم حفظ عرض السعر في مكتبة p0p وتحميل نسخة منه!');
+    });
+  }
+
+  function init() {
+    if (!$('view-offer')) return;
+    catalog = PL().loadCatalog();
+    company = loadCompany();
+    offer = loadDraft();
+    bindOfferEvents();
+    renderAll();
+  }
+
+  window.P0P.Offer = { init, render: renderAll, setStep };
+})();
+
+
+/* === app.js === */
+/* p0p — Main Application Controller */
+(function () {
+  const { DB, UI, Parsers, Exporters, AI } = window.P0P;
+
+  const state = {
+    view: 'library',
+    files: [],
+    selectedIds: new Set(),
+    filterKind: 'all',
+    filterTag: 'all',
+    search: '',
+    sortBy: 'newest',
+
+    // Composite Report
+    reportSelectedIds: new Set(),
+    reportPalette: 'teal',
+    reportAiSummary: '',
+    reportGeneratedHtml: '',
+
+    // PDF Merge Queue: [{ id, sourceId, name, size, pageCount, buffer, range }]
+    mergeQueue: [],
+    dragIndex: null,
+
+    // Data -> Excel / PDF
+    dataMode: 'paste',
+    dataFormatLabel: '—',
+    dataHeaders: ['الصنف', 'الكمية', 'السعر', 'الإجمالي'],
+    dataRows: [
+      ['منتج أ', '5', '250', '1250'],
+      ['منتج ب', '3', '400', '1200'],
+      ['منتج ج', '10', '90', '900']
+    ],
+    dataPalette: 'teal',
+
+    // PWA Install Prompt
+    deferredPrompt: null,
+    settings: DB.getSettings()
+  };
+
+  const TEMPLATES = {
+    sales: {
+      title: 'تقرير المبيعات اليومي',
+      headers: ['المنتج / الخدمة', 'الكمية', 'سعر الوحدة', 'الإجمالي'],
+      rows: [
+        ['باقة أساسية', '12', '350', '4200'],
+        ['باقة احترافية', '7', '650', '4550'],
+        ['استشارة فنية', '4', '500', '2000'],
+        ['دعم شهري', '9', '200', '1800']
+      ]
+    },
+    expenses: {
+      title: 'كشف المصروفات الشهرية',
+      headers: ['البند', 'التصنيف', 'التاريخ', 'المبلغ'],
+      rows: [
+        ['إيجار المكتب', 'ثابت', UI.todayISO(), '6500'],
+        ['إنترنت واتصالات', 'تشغيل', UI.todayISO(), '850'],
+        ['إعلانات ممولة', 'تسويق', UI.todayISO(), '3200'],
+        ['مستلزمات مكتبية', 'متنوع', UI.todayISO(), '450']
+      ]
+    },
+    clients: {
+      title: 'قاعدة بيانات العملاء',
+      headers: ['اسم العميل', 'الهاتف', 'المدينة', 'الحالة'],
+      rows: [
+        ['أحمد علي', '01012345678', 'القاهرة', 'نشط'],
+        ['سارة محمد', '01198765432', 'الإسكندرية', 'متابعة'],
+        ['محمود حسن', '01255544433', 'المنصورة', 'عميل جديد']
+      ]
+    },
+    inventory: {
+      title: 'جرد المخزون',
+      headers: ['الكود', 'اسم الصنف', 'المتوفر', 'حد الطلب', 'التكلفة'],
+      rows: [
+        ['P-101', 'شاشة 24 بوصة', '18', '5', '3400'],
+        ['P-102', 'لوحة مفاتيح', '42', '10', '420'],
+        ['P-103', 'فأرة لاسلكية', '8', '12', '280']
+      ]
+    },
+    tasks: {
+      title: 'خطة المهام والمتابعة',
+      headers: ['المهمة', 'المسؤول', 'الأولوية', 'موعد التسليم', 'الحالة'],
+      rows: [
+        ['مراجعة تقرير الشهر', 'أحمد', 'عالية', UI.todayISO(), 'قيد التنفيذ'],
+        ['تحديث قائمة الأسعار', 'منى', 'متوسطة', UI.todayISO(), 'لم تبدأ'],
+        ['إرسال الفواتير', 'خالد', 'عالية', UI.todayISO(), 'مكتملة']
+      ]
+    }
+  };
+
+  /* ---------------- Helper ---------------- */
+  function $(id) { return document.getElementById(id); }
+
+  function detectFileKind(fileName) {
+    const ext = (fileName.split('.').pop() || '').toLowerCase();
+    if (ext === 'pdf') return { kind: 'pdf', ext: 'pdf' };
+    if (['xlsx', 'xls', 'xlsm', 'ods', 'csv', 'tsv', 'txt'].includes(ext)) return { kind: 'excel', ext };
+    return null;
+  }
+
+  function applyTheme(theme) {
+    const t = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    const iconHtml = t === 'dark' ? UI.icons.sun : UI.icons.moon;
+    const btnDesk = $('themeToggleDesk');
+    const btnMob = $('themeToggleMob');
+    if (btnDesk) btnDesk.innerHTML = iconHtml + '<span>' + (t === 'dark' ? 'فاتح' : 'داكن') + '</span>';
+    if (btnMob) btnMob.innerHTML = iconHtml;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#0b1120' : '#0f766e');
+  }
+
+  function switchView(viewName) {
+    state.view = viewName;
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + viewName));
+    document.querySelectorAll('[data-nav]').forEach((btn) => btn.classList.toggle('active', btn.dataset.nav === viewName));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (viewName === 'report') renderReportPicker();
+    if (viewName === 'offer' && window.P0P.Offer) window.P0P.Offer.render();
+    if (viewName === 'merge') renderMergeQueue();
+    if (viewName === 'data') { renderDataEditor(); renderDataPreview(); }
+    if (viewName === 'settings') renderSettings();
+  }
+
+  async function refreshFiles(silent = false) {
+    try {
+      state.files = await DB.getAllFiles(false);
+    } catch (err) {
+      if (!silent) UI.toast('تعذّر قراءة قاعدة البيانات المحلية: ' + err.message, 'error');
+      state.files = [];
+    }
+    // Keep selection IDs valid
+    const valid = new Set(state.files.map((f) => f.id));
+    state.selectedIds = new Set([...state.selectedIds].filter((id) => valid.has(id)));
+    state.reportSelectedIds = new Set([...state.reportSelectedIds].filter((id) => valid.has(id)));
+
+    renderLibrary();
+    updateSidebarStats();
+    if (state.view === 'report') renderReportPicker();
+  }
+
+  async function updateSidebarStats() {
+    const stats = await DB.getStorageStats();
+    const badge = $('navLibCount');
+    if (badge) badge.textContent = stats.count;
+    const kpiTotal = $('kpiTotal');
+    const kpiPdf = $('kpiPdf');
+    const kpiExcel = $('kpiExcel');
+    const kpiSize = $('kpiSize');
+    if (kpiTotal) kpiTotal.textContent = stats.count;
+    if (kpiPdf) kpiPdf.textContent = stats.pdfCount;
+    if (kpiExcel) kpiExcel.textContent = stats.excelCount;
+    if (kpiSize) kpiSize.textContent = UI.formatBytes(stats.totalBytes);
+
+    const storLabel = $('storageUsedLabel');
+    const storFill = $('storageFill');
+    if (storLabel) storLabel.textContent = UI.formatBytes(stats.totalBytes);
+    if (storFill) {
+      const pct = stats.quota ? Math.min(100, Math.max(2, (stats.usage / stats.quota) * 100)) : Math.min(100, (stats.totalBytes / (50 * 1024 * 1024)) * 100);
+      storFill.style.width = (stats.totalBytes ? Math.max(4, pct) : 0) + '%';
+    }
+  }
+
+  function renderLibStatusBanner() {
+    const st = Parsers.getLibStatus();
+    const banner = $('libStatusBanner');
+    if (!banner) return;
+    const missing = [];
+    if (!st.pdfLib) missing.push('PDF-lib (الدمج)');
+    if (!st.pdfjs) missing.push('PDF.js (قراءة النصوص)');
+    if (!st.xlsx) missing.push('SheetJS (Excel)');
+    if (missing.length === 0) {
+      banner.classList.add('hidden');
+    } else {
+      banner.classList.remove('hidden');
+      const txt = $('libStatusText');
+      if (txt) {
+        txt.textContent = `بعض المكتبات المساعدة غير محمّلة حالياً (${missing.join('، ')}). التطبيق يعمل ويحفظ ملفاتك، واتصل بالإنترنت مرة واحدة لتحميلها وتخزينها أوفلاين.`;
+      }
+    }
+  }
+
+  /* ---------------- LIBRARY VIEW ---------------- */
+  async function handleLibraryUpload(fileList) {
+    const arr = Array.from(fileList || []);
+    if (!arr.length) return;
+
+    const progWrap = $('uploadProgress');
+    const progText = $('uploadProgressText');
+    const progPct = $('uploadProgressPct');
+    const progFill = $('uploadProgressFill');
+    progWrap.classList.remove('hidden');
+
+    const defaultTag = $('uploadDefaultTag')?.value || 'عام';
+    const defaultNote = ($('uploadDefaultNote')?.value || '').trim();
+    const defaultDate = $('uploadDefaultDate')?.value || UI.todayISO();
+
+    let added = 0;
+    let skipped = 0;
+    for (let i = 0; i < arr.length; i++) {
+      const f = arr[i];
+      const info = detectFileKind(f.name);
+      if (!info) { skipped++; continue; }
+
+      const pct = Math.round(((i) / arr.length) * 100);
+      progText.textContent = `جاري إضافة وتحليل (${i + 1}/${arr.length}): ${f.name}`;
+      progPct.textContent = pct + '%';
+      progFill.style.width = Math.max(8, pct) + '%';
+
+      try {
+        const buffer = await f.arrayBuffer();
+        const analysis = await Parsers.analyzeFile({ kind: info.kind, ext: info.ext, name: f.name }, buffer);
+        await DB.saveFile({
+          name: f.name,
+          ext: info.ext,
+          kind: info.kind,
+          mime: f.type || (info.kind === 'pdf' ? 'application/pdf' : 'application/octet-stream'),
+          size: f.size,
+          tag: defaultTag,
+          note: defaultNote,
+          reportDate: defaultDate,
+          source: 'upload',
+          buffer,
+          analysis
+        });
+        added++;
+      } catch (err) {
+        UI.toast(`تعذّر حفظ "${f.name}": ${err.message}`, 'error');
+      }
+    }
+
+    progFill.style.width = '100%';
+    progPct.textContent = '100%';
+    progText.textContent = `تمت إضافة ${added} ملف بنجاح.`;
+    setTimeout(() => progWrap.classList.add('hidden'), 1400);
+
+    if ($('uploadDefaultNote')) $('uploadDefaultNote').value = '';
+    if ($('libFileInput')) $('libFileInput').value = '';
+
+    await refreshFiles();
+    if (added > 0) UI.toast(`تم حفظ ${added} ملف في مكتبة p0p${skipped ? ` (تم تخطي ${skipped} غير مدعوم)` : ''}`);
+    else if (skipped > 0) UI.toast('الصيغ المدعومة فقط: PDF, XLSX, XLS, CSV, TSV, TXT', 'warn');
+  }
+
+  function renderTagOptions(selectEl, includeAll = false, selectedValue = '') {
+    if (!selectEl) return;
+    const tags = state.settings.tags || [];
+    let html = includeAll ? `<option value="all">كل التصنيفات</option>` : '';
+    html += tags.map((t) => `<option value="${UI.escapeHtml(t)}" ${t === selectedValue ? 'selected' : ''}>${UI.escapeHtml(t)}</option>`).join('');
+    selectEl.innerHTML = html;
+  }
+
+  function renderLibrary() {
+    renderTagOptions($('uploadDefaultTag'), false, $('uploadDefaultTag')?.value || state.settings.tags[0] || 'عام');
+
+    // Filter chips
+    const chipsEl = $('filterChips');
+    if (chipsEl) {
+      const usedTags = [...new Set(state.files.map((f) => f.tag || 'عام'))];
+      const allTags = [...new Set([...state.settings.tags, ...usedTags])].slice(0, 10);
+      const chip = (label, active, dataAttr) => `<button type="button" class="chip ${active ? 'active' : ''}" ${dataAttr}>${UI.escapeHtml(label)}</button>`;
+      chipsEl.innerHTML = [
+        chip('الكل', state.filterKind === 'all' && state.filterTag === 'all', 'data-filter-reset="1"'),
+        chip('PDF', state.filterKind === 'pdf', 'data-filter-kind="pdf"'),
+        chip('Excel / جداول', state.filterKind === 'excel', 'data-filter-kind="excel"'),
+        ...allTags.map((t) => chip(t, state.filterTag === t, `data-filter-tag="${UI.escapeHtml(t)}"`))
+      ].join('');
+    }
+
+    // Apply search & filters
+    const q = state.search.trim().toLowerCase();
+    let list = state.files.filter((f) => {
+      if (state.filterKind !== 'all' && f.kind !== state.filterKind) return false;
+      if (state.filterTag !== 'all' && (f.tag || 'عام') !== state.filterTag) return false;
+      if (q) {
+        const hay = [f.name, f.tag, f.note, f.reportDate, f.analysis?.summary, f.analysis?.text].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (state.sortBy === 'oldest') return (a.reportDate || a.createdAt).localeCompare(b.reportDate || b.createdAt);
+      if (state.sortBy === 'name') return a.name.localeCompare(b.name, 'ar');
+      if (state.sortBy === 'size') return (b.size || 0) - (a.size || 0);
+      return (b.reportDate || b.createdAt).localeCompare(a.reportDate || a.createdAt);
+    });
+
+    // Selection bar
+    const selBar = $('selectionBar');
+    if (selBar) {
+      if (state.selectedIds.size > 0) {
+        selBar.classList.remove('hidden');
+        $('selectionCount').textContent = `تم تحديد ${state.selectedIds.size} ملف`;
+      } else {
+        selBar.classList.add('hidden');
+      }
+    }
+
+    const grid = $('fileGrid');
+    const empty = $('libraryEmpty');
+    if (!grid || !empty) return;
+
+    if (!list.length) {
+      grid.innerHTML = '';
+      empty.classList.remove('hidden');
+      empty.querySelector('h3').textContent = state.files.length ? 'لا توجد نتائج مطابقة للبحث' : 'مكتبة p0p فارغة حالياً';
+      empty.querySelector('p').textContent = state.files.length ? 'جرّب تغيير كلمة البحث أو الفلاتر.' : 'أضف تقارير PDF أو Excel من الأعلى لتحفظها وتسترجعها وتعمل منها تقارير شاملة في أي وقت.';
+      return;
+    }
+    empty.classList.add('hidden');
+
+    grid.innerHTML = list.map((f) => {
+      const a = f.analysis || {};
+      const sel = state.selectedIds.has(f.id);
+      const countBadge = f.kind === 'pdf'
+        ? (a.pageCount ? `${a.pageCount} صفحة` : 'PDF')
+        : (a.rowCount ? `${a.rowCount} صف` : 'جدول');
+      const statusBadge = a.status === 'ok'
+        ? '<span class="badge ok">محلّل ✓</span>'
+        : a.status === 'scanned'
+          ? '<span class="badge warn">ممسوح/بدون نص</span>'
+          : '<span class="badge warn">محفوظ فقط</span>';
+      const sourceBadge = f.source === 'merged'
+        ? '<span class="badge ai">مدمج</span>'
+        : f.source === 'generated'
+          ? '<span class="badge ai">مُنشأ بـ p0p</span>'
+          : '';
+
+      return `
+        <article class="file-card ${sel ? 'selected' : ''}" data-file-id="${UI.escapeHtml(f.id)}">
+          <div class="file-card-top">
+            <input type="checkbox" class="file-check" data-action="toggle-select" ${sel ? 'checked' : ''} aria-label="تحديد ${UI.escapeHtml(f.name)}">
+            <div class="file-type-icon ${f.kind}">${f.kind === 'pdf' ? 'PDF' : UI.escapeHtml((f.ext || 'XLS').toUpperCase().slice(0, 4))}</div>
+            <div class="file-info">
+              <h3 class="file-title" title="${UI.escapeHtml(f.name)}">${UI.escapeHtml(f.name)}</h3>
+              <div class="file-meta">
+                <span>${UI.escapeHtml(UI.formatDateAr(f.reportDate))}</span>
+                <span>•</span>
+                <span>${UI.escapeHtml(UI.formatBytes(f.size))}</span>
+                <span>•</span>
+                <span>${UI.escapeHtml(countBadge)}</span>
+              </div>
+            </div>
+          </div>
+          ${f.note ? `<p class="file-note">${UI.escapeHtml(f.note)}</p>` : ''}
+          <div class="file-badges">
+            <span class="badge tag">${UI.escapeHtml(f.tag || 'عام')}</span>
+            ${statusBadge}
+            ${sourceBadge}
+          </div>
+          <div class="file-actions">
+            <button type="button" class="btn btn-sm" data-action="preview">${UI.icons.eye} تفاصيل</button>
+            <button type="button" class="btn btn-sm" data-action="download">${UI.icons.download}</button>
+            ${f.kind === 'pdf' ? `<button type="button" class="btn btn-sm" data-action="to-merge" title="إرسال للدمج">${UI.icons.merge} دمج</button>` : ''}
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-sm btn-ghost" data-action="edit" title="تعديل البيانات">${UI.icons.edit}</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-action="delete" style="color:var(--danger)" title="حذف">${UI.icons.trash}</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  async function openFileDetails(id) {
+    const rec = await DB.getFile(id);
+    if (!rec) return;
+    const a = rec.analysis || {};
+    let contentHtml = '';
+    if (rec.kind === 'pdf') {
+      contentHtml = `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <span class="badge pdf">PDF</span>
+          <span class="badge tag">${a.pageCount || 0} صفحة</span>
+          <span class="badge tag">${UI.formatNumber(a.wordCount || 0)} كلمة</span>
+          <span class="badge tag">${UI.formatBytes(rec.size)}</span>
+        </div>
+        ${a.note ? `<div class="status-banner" style="margin-bottom:12px;"><span>${UI.escapeHtml(a.note)}</span></div>` : ''}
+        ${a.numbers?.length ? `<h4 style="margin:10px 0 6px;font-size:0.9rem;">أبرز الأرقام المستخرجة</h4><ul style="margin:0 0 12px;padding-right:18px;font-size:0.84rem;">${a.numbers.slice(0, 10).map((n) => `<li>${UI.escapeHtml(n)}</li>`).join('')}</ul>` : ''}
+        <h4 style="margin:10px 0 6px;font-size:0.9rem;">الملخص / النص المستخرج</h4>
+        <div class="rpt-excerpt" style="max-height:280px;overflow-y:auto;background:var(--surface-2);color:var(--text);border-color:var(--border);">${UI.escapeHtml(a.text || a.summary || 'لا يوجد نص مستخرج حالياً.')}</div>
+      `;
+    } else {
+      const sheets = a.sheets || [];
+      contentHtml = `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <span class="badge excel">${UI.escapeHtml((rec.ext || 'XLSX').toUpperCase())}</span>
+          <span class="badge tag">${sheets.length} ورقة</span>
+          <span class="badge tag">${UI.formatNumber(a.rowCount || 0)} صف</span>
+          <span class="badge tag">${UI.formatBytes(rec.size)}</span>
+        </div>
+        ${a.note ? `<div class="status-banner" style="margin-bottom:12px;"><span>${UI.escapeHtml(a.note)}</span></div>` : ''}
+        ${sheets.map((sh) => `
+          <div style="margin-bottom:14px;">
+            <h4 style="margin:0 0 6px;font-size:0.92rem;">ورقة: ${UI.escapeHtml(sh.name)} (${sh.rowCount} صف × ${sh.colCount} عمود)</h4>
+            ${sh.stats?.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">${sh.stats.slice(0, 6).map((st) => `<span class="badge ok">${UI.escapeHtml(st.col)}: مجموع ${UI.formatNumber(st.sum)}</span>`).join('')}</div>` : ''}
+            <div class="table-scroll">
+              <table class="rpt-table" style="font-size:0.78rem;">
+                <thead><tr>${(sh.headers || []).slice(0, 10).map((h) => `<th>${UI.escapeHtml(h)}</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${(sh.previewRows || []).slice(0, 12).map((r) => `<tr>${(sh.headers || []).slice(0, 10).map((_, ci) => `<td>${UI.escapeHtml(r[ci] ?? '')}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join('') || '<p style="color:var(--text-soft);">لا توجد معاينة جدولية متاحة. اضغط "إعادة التحليل" بعد تحميل المكتبات.</p>'}
+      `;
+    }
+
+    UI.openModal({
+      title: rec.name,
+      wide: true,
+      body: contentHtml,
+      footer: `
+        <button type="button" class="btn" id="mdlReanalyze">${UI.icons.refresh} إعادة التحليل</button>
+        <button type="button" class="btn" id="mdlSendReport">${UI.icons.report} إرسال للتقرير الشامل</button>
+        <button type="button" class="btn btn-primary" id="mdlDownloadFile">${UI.icons.download} تحميل الملف</button>
+      `,
+      onOpen: (m) => {
+        m.querySelector('#mdlDownloadFile').onclick = () => downloadStoredFile(rec);
+        m.querySelector('#mdlSendReport').onclick = () => {
+          state.reportSelectedIds.add(rec.id);
+          UI.closeModal();
+          switchView('report');
+          UI.toast('تمت إضافة الملف إلى التقرير الشامل');
+        };
+        m.querySelector('#mdlReanalyze').onclick = async () => {
+          if (!rec.buffer) { UI.toast('لا توجد بيانات خام لهذا الملف (استعادة بيانات فقط).', 'warn'); return; }
+          const next = await Parsers.analyzeFile(rec, rec.buffer);
+          await DB.updateFileMeta(rec.id, { analysis: next });
+          await refreshFiles();
+          UI.closeModal();
+          UI.toast('تمت إعادة تحليل الملف بنجاح');
+          openFileDetails(rec.id);
+        };
+      }
+    });
+  }
+
+  function openEditFileModal(id) {
+    const f = state.files.find((x) => x.id === id);
+    if (!f) return;
+    const tagOpts = [...new Set([...state.settings.tags, f.tag || 'عام'])]
+      .map((t) => `<option value="${UI.escapeHtml(t)}" ${t === f.tag ? 'selected' : ''}>${UI.escapeHtml(t)}</option>`).join('');
+    UI.openModal({
+      title: 'تعديل بيانات الملف',
+      body: `
+        <div class="form-grid">
+          <div class="field full">
+            <label>اسم الملف</label>
+            <input type="text" class="input" id="editFileName" value="${UI.escapeHtml(f.name)}">
+          </div>
+          <div class="field">
+            <label>التصنيف</label>
+            <select class="select" id="editFileTag">${tagOpts}</select>
+          </div>
+          <div class="field">
+            <label>تاريخ التقرير</label>
+            <input type="date" class="input" id="editFileDate" value="${UI.escapeHtml(f.reportDate || UI.todayISO())}">
+          </div>
+          <div class="field full">
+            <label>ملاحظة / وصف مختصر</label>
+            <textarea class="textarea" id="editFileNote" style="min-height:80px;">${UI.escapeHtml(f.note || '')}</textarea>
+          </div>
+        </div>
+      `,
+      footer: `
+        <button type="button" class="btn" data-modal-close>إلغاء</button>
+        <button type="button" class="btn btn-primary" id="saveFileMetaBtn">${UI.icons.save} حفظ التعديلات</button>
+      `,
+      onOpen: (m) => {
+        m.querySelector('#saveFileMetaBtn').onclick = async () => {
+          const name = m.querySelector('#editFileName').value.trim() || f.name;
+          const tag = m.querySelector('#editFileTag').value;
+          const reportDate = m.querySelector('#editFileDate').value || f.reportDate;
+          const note = m.querySelector('#editFileNote').value.trim();
+          await DB.updateFileMeta(f.id, { name, tag, reportDate, note });
+          await refreshFiles();
+          UI.closeModal();
+          UI.toast('تم تحديث بيانات الملف');
+        };
+      }
+    });
+  }
+
+  async function downloadStoredFile(recOrId) {
+    const rec = typeof recOrId === 'string' ? await DB.getFile(recOrId) : recOrId;
+    if (!rec || !rec.buffer) { UI.toast('لا توجد بيانات خام لتحميل هذا الملف.', 'warn'); return; }
+    Exporters.downloadBlob(new Blob([rec.buffer], { type: rec.mime || 'application/octet-stream' }), rec.name);
+  }
+
+  /* ---------------- COMPOSITE REPORT VIEW ---------------- */
+  function renderReportPicker() {
+    const listEl = $('reportPickerList');
+    if (!listEl) return;
+    if (!state.files.length) {
+      listEl.innerHTML = `<div class="empty-state" style="padding:20px;"><p style="margin:0;">أضف تقارير PDF أو Excel في "المكتبة" أولاً.</p></div>`;
+      $('reportSelBadge').textContent = '0 ملف';
+      return;
+    }
+    if (state.settings.author && !$('rptAuthor').value) $('rptAuthor').value = state.settings.author;
+    $('reportSelBadge').textContent = `${state.reportSelectedIds.size} ملف`;
+    listEl.innerHTML = state.files.map((f) => {
+      const checked = state.reportSelectedIds.has(f.id);
+      return `
+        <label class="picker-item ${checked ? 'selected' : ''}">
+          <input type="checkbox" data-rpt-id="${UI.escapeHtml(f.id)}" ${checked ? 'checked' : ''}>
+          <div class="picker-item-info">
+            <div class="picker-item-title">${UI.escapeHtml(f.name)}</div>
+            <div class="picker-item-sub">${f.kind === 'pdf' ? 'PDF' : 'Excel'} • ${UI.escapeHtml(f.tag || 'عام')} • ${UI.escapeHtml(UI.formatDateAr(f.reportDate))}</div>
+          </div>
+        </label>
+      `;
+    }).join('');
+  }
+
+  function applyReportPreset(preset) {
+    const now = new Date();
+    const daysAgo = (d) => {
+      const x = new Date(now); x.setDate(x.getDate() - d);
+      return x.toISOString().slice(0, 10);
+    };
+    const monthPrefix = UI.todayISO().slice(0, 7);
+    state.reportSelectedIds.clear();
+    state.files.forEach((f) => {
+      const d = (f.reportDate || f.createdAt || '').slice(0, 10);
+      if (preset === 'all') state.reportSelectedIds.add(f.id);
+      else if (preset === '7d' && d >= daysAgo(7)) state.reportSelectedIds.add(f.id);
+      else if (preset === '30d' && d >= daysAgo(30)) state.reportSelectedIds.add(f.id);
+      else if (preset === 'month' && d.startsWith(monthPrefix)) state.reportSelectedIds.add(f.id);
+      else if (preset === 'pdf' && f.kind === 'pdf') state.reportSelectedIds.add(f.id);
+      else if (preset === 'excel' && f.kind === 'excel') state.reportSelectedIds.add(f.id);
+    });
+    renderReportPicker();
+  }
+
+  function getSelectedReportFiles() {
+    return state.files.filter((f) => state.reportSelectedIds.has(f.id));
+  }
+
+  function getReportConfig() {
+    return {
+      title: $('rptTitle').value.trim() || 'التقرير الشامل',
+      subtitle: $('rptSubtitle').value.trim(),
+      period: $('rptPeriod').value.trim(),
+      author: $('rptAuthor').value.trim() || state.settings.author || '',
+      detailMode: $('rptDetailMode').value,
+      palette: state.reportPalette,
+      landscape: $('rptLandscape').checked
+    };
+  }
+
+  function generateCompositeReport(keepAi = false) {
+    const files = getSelectedReportFiles();
+    if (!files.length) {
+      UI.toast('اختر ملفاً واحداً على الأقل لإنشاء التقرير الشامل.', 'warn');
+      return;
+    }
+    if (!keepAi) state.reportAiSummary = '';
+    const html = Exporters.buildCompositeReportHTML(getReportConfig(), files, state.reportAiSummary);
+    state.reportGeneratedHtml = html;
+    $('reportPreview').innerHTML = html;
+    $('reportExportBar').classList.remove('hidden');
+    UI.toast(keepAi ? 'تم دمج التحليل الذكي داخل التقرير!' : 'تم توليد التقرير الشامل بنجاح');
+  }
+
+  async function runAiReportSummary() {
+    const files = getSelectedReportFiles();
+    if (!files.length) { UI.toast('اختر الملفات أولاً.', 'warn'); return; }
+    if (!state.settings.geminiKey) {
+      UI.toast('أضف مفتاح Gemini API في الإعدادات أولاً، أو استخدم التقرير الأوفلاين.', 'warn', 4500);
+      switchView('settings');
+      setTimeout(() => $('settingGeminiKey')?.focus(), 200);
+      return;
+    }
+    const btn = $('btnGenerateAI');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = 'جاري التحليل بالذكاء الاصطناعي...';
+    try {
+      const cfg = getReportConfig();
+      const summary = await AI.summarizeWithGemini({
+        apiKey: state.settings.geminiKey,
+        model: state.settings.geminiModel,
+        title: cfg.title,
+        period: cfg.period,
+        files,
+        customInstructions: $('rptAiNotes').value.trim()
+      });
+      state.reportAiSummary = summary;
+      generateCompositeReport(true);
+    } catch (err) {
+      UI.toast(err.message, 'error', 5000);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    }
+  }
+
+  /* ---------------- PDF MERGE VIEW ---------------- */
+  async function addFilesToMerge(fileList) {
+    const arr = Array.from(fileList || []);
+    const saveCopy = $('mergeSaveInputCopy')?.checked;
+    let added = 0;
+    for (const f of arr) {
+      if (!f.name.toLowerCase().endsWith('.pdf') && f.type !== 'application/pdf') continue;
+      const buffer = await f.arrayBuffer();
+      const analysis = await Parsers.analyzeFile({ kind: 'pdf', ext: 'pdf', name: f.name }, buffer);
+      let sourceId = null;
+      if (saveCopy) {
+        const saved = await DB.saveFile({
+          name: f.name, ext: 'pdf', kind: 'pdf', mime: 'application/pdf',
+          size: f.size, tag: state.settings.tags[0] || 'عام', reportDate: UI.todayISO(),
+          source: 'upload', buffer, analysis
+        });
+        sourceId = saved.id;
+      }
+      state.mergeQueue.push({
+        id: DB.uid(),
+        sourceId,
+        name: f.name,
+        size: f.size,
+        pageCount: analysis.pageCount || 0,
+        buffer,
+        range: ''
+      });
+      added++;
+    }
+    if (saveCopy && added) await refreshFiles(true);
+    if ($('mergeFileInput')) $('mergeFileInput').value = '';
+    renderMergeQueue();
+    if (added) UI.toast(`تمت إضافة ${added} ملف PDF إلى قائمة الدمج`);
+    else UI.toast('يرجى اختيار ملفات PDF فقط.', 'warn');
+  }
+
+  async function addStoredPdfsToMerge(ids) {
+    let added = 0;
+    for (const id of ids) {
+      const rec = await DB.getFile(id);
+      if (!rec || rec.kind !== 'pdf' || !rec.buffer) continue;
+      state.mergeQueue.push({
+        id: DB.uid(),
+        sourceId: rec.id,
+        name: rec.name,
+        size: rec.size,
+        pageCount: rec.analysis?.pageCount || 0,
+        buffer: rec.buffer,
+        range: ''
+      });
+      added++;
+    }
+    renderMergeQueue();
+    return added;
+  }
+
+  function openMergeLibraryPicker() {
+    const pdfs = state.files.filter((f) => f.kind === 'pdf');
+    if (!pdfs.length) {
+      UI.toast('لا توجد ملفات PDF محفوظة في المكتبة بعد.', 'warn');
+      return;
+    }
+    UI.openModal({
+      title: 'اختر ملفات PDF من مكتبة p0p',
+      body: `
+        <div class="picker-list">
+          ${pdfs.map((f) => `
+            <label class="picker-item">
+              <input type="checkbox" value="${UI.escapeHtml(f.id)}">
+              <div class="picker-item-info">
+                <div class="picker-item-title">${UI.escapeHtml(f.name)}</div>
+                <div class="picker-item-sub">${f.analysis?.pageCount || 0} صفحة • ${UI.escapeHtml(UI.formatBytes(f.size))} • ${UI.escapeHtml(f.tag || 'عام')}</div>
+              </div>
+            </label>
+          `).join('')}
+        </div>
+      `,
+      footer: `
+        <button type="button" class="btn" data-modal-close>إلغاء</button>
+        <button type="button" class="btn btn-primary" id="mdlAddPdfsBtn">${UI.icons.plus} إضافة للدمج</button>
+      `,
+      onOpen: (m) => {
+        m.querySelector('#mdlAddPdfsBtn').onclick = async () => {
+          const ids = [...m.querySelectorAll('input[type="checkbox"]:checked')].map((i) => i.value);
+          if (!ids.length) { UI.toast('اختر ملفاً واحداً على الأقل.', 'warn'); return; }
+          const n = await addStoredPdfsToMerge(ids);
+          UI.closeModal();
+          UI.toast(`تمت إضافة ${n} ملف PDF للدمج`);
+        };
+      }
+    });
+  }
+
+  function renderMergeQueue() {
+    const listEl = $('mergeList');
+    const emptyEl = $('mergeEmpty');
+    const summaryEl = $('mergeSummary');
+    if (!listEl || !emptyEl) return;
+
+    const totalSize = state.mergeQueue.reduce((s, x) => s + (x.size || 0), 0);
+    const totalPages = state.mergeQueue.reduce((s, x) => s + (x.pageCount || 0), 0);
+    if (summaryEl) {
+      summaryEl.textContent = `${state.mergeQueue.length} ملف • ${totalPages || '؟'} صفحة • ${UI.formatBytes(totalSize)}`;
+    }
+    const mergeBtn = $('btnRunMerge');
+    if (mergeBtn) mergeBtn.disabled = state.mergeQueue.length < 1;
+
+    if (!state.mergeQueue.length) {
+      listEl.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+    emptyEl.classList.add('hidden');
+
+    listEl.innerHTML = state.mergeQueue.map((item, idx) => `
+      <div class="merge-item" draggable="true" data-idx="${idx}">
+        <span class="drag-handle" title="اسحب لتغيير الترتيب">${UI.icons.grip}</span>
+        <input type="number" min="1" max="${state.mergeQueue.length}" class="order-num-input" value="${idx + 1}" data-action="order-num" data-idx="${idx}" aria-label="ترتيب الملف">
+        <div class="merge-item-info">
+          <div class="merge-item-title" title="${UI.escapeHtml(item.name)}">${UI.escapeHtml(item.name)}</div>
+          <div class="merge-item-sub">
+            <span>${item.pageCount ? item.pageCount + ' صفحة' : 'PDF'}</span>
+            <span>•</span>
+            <span>${UI.escapeHtml(UI.formatBytes(item.size))}</span>
+            <input type="text" class="range-input" placeholder="الصفحات (الكل)" value="${UI.escapeHtml(item.range || '')}" data-action="range" data-idx="${idx}" title="مثال: 1-3, 5 (اتركه فارغاً لدمج كل الصفحات)">
+          </div>
+        </div>
+        <div class="merge-controls">
+          <button type="button" class="btn btn-icon-sm btn-ghost" data-action="move-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="أعلى">${UI.icons.up}</button>
+          <button type="button" class="btn btn-icon-sm btn-ghost" data-action="move-down" data-idx="${idx}" ${idx === state.mergeQueue.length - 1 ? 'disabled' : ''} title="أسفل">${UI.icons.down}</button>
+          <button type="button" class="btn btn-icon-sm btn-ghost" data-action="remove" data-idx="${idx}" style="color:var(--danger)" title="إزالة">${UI.icons.x}</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function applyQuickMergeOrder() {
+    const raw = Parsers.normalizeDigits($('mergeOrderBox').value.trim());
+    if (!raw) {
+      // Apply numbers entered inside each row
+      const inputs = [...document.querySelectorAll('#mergeList .order-num-input')];
+      if (!inputs.length) return;
+      const keyed = inputs.map((inp) => ({
+        idx: parseInt(inp.dataset.idx, 10),
+        target: parseFloat(Parsers.normalizeDigits(inp.value)) || 9999
+      })).sort((a, b) => a.target - b.target || a.idx - b.idx);
+      state.mergeQueue = keyed.map((k) => state.mergeQueue[k.idx]);
+      renderMergeQueue();
+      UI.toast('تم تطبيق الترتيب الجديد');
+      return;
+    }
+
+    const nums = raw.split(/[,،\s-]+/).map((n) => parseInt(n, 10)).filter((n) => n >= 1 && n <= state.mergeQueue.length);
+    if (!nums.length) {
+      UI.toast(`اكتب أرقاماً بين 1 و ${state.mergeQueue.length} مثل: 2, 1, 3`, 'warn');
+      return;
+    }
+    const used = new Set();
+    const reordered = [];
+    for (const n of nums) {
+      if (!used.has(n - 1)) { used.add(n - 1); reordered.push(state.mergeQueue[n - 1]); }
+    }
+    state.mergeQueue.forEach((item, i) => { if (!used.has(i)) reordered.push(item); });
+    state.mergeQueue = reordered;
+    $('mergeOrderBox').value = '';
+    renderMergeQueue();
+    UI.toast('تم إعادة ترتيب الملفات حسب اختيارك!');
+  }
+
+  async function runMerge() {
+    if (!state.mergeQueue.length) return;
+    const progWrap = $('mergeProgress');
+    const progText = $('mergeProgressText');
+    const progPct = $('mergeProgressPct');
+    const progFill = $('mergeProgressFill');
+    const btn = $('btnRunMerge');
+
+    progWrap.classList.remove('hidden');
+    btn.disabled = true;
+    try {
+      const outNameRaw = $('mergeOutputName').value.trim() || `p0p-merged-${UI.todayISO()}`;
+      const safeName = UI.sanitizeFilename(outNameRaw, 'p0p-merged').replace(/\.pdf$/i, '') + '.pdf';
+      const result = await Exporters.mergePDFs(
+        state.mergeQueue,
+        {
+          title: outNameRaw,
+          addPageNumbers: $('mergePageNumbers').checked
+        },
+        (pct, msg) => {
+          progFill.style.width = pct + '%';
+          progPct.textContent = pct + '%';
+          progText.textContent = msg;
+        }
+      );
+
+      Exporters.downloadBlob(result.blob, safeName);
+
+      if ($('mergeSaveOutput').checked) {
+        const analysis = await Parsers.analyzeFile({ kind: 'pdf', ext: 'pdf', name: safeName }, result.buffer);
+        await DB.saveFile({
+          name: safeName, ext: 'pdf', kind: 'pdf', mime: 'application/pdf',
+          size: result.size, tag: state.settings.tags[0] || 'عام',
+          note: `ملف مدمج من ${state.mergeQueue.length} ملفات بترتيب مخصص`,
+          reportDate: UI.todayISO(), source: 'merged',
+          buffer: result.buffer, analysis
+        });
+        await refreshFiles(true);
+      }
+
+      UI.toast(`تم دمج ${state.mergeQueue.length} ملفات (${result.pageCount} صفحة) وتحميلها!`);
+    } catch (err) {
+      UI.toast(err.message, 'error', 5000);
+      progText.textContent = err.message;
+    } finally {
+      btn.disabled = state.mergeQueue.length < 1;
+      setTimeout(() => progWrap.classList.add('hidden'), 2200);
+    }
+  }
+
+  /* ---------------- DATA -> EXCEL / PDF VIEW ---------------- */
+  function setDataMode(mode) {
+    state.dataMode = mode;
+    document.querySelectorAll('[data-data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.dataMode === mode));
+    $('dataPastePane').classList.toggle('hidden', mode !== 'paste');
+    $('dataTablePane').classList.toggle('hidden', mode !== 'table');
+    if (mode === 'table') renderDataEditor();
+  }
+
+  function parsePasteAndLoad(showToast = true) {
+    const raw = $('dataRawInput').value;
+    const parsed = Parsers.parseSmartData(raw);
+    state.dataFormatLabel = parsed.format;
+    state.dataHeaders = parsed.headers.length ? parsed.headers : ['العمود 1'];
+    state.dataRows = parsed.rows;
+    $('dataFormatPill').textContent = `الصيغة المكتشفة: ${parsed.format} (${parsed.rows.length} صف × ${state.dataHeaders.length} عمود)`;
+    renderDataPreview();
+    if (showToast && raw.trim()) UI.toast(`تم تحليل البيانات كـ ${parsed.format}`);
+  }
+
+  function renderDataEditor() {
+    const tbl = $('dataEditTable');
+    if (!tbl) return;
+    const headHtml = `
+      <tr>
+        <th class="row-idx">#</th>
+        ${state.dataHeaders.map((h, ci) => `
+          <th>
+            <div style="display:flex;align-items:center;gap:2px;">
+              <input type="text" data-col-header="${ci}" value="${UI.escapeHtml(h)}" aria-label="اسم العمود ${ci + 1}">
+              ${state.dataHeaders.length > 1 ? `<button type="button" class="btn btn-ghost btn-icon-sm" data-del-col="${ci}" title="حذف العمود" style="width:24px;height:24px;min-height:24px;color:var(--danger);">${UI.icons.x}</button>` : ''}
+            </div>
+          </th>
+        `).join('')}
+        <th style="width:36px;"></th>
+      </tr>
+    `;
+    const bodyHtml = state.dataRows.map((row, ri) => `
+      <tr>
+        <td class="row-idx">${ri + 1}</td>
+        ${state.dataHeaders.map((_, ci) => `
+          <td><input type="text" data-row="${ri}" data-col="${ci}" value="${UI.escapeHtml(row[ci] ?? '')}"></td>
+        `).join('')}
+        <td style="text-align:center;">
+          <button type="button" class="btn btn-ghost btn-icon-sm" data-del-row="${ri}" title="حذف الصف" style="width:26px;height:26px;min-height:26px;color:var(--danger);">${UI.icons.trash}</button>
+        </td>
+      </tr>
+    `).join('');
+    tbl.innerHTML = `<thead>${headHtml}</thead><tbody>${bodyHtml}</tbody>`;
+  }
+
+  function getDataConfig() {
+    return {
+      title: $('dataTitle').value.trim() || 'تقرير البيانات',
+      subtitle: $('dataSubtitle').value.trim(),
+      sheetName: $('dataSheetName').value.trim() || 'البيانات',
+      author: state.settings.author || '',
+      notes: $('dataNotes').value.trim(),
+      palette: state.dataPalette,
+      includeTotals: $('dataIncludeTotals').checked,
+      landscape: $('dataLandscape').checked
+    };
+  }
+
+  function renderDataPreview() {
+    const stats = Parsers.computeTableStats(state.dataHeaders, state.dataRows);
+    const html = Exporters.buildDataReportHTML(getDataConfig(), state.dataHeaders, state.dataRows, stats);
+    $('dataPreview').innerHTML = html;
+  }
+
+  function loadTemplate(key) {
+    const tpl = TEMPLATES[key];
+    if (!tpl) return;
+    $('dataTitle').value = tpl.title;
+    state.dataHeaders = [...tpl.headers];
+    state.dataRows = tpl.rows.map((r) => [...r]);
+    // Also populate paste box as TSV for instant visibility
+    $('dataRawInput').value = [tpl.headers.join('\t'), ...tpl.rows.map((r) => r.join('\t'))].join('\n');
+    state.dataFormatLabel = 'قالب جاهز';
+    $('dataFormatPill').textContent = `تم تحميل قالب: ${tpl.title}`;
+    renderDataEditor();
+    renderDataPreview();
+    UI.toast(`تم تحميل قالب "${tpl.title}"`);
+  }
+
+  async function importFileIntoDataEditor(file) {
+    if (!file) return;
+    const info = detectFileKind(file.name);
+    if (!info || info.kind !== 'excel') {
+      // Try JSON
+      if (file.name.toLowerCase().endsWith('.json')) {
+        const text = await file.text();
+        $('dataRawInput').value = text;
+        parsePasteAndLoad(true);
+        setDataMode('paste');
+        return;
+      }
+      UI.toast('يدعم الاستيراد هنا: CSV, TSV, TXT, JSON, XLSX, XLS', 'warn');
+      return;
+    }
+    const buf = await file.arrayBuffer();
+    const analysis = await Parsers.analyzeFile({ kind: 'excel', ext: info.ext, name: file.name }, buf);
+    const sh = analysis.sheets?.[0];
+    if (sh && sh.headers?.length) {
+      $('dataTitle').value = UI.stripExt(file.name);
+      state.dataHeaders = sh.headers;
+      state.dataRows = sh.previewRows || [];
+      $('dataFormatPill').textContent = `تم الاستيراد من "${file.name}" (${sh.rowCount} صف)`;
+      setDataMode('table');
+      renderDataPreview();
+      UI.toast('تم استيراد الجدول إلى المحرر!');
+    } else {
+      UI.toast(analysis.note || 'تعذّر قراءة الجدول.', 'warn');
+    }
+  }
+
+  /* ---------------- SETTINGS VIEW ---------------- */
+  function renderSettings() {
+    $('settingAuthor').value = state.settings.author || '';
+    $('settingGeminiKey').value = state.settings.geminiKey || '';
+    $('settingGeminiModel').value = state.settings.geminiModel || 'gemini-2.5-flash';
+
+    // Tags manager
+    const tagsEl = $('tagsManager');
+    if (tagsEl) {
+      tagsEl.innerHTML = (state.settings.tags || []).map((t) => `
+        <span class="badge tag" style="padding:5px 10px;font-size:0.82rem;gap:6px;">
+          ${UI.escapeHtml(t)}
+          <button type="button" data-remove-tag="${UI.escapeHtml(t)}" style="border:none;background:none;padding:0;color:var(--danger);font-weight:800;line-height:1;">×</button>
+        </span>
+      `).join('');
+    }
+
+    // Library status pills
+    const st = Parsers.getLibStatus();
+    const grid = $('libStatusGrid');
+    if (grid) {
+      const items = [
+        { name: 'PDF-lib (دمج PDF)', ok: st.pdfLib },
+        { name: 'PDF.js (استخراج النصوص)', ok: st.pdfjs },
+        { name: 'SheetJS (Excel)', ok: st.xlsx },
+        { name: 'html2pdf (تصدير مباشر)', ok: st.html2pdf }
+      ];
+      grid.innerHTML = items.map((i) => `
+        <div class="lib-pill">
+          <span>${i.name}</span>
+          <span class="dot ${i.ok ? 'ok' : 'miss'}" title="${i.ok ? 'جاهزة' : 'غير محمّلة'}"></span>
+        </div>
+      `).join('');
+    }
+
+    const installBtn = $('btnInstallPwa');
+    if (installBtn) installBtn.classList.toggle('hidden', !state.deferredPrompt);
+  }
+
+  /* ---------------- EVENT BINDINGS ---------------- */
+  function bindEvents() {
+    // Navigation
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.nav));
+    });
+
+    // Theme toggle
+    const toggleTheme = () => {
+      const next = state.settings.theme === 'dark' ? 'light' : 'dark';
+      state.settings = DB.saveSettings({ theme: next });
+      applyTheme(next);
+    };
+    $('themeToggleDesk')?.addEventListener('click', toggleTheme);
+    $('themeToggleMob')?.addEventListener('click', toggleTheme);
+
+    // Reload missing vendor libs banner button
+    $('btnReloadLibsBanner')?.addEventListener('click', async () => {
+      UI.toast('جاري تحميل المكتبات المساعدة...');
+      await Parsers.reloadMissingLibs();
+      renderLibStatusBanner();
+      if (state.view === 'settings') renderSettings();
+      const st = Parsers.getLibStatus();
+      if (st.pdfLib && st.pdfjs && st.xlsx) UI.toast('تم تحميل وتخزين جميع المكتبات أوفلاين!');
+      else UI.toast('تحقق من اتصالك بالإنترنت وحاول مرة أخرى.', 'warn');
+    });
+
+    // Library upload
+    const dz = $('libDropzone');
+    const fileInput = $('libFileInput');
+    if (dz && fileInput) {
+      dz.addEventListener('click', (e) => {
+        if (!e.target.closest('button')) fileInput.click();
+      });
+      $('btnPickFiles')?.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+      fileInput.addEventListener('change', (e) => handleLibraryUpload(e.target.files));
+      ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('dragover'); }));
+      ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('dragover'); }));
+      dz.addEventListener('drop', (e) => handleLibraryUpload(e.dataTransfer.files));
+    }
+
+    // Search & sort
+    $('libSearch')?.addEventListener('input', (e) => { state.search = e.target.value; renderLibrary(); });
+    $('libSort')?.addEventListener('change', (e) => { state.sortBy = e.target.value; renderLibrary(); });
+
+    // Filter chips
+    $('filterChips')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      if (btn.dataset.filterReset) { state.filterKind = 'all'; state.filterTag = 'all'; }
+      else if (btn.dataset.filterKind) { state.filterKind = state.filterKind === btn.dataset.filterKind ? 'all' : btn.dataset.filterKind; }
+      else if (btn.dataset.filterTag) { state.filterTag = state.filterTag === btn.dataset.filterTag ? 'all' : btn.dataset.filterTag; }
+      renderLibrary();
+    });
+
+    // Selection bar
+    $('btnSelClear')?.addEventListener('click', () => { state.selectedIds.clear(); renderLibrary(); });
+    $('btnSelToReport')?.addEventListener('click', () => {
+      state.reportSelectedIds = new Set(state.selectedIds);
+      switchView('report');
+      generateCompositeReport(false);
+    });
+    $('btnSelToMerge')?.addEventListener('click', async () => {
+      const added = await addStoredPdfsToMerge([...state.selectedIds]);
+      if (added) { switchView('merge'); UI.toast(`تم إرسال ${added} ملف PDF للدمج`); }
+      else UI.toast('لم يتم تحديد أي ملف PDF.', 'warn');
+    });
+    $('btnSelDelete')?.addEventListener('click', async () => {
+      const ok = await UI.confirmDialog(`هل أنت متأكد من حذف ${state.selectedIds.size} ملف نهائياً من p0p؟`, 'حذف نهائي', true);
+      if (!ok) return;
+      for (const id of state.selectedIds) await DB.deleteFile(id);
+      state.selectedIds.clear();
+      await refreshFiles();
+      UI.toast('تم حذف الملفات المحددة');
+    });
+
+    // File card actions
+    $('fileGrid')?.addEventListener('click', async (e) => {
+      const card = e.target.closest('.file-card');
+      if (!card) return;
+      const id = card.dataset.fileId;
+      const action = e.target.closest('[data-action]')?.dataset.action;
+      if (!action) return;
+      if (action === 'toggle-select') {
+        if (state.selectedIds.has(id)) state.selectedIds.delete(id);
+        else state.selectedIds.add(id);
+        renderLibrary();
+      } else if (action === 'preview') openFileDetails(id);
+      else if (action === 'download') downloadStoredFile(id);
+      else if (action === 'edit') openEditFileModal(id);
+      else if (action === 'to-merge') {
+        await addStoredPdfsToMerge([id]);
+        switchView('merge');
+        UI.toast('تمت إضافة الملف إلى قائمة الدمج');
+      } else if (action === 'delete') {
+        const f = state.files.find((x) => x.id === id);
+        const ok = await UI.confirmDialog(`حذف الملف "${f?.name || ''}" من مكتبة p0p؟`, 'حذف', true);
+        if (!ok) return;
+        await DB.deleteFile(id);
+        await refreshFiles();
+        UI.toast('تم حذف الملف');
+      }
+    });
+
+    // Composite Report View
+    document.querySelectorAll('[data-rpt-preset]').forEach((b) => {
+      b.addEventListener('click', () => applyReportPreset(b.dataset.rptPreset));
+    });
+    $('reportPickerList')?.addEventListener('change', (e) => {
+      const cb = e.target.closest('input[data-rpt-id]');
+      if (!cb) return;
+      if (cb.checked) state.reportSelectedIds.add(cb.dataset.rptId);
+      else state.reportSelectedIds.delete(cb.dataset.rptId);
+      renderReportPicker();
+    });
+    $('rptPalettes')?.addEventListener('click', (e) => {
+      const sw = e.target.closest('.swatch');
+      if (!sw) return;
+      state.reportPalette = sw.dataset.palette;
+      $('rptPalettes').querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s === sw));
+      if (state.reportGeneratedHtml) generateCompositeReport(Boolean(state.reportAiSummary));
+    });
+    $('btnGenerateReport')?.addEventListener('click', () => generateCompositeReport(false));
+    $('btnGenerateAI')?.addEventListener('click', runAiReportSummary);
+
+    // Report exports
+    $('btnRptPrint')?.addEventListener('click', () => {
+      if (!state.reportGeneratedHtml) generateCompositeReport(false);
+      Exporters.printView('view-report', $('rptLandscape').checked);
+    });
+    $('btnRptDownloadPdf')?.addEventListener('click', async () => {
+      if (!state.reportGeneratedHtml) generateCompositeReport(false);
+      const sheet = $('reportPreview').querySelector('.report-sheet');
+      if (!sheet) return;
+      try {
+        UI.toast('جاري تجهيز ملف PDF...');
+        const cfg = getReportConfig();
+        await Exporters.downloadDirectPDF(sheet, cfg.title, cfg.landscape);
+        UI.toast('تم تحميل ملف PDF بنجاح!');
+      } catch (err) {
+        if (err.message === 'NO_HTML2PDF') {
+          UI.toast('تم فتح وضع الحفظ كـ PDF بجودة فائقة ونص عربي قابل للبحث!', 'warn', 4000);
+          Exporters.printView('view-report', $('rptLandscape').checked);
+        } else {
+          UI.toast('تعذّر التصدير المباشر: ' + err.message, 'error');
+        }
+      }
+    });
+    $('btnRptExportExcel')?.addEventListener('click', () => {
+      const files = getSelectedReportFiles();
+      if (!files.length) { UI.toast('اختر ملفات التقرير أولاً.', 'warn'); return; }
+      const res = Exporters.exportCompositeReportExcel(getReportConfig(), files, state.reportAiSummary);
+      UI.toast(res.fallback ? 'تم التصدير كـ CSV متوافق مع Excel العربي!' : `تم تصدير ${res.filename} بنجاح!`);
+    });
+    $('btnRptExportHtml')?.addEventListener('click', () => {
+      if (!state.reportGeneratedHtml) generateCompositeReport(false);
+      if (!state.reportGeneratedHtml) return;
+      const res = Exporters.exportStandaloneHTML(state.reportGeneratedHtml, getReportConfig().title);
+      UI.toast(`تم حفظ ${res.filename}`);
+    });
+    $('btnRptSaveToLib')?.addEventListener('click', async () => {
+      if (!state.reportGeneratedHtml) generateCompositeReport(false);
+      const sheet = $('reportPreview').querySelector('.report-sheet');
+      if (!sheet) return;
+      const cfg = getReportConfig();
+      if (window.html2pdf) {
+        try {
+          UI.toast('جاري حفظ نسخة PDF في المكتبة...');
+          const opt = {
+            margin: [10, 10, 10, 10],
+            image: { type: 'jpeg', quality: 0.94 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: cfg.landscape ? 'landscape' : 'portrait' }
+          };
+          const blob = await window.html2pdf().set(opt).from(sheet).outputPdf('blob');
+          const buffer = await blob.arrayBuffer();
+          const fname = UI.sanitizeFilename(cfg.title, 'p0p-report') + '.pdf';
+          const analysis = await Parsers.analyzeFile({ kind: 'pdf', ext: 'pdf', name: fname }, buffer);
+          await DB.saveFile({
+            name: fname, ext: 'pdf', kind: 'pdf', mime: 'application/pdf', size: blob.size,
+            tag: state.settings.tags[0] || 'عام', note: 'تقرير شامل مُنشأ بواسطة p0p',
+            reportDate: UI.todayISO(), source: 'generated', buffer, analysis
+          });
+          await refreshFiles(true);
+          UI.toast('تم حفظ نسخة التقرير داخل مكتبة p0p!');
+          return;
+        } catch {}
+      }
+      // Fallback: save Excel snapshot into library
+      const files = getSelectedReportFiles();
+      const res = Exporters.exportCompositeReportExcel(cfg, files, state.reportAiSummary);
+      const analysis = await Parsers.analyzeFile({ kind: 'excel', ext: res.ext, name: res.filename }, res.buffer);
+      await DB.saveFile({
+        name: res.filename, ext: res.ext, kind: 'excel', mime: res.mime, size: res.blob.size,
+        tag: state.settings.tags[0] || 'عام', note: 'تقرير شامل مُنشأ بواسطة p0p',
+        reportDate: UI.todayISO(), source: 'generated', buffer: res.buffer, analysis
+      });
+      await refreshFiles(true);
+      UI.toast('تم حفظ نسخة التقرير داخل مكتبة p0p!');
+    });
+
+    // PDF Merge View
+    $('btnMergeFromLib')?.addEventListener('click', openMergeLibraryPicker);
+    $('btnMergeUpload')?.addEventListener('click', () => $('mergeFileInput')?.click());
+    $('mergeFileInput')?.addEventListener('change', (e) => addFilesToMerge(e.target.files));
+    $('btnMergeClear')?.addEventListener('click', () => { state.mergeQueue = []; renderMergeQueue(); });
+    $('btnApplyMergeOrder')?.addEventListener('click', applyQuickMergeOrder);
+    $('mergeOrderBox')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); applyQuickMergeOrder(); }
+    });
+    $('btnReverseMergeOrder')?.addEventListener('click', () => { state.mergeQueue.reverse(); renderMergeQueue(); UI.toast('تم عكس الترتيب'); });
+    $('btnRunMerge')?.addEventListener('click', runMerge);
+
+    const mergeList = $('mergeList');
+    if (mergeList) {
+      mergeList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.idx, 10);
+        const action = btn.dataset.action;
+        if (action === 'move-up' && idx > 0) {
+          [state.mergeQueue[idx - 1], state.mergeQueue[idx]] = [state.mergeQueue[idx], state.mergeQueue[idx - 1]];
+          renderMergeQueue();
+        } else if (action === 'move-down' && idx < state.mergeQueue.length - 1) {
+          [state.mergeQueue[idx + 1], state.mergeQueue[idx]] = [state.mergeQueue[idx], state.mergeQueue[idx + 1]];
+          renderMergeQueue();
+        } else if (action === 'remove') {
+          state.mergeQueue.splice(idx, 1);
+          renderMergeQueue();
+        }
+      });
+      mergeList.addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-action="range"]');
+        if (inp) {
+          const idx = parseInt(inp.dataset.idx, 10);
+          if (state.mergeQueue[idx]) state.mergeQueue[idx].range = inp.value;
+        }
+      });
+      mergeList.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target.closest('.order-num-input')) {
+          e.preventDefault();
+          applyQuickMergeOrder();
+        }
+      });
+      // Drag & drop reorder
+      mergeList.addEventListener('dragstart', (e) => {
+        const row = e.target.closest('.merge-item');
+        if (!row) return;
+        state.dragIndex = parseInt(row.dataset.idx, 10);
+        row.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      mergeList.addEventListener('dragend', (e) => {
+        e.target.closest('.merge-item')?.classList.remove('dragging');
+        mergeList.querySelectorAll('.drag-over').forEach((x) => x.classList.remove('drag-over'));
+        state.dragIndex = null;
+      });
+      mergeList.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        const row = e.target.closest('.merge-item');
+        mergeList.querySelectorAll('.drag-over').forEach((x) => x.classList.remove('drag-over'));
+        if (row) row.classList.add('drag-over');
+      });
+      mergeList.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const row = e.target.closest('.merge-item');
+        if (!row || state.dragIndex === null) return;
+        const targetIdx = parseInt(row.dataset.idx, 10);
+        if (targetIdx !== state.dragIndex) {
+          const [moved] = state.mergeQueue.splice(state.dragIndex, 1);
+          state.mergeQueue.splice(targetIdx, 0, moved);
+          renderMergeQueue();
+        }
+      });
+    }
+
+    // Data -> Excel / PDF View
+    document.querySelectorAll('[data-data-mode]').forEach((b) => {
+      b.addEventListener('click', () => setDataMode(b.dataset.dataMode));
+    });
+    $('btnParseData')?.addEventListener('click', () => parsePasteAndLoad(true));
+    $('dataRawInput')?.addEventListener('input', () => {
+      clearTimeout(state._parseTimer);
+      state._parseTimer = setTimeout(() => parsePasteAndLoad(false), 350);
+    });
+    $('dataTemplateSelect')?.addEventListener('change', (e) => {
+      if (e.target.value) { loadTemplate(e.target.value); e.target.value = ''; }
+    });
+    $('btnDataImportFile')?.addEventListener('click', () => $('dataImportInput')?.click());
+    $('dataImportInput')?.addEventListener('change', (e) => importFileIntoDataEditor(e.target.files[0]));
+
+    $('btnAddRow')?.addEventListener('click', () => {
+      state.dataRows.push(state.dataHeaders.map(() => ''));
+      renderDataEditor(); renderDataPreview();
+    });
+    $('btnAddCol')?.addEventListener('click', () => {
+      state.dataHeaders.push(`عمود ${state.dataHeaders.length + 1}`);
+      state.dataRows.forEach((r) => r.push(''));
+      renderDataEditor(); renderDataPreview();
+    });
+    $('dataEditTable')?.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.dataset.colHeader !== undefined) {
+        state.dataHeaders[parseInt(t.dataset.colHeader, 10)] = t.value;
+      } else if (t.dataset.row !== undefined) {
+        state.dataRows[parseInt(t.dataset.row, 10)][parseInt(t.dataset.col, 10)] = t.value;
+      }
+      renderDataPreview();
+    });
+    $('dataEditTable')?.addEventListener('click', (e) => {
+      const delRow = e.target.closest('[data-del-row]');
+      if (delRow) {
+        state.dataRows.splice(parseInt(delRow.dataset.delRow, 10), 1);
+        renderDataEditor(); renderDataPreview();
+        return;
+      }
+      const delCol = e.target.closest('[data-del-col]');
+      if (delCol && state.dataHeaders.length > 1) {
+        const ci = parseInt(delCol.dataset.delCol, 10);
+        state.dataHeaders.splice(ci, 1);
+        state.dataRows.forEach((r) => r.splice(ci, 1));
+        renderDataEditor(); renderDataPreview();
+      }
+    });
+
+    ['dataTitle', 'dataSubtitle', 'dataNotes', 'dataIncludeTotals'].forEach((id) => {
+      $(id)?.addEventListener('input', renderDataPreview);
+      $(id)?.addEventListener('change', renderDataPreview);
+    });
+    $('dataPalettes')?.addEventListener('click', (e) => {
+      const sw = e.target.closest('.swatch');
+      if (!sw) return;
+      state.dataPalette = sw.dataset.palette;
+      $('dataPalettes').querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s === sw));
+      renderDataPreview();
+    });
+
+    $('btnDataExportExcel')?.addEventListener('click', () => {
+      const cfg = getDataConfig();
+      const res = Exporters.exportExcelFromTables({
+        filename: cfg.title,
+        sheets: [{
+          name: cfg.sheetName,
+          title: cfg.title,
+          subtitle: cfg.subtitle,
+          headers: state.dataHeaders,
+          rows: state.dataRows,
+          includeTotals: cfg.includeTotals
+        }]
+      });
+      UI.toast(res.fallback ? 'تم تحميل الملف بصيغة CSV متوافق مع Excel العربي!' : `تم تحميل ${res.filename} بنجاح!`);
+    });
+    $('btnDataPrintPdf')?.addEventListener('click', () => {
+      renderDataPreview();
+      Exporters.printView('view-data', $('dataLandscape').checked);
+    });
+    $('btnDataDownloadPdf')?.addEventListener('click', async () => {
+      renderDataPreview();
+      const sheet = $('dataPreview').querySelector('.report-sheet');
+      if (!sheet) return;
+      try {
+        UI.toast('جاري تجهيز ملف PDF...');
+        const cfg = getDataConfig();
+        await Exporters.downloadDirectPDF(sheet, cfg.title, cfg.landscape);
+        UI.toast('تم تحميل ملف PDF بنجاح!');
+      } catch (err) {
+        if (err.message === 'NO_HTML2PDF') {
+          UI.toast('تم فتح وضع الحفظ كـ PDF بنص عربي قابل للبحث!', 'warn', 4000);
+          Exporters.printView('view-data', $('dataLandscape').checked);
+        } else {
+          UI.toast('تعذّر التصدير: ' + err.message, 'error');
+        }
+      }
+    });
+    $('btnDataExportHtml')?.addEventListener('click', () => {
+      renderDataPreview();
+      const res = Exporters.exportStandaloneHTML($('dataPreview').innerHTML, getDataConfig().title);
+      UI.toast(`تم حفظ ${res.filename}`);
+    });
+    $('btnDataSaveLib')?.addEventListener('click', async () => {
+      const cfg = getDataConfig();
+      const res = Exporters.exportExcelFromTables({
+        filename: cfg.title,
+        sheets: [{ name: cfg.sheetName, headers: state.dataHeaders, rows: state.dataRows, includeTotals: cfg.includeTotals }]
+      });
+      const analysis = await Parsers.analyzeFile({ kind: 'excel', ext: res.ext, name: res.filename }, res.buffer);
+      await DB.saveFile({
+        name: res.filename, ext: res.ext, kind: 'excel', mime: res.mime, size: res.blob.size,
+        tag: state.settings.tags[0] || 'عام', note: 'جدول بيانات مُنشأ بواسطة p0p',
+        reportDate: UI.todayISO(), source: 'generated', buffer: res.buffer, analysis
+      });
+      await refreshFiles(true);
+      UI.toast('تم حفظ الملف في مكتبة p0p وتحميل نسخة منه!');
+    });
+
+    // Settings
+    $('btnSaveSettings')?.addEventListener('click', () => {
+      state.settings = DB.saveSettings({
+        author: $('settingAuthor').value.trim(),
+        geminiKey: $('settingGeminiKey').value.trim(),
+        geminiModel: $('settingGeminiModel').value
+      });
+      UI.toast('تم حفظ الإعدادات محلياً على جهازك');
+    });
+    $('btnToggleKeyVis')?.addEventListener('click', () => {
+      const inp = $('settingGeminiKey');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+    $('btnAddTag')?.addEventListener('click', () => {
+      const val = $('newTagInput').value.trim();
+      if (!val) return;
+      if (!state.settings.tags.includes(val)) {
+        state.settings = DB.saveSettings({ tags: [...state.settings.tags, val] });
+        $('newTagInput').value = '';
+        renderSettings();
+        renderLibrary();
+        UI.toast(`تمت إضافة التصنيف "${val}"`);
+      }
+    });
+    $('tagsManager')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-tag]');
+      if (!btn) return;
+      const t = btn.dataset.removeTag;
+      if (state.settings.tags.length <= 1) { UI.toast('يجب إبقاء تصنيف واحد على الأقل.', 'warn'); return; }
+      state.settings = DB.saveSettings({ tags: state.settings.tags.filter((x) => x !== t) });
+      renderSettings(); renderLibrary();
+    });
+    $('btnReloadLibsSettings')?.addEventListener('click', async () => {
+      UI.toast('جاري تحديث المكتبات...');
+      await Parsers.reloadMissingLibs();
+      renderSettings();
+      renderLibStatusBanner();
+      UI.toast('تم تحديث حالة المكتبات');
+    });
+    $('btnExportBackup')?.addEventListener('click', async () => {
+      const data = await DB.exportMetadataBackup();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      Exporters.downloadBlob(blob, `p0p-backup-${UI.todayISO()}.json`);
+      UI.toast('تم تصدير النسخة الاحتياطية');
+    });
+    $('btnImportBackup')?.addEventListener('click', () => $('backupImportInput')?.click());
+    $('backupImportInput')?.addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        const n = await DB.importMetadataBackup(parsed);
+        state.settings = DB.getSettings();
+        applyTheme(state.settings.theme);
+        await refreshFiles();
+        renderSettings();
+        UI.toast(`تمت استعادة ${n} سجل بنجاح!`);
+      } catch (err) {
+        UI.toast('تعذّر استعادة النسخة: ' + err.message, 'error');
+      }
+      e.target.value = '';
+    });
+    $('btnClearAllData')?.addEventListener('click', async () => {
+      const ok = await UI.confirmDialog('سيتم حذف جميع التقارير والملفات المحفوظة محلياً داخل p0p بشكل نهائي. هل أنت متأكد؟', 'مسح الكل', true);
+      if (!ok) return;
+      await DB.clearAllFiles();
+      state.mergeQueue = [];
+      state.reportSelectedIds.clear();
+      state.selectedIds.clear();
+      await refreshFiles();
+      UI.toast('تم مسح جميع البيانات');
+    });
+    $('btnInstallPwa')?.addEventListener('click', async () => {
+      if (!state.deferredPrompt) return;
+      state.deferredPrompt.prompt();
+      await state.deferredPrompt.userChoice;
+      state.deferredPrompt = null;
+      renderSettings();
+    });
+  }
+
+  /* ---------------- INIT ---------------- */
+  async function init() {
+    applyTheme(state.settings.theme);
+    if ($('uploadDefaultDate')) $('uploadDefaultDate').value = UI.todayISO();
+    if ($('mergeOutputName')) $('mergeOutputName').value = `p0p-merged-${UI.todayISO()}`;
+    if ($('dataTitle')) $('dataTitle').value = 'تقرير البيانات';
+
+    bindEvents();
+
+    // Seed sample TSV text into paste box for first-time friendliness
+    if ($('dataRawInput')) {
+      $('dataRawInput').value = [
+        state.dataHeaders.join('\t'),
+        ...state.dataRows.map((r) => r.join('\t'))
+      ].join('\n');
+    }
+
+    await refreshFiles(true);
+    window.P0P.refreshLibrary = refreshFiles;
+    if (window.P0P.Offer) window.P0P.Offer.init();
+    // Select all files for composite report by default if any exist
+    if (state.files.length) state.files.forEach((f) => state.reportSelectedIds.add(f.id));
+
+    renderLibStatusBanner();
+    setTimeout(renderLibStatusBanner, 2500);
+
+    // PWA Install Event
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+      if (state.view === 'settings') renderSettings();
+    });
+
+    // Register Service Worker only on http/https (avoids file:// errors)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+  </script>
+</body>
 </html>`;
     const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
     downloadBlob(blob, `${safeName}.html`);
