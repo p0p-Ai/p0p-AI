@@ -1,16 +1,11 @@
 /* p0p Service Worker — Offline App Shell + Vendor Caching */
-const CACHE_NAME = 'p0p-cache-v1.0.0';
+const CACHE_NAME = 'p0p-cache-v1.1.0';
 const APP_SHELL = [
   './',
-  './index.html',
+  './index.html'
+];
+const OPTIONAL_ASSETS = [
   './manifest.json',
-  './css/styles.css',
-  './js/db.js',
-  './js/ui.js',
-  './js/parsers.js',
-  './js/exporters.js',
-  './js/ai.js',
-  './js/app.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png'
@@ -26,7 +21,10 @@ const VENDOR_HOSTS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(APP_SHELL).catch(() => {});
+      await Promise.all(OPTIONAL_ASSETS.map((url) => cache.add(url).catch(() => {})));
+    })
   );
   self.skipWaiting();
 });
@@ -46,7 +44,6 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Never cache Gemini API or external POST/dynamic endpoints
   if (url.hostname.includes('generativelanguage.googleapis.com')) return;
 
   const isSameOrigin = url.origin === self.location.origin;
@@ -55,7 +52,6 @@ self.addEventListener('fetch', (event) => {
   if (!isSameOrigin && !isVendor) return;
 
   if (isVendor) {
-    // Cache-first for immutable CDN libraries & fonts
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
@@ -71,7 +67,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first with offline cache fallback for local app shell
   event.respondWith(
     fetch(req)
       .then((res) => {
