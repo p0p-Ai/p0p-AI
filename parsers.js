@@ -7,7 +7,6 @@
     pdfjs: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
     pdfjsWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
     xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
-    exceljs: 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',
     html2pdf: 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
     qrcode: 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',
     mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
@@ -29,7 +28,6 @@
       pdfLib: typeof window.PDFLib !== 'undefined',
       pdfjs: typeof window.pdfjsLib !== 'undefined',
       xlsx: typeof window.XLSX !== 'undefined',
-      exceljs: typeof window.ExcelJS !== 'undefined',
       html2pdf: typeof window.html2pdf !== 'undefined',
       qrcode: typeof window.qrcode !== 'undefined',
       mammoth: typeof window.mammoth !== 'undefined',
@@ -62,7 +60,6 @@
       }).catch(() => false));
     }
     if (!st.xlsx) tasks.push(loadScript(VENDOR_URLS.xlsx).catch(() => false));
-    if (!st.exceljs) tasks.push(loadScript(VENDOR_URLS.exceljs).catch(() => false));
     if (!st.html2pdf) tasks.push(loadScript(VENDOR_URLS.html2pdf).catch(() => false));
     if (!st.qrcode) tasks.push(loadScript(VENDOR_URLS.qrcode).catch(() => false));
     if (!st.mammoth) tasks.push(loadScript(VENDOR_URLS.mammoth).catch(() => false));

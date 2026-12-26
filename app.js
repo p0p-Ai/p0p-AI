@@ -115,9 +115,8 @@
     document.querySelectorAll('[data-nav]').forEach((btn) => btn.classList.toggle('active', btn.dataset.nav === viewName));
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    if (viewName === 'report') renderReportPicker();
-    if (viewName === 'offer' && window.P0P.Offer) window.P0P.Offer.render();
     if (viewName === 'merge') renderMergeQueue();
+    if (viewName === 'assistant' && window.P0P.Assistant) window.P0P.Assistant.refreshBadge();
     if (viewName === 'data') { renderDataEditor(); renderDataPreview(); }
     if (viewName === 'settings') renderSettings();
   }
@@ -136,7 +135,6 @@
 
     renderLibrary();
     updateSidebarStats();
-    if (state.view === 'report') renderReportPicker();
   }
 
   async function updateSidebarStats() {
@@ -413,17 +411,10 @@
       body: contentHtml,
       footer: `
         <button type="button" class="btn" id="mdlReanalyze">${UI.icons.refresh} إعادة التحليل</button>
-        <button type="button" class="btn" id="mdlSendReport">${UI.icons.report} إرسال للتقرير الشامل</button>
         <button type="button" class="btn btn-primary" id="mdlDownloadFile">${UI.icons.download} تحميل الملف</button>
       `,
       onOpen: (m) => {
         m.querySelector('#mdlDownloadFile').onclick = () => downloadStoredFile(rec);
-        m.querySelector('#mdlSendReport').onclick = () => {
-          state.reportSelectedIds.add(rec.id);
-          UI.closeModal();
-          switchView('report');
-          UI.toast('تمت إضافة الملف إلى التقرير الشامل');
-        };
         m.querySelector('#mdlReanalyze').onclick = async () => {
           if (!rec.buffer) { UI.toast('لا توجد بيانات خام لهذا الملف (استعادة بيانات فقط).', 'warn'); return; }
           const next = await Parsers.analyzeFile(rec, rec.buffer);
@@ -964,7 +955,6 @@
         { name: 'PDF-lib (دمج PDF)', ok: st.pdfLib },
         { name: 'PDF.js (استخراج النصوص)', ok: st.pdfjs },
         { name: 'SheetJS (Excel)', ok: st.xlsx },
-        { name: 'ExcelJS (تصميم عرض السعر)', ok: st.exceljs },
         { name: 'html2pdf (تصدير مباشر)', ok: st.html2pdf },
         { name: 'QR Generator (رمز QR)', ok: st.qrcode },
         { name: 'Mammoth (Word ← PDF)', ok: st.mammoth },
@@ -1054,11 +1044,6 @@
 
     // Selection bar
     $('btnSelClear')?.addEventListener('click', () => { state.selectedIds.clear(); renderLibrary(); });
-    $('btnSelToReport')?.addEventListener('click', () => {
-      state.reportSelectedIds = new Set(state.selectedIds);
-      switchView('report');
-      generateCompositeReport(false);
-    });
     $('btnSelToMerge')?.addEventListener('click', async () => {
       const added = await addStoredPdfsToMerge([...state.selectedIds]);
       if (added) { switchView('merge'); UI.toast(`تم إرسال ${added} ملف PDF للدمج`); }
@@ -1495,9 +1480,9 @@
 
     await refreshFiles(true);
     window.P0P.refreshLibrary = refreshFiles;
-    if (window.P0P.Offer) window.P0P.Offer.init();
     if (window.P0P.PdfTools) window.P0P.PdfTools.init();
     if (window.P0P.PdfSuite) window.P0P.PdfSuite.init();
+    if (window.P0P.Assistant) window.P0P.Assistant.init();
     // Select all files for composite report by default if any exist
     if (state.files.length) state.files.forEach((f) => state.reportSelectedIds.add(f.id));
 
