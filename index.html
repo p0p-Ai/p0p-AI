@@ -122,6 +122,9 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 body {
   margin: 0;
@@ -130,6 +133,9 @@ body {
   color: var(--text);
   line-height: 1.55;
   min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100vw;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -1381,10 +1387,45 @@ a { color: var(--primary-text); }
   .bottom-nav { display: grid; }
   .main-content {
     margin-right: 0;
-    max-width: 100%;
-    padding: calc(var(--topbar-h) + 14px) 12px calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px) + 20px);
+    width: 100%;
+    max-width: 100vw;
+    padding: calc(var(--topbar-h) + 12px) 10px calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px) + 28px);
+    overflow-x: hidden;
   }
-  .page-header h2 { font-size: 1.28rem; }
+  .card { padding: 14px 12px; border-radius: 16px; }
+  .file-actions {
+    gap: 6px;
+  }
+  .file-actions .btn {
+    padding: 7px 10px;
+    min-height: 36px;
+    font-size: 0.8rem;
+  }
+  .file-actions .spacer { display: none; }
+  .file-actions .btn-del-explicit {
+    margin-right: auto;
+    min-width: 68px;
+  }
+  .selection-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .selection-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+  .selection-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding: 8px 6px;
+    min-height: 38px;
+  }
+  .page-header h2 { font-size: 1.24rem; }
   .form-grid, .form-grid.cols-3 { grid-template-columns: 1fr; }
   .file-grid { grid-template-columns: 1fr; }
   .report-sheet { padding: 16px 14px; }
@@ -2058,6 +2099,208 @@ a { color: var(--primary-text); }
   .pt-tool-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* ==========================================================================
+   Extended PDF Suite Styles (Img2PDF, Stamp, QR, Protect, Excel/Word, Compare, Scan)
+   ========================================================================== */
+.pt-stamp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.pt-stamp-btn {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  transition: all 0.14s ease;
+}
+.pt-stamp-btn:hover, .pt-stamp-btn.active {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.pt-img-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.pt-img-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 11px;
+  padding: 8px 10px;
+}
+.pt-img-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: #fff;
+  flex-shrink: 0;
+}
+.pt-img-info { flex: 1; min-width: 0; }
+.pt-img-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: right;
+}
+.pt-img-meta { font-size: 0.74rem; color: var(--text-soft); }
+
+.pt-qr-preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  margin-top: 12px;
+  max-width: 280px;
+}
+.pt-qr-preview-box canvas { display: block; max-width: 100%; height: auto; }
+.pt-qr-label { font-size: 0.82rem; font-weight: 700; text-align: center; color: #0f172a; }
+
+.conv-preview-box {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 18px;
+  max-height: 460px;
+  overflow: auto;
+  box-shadow: var(--shadow-sm);
+}
+.conv-preview-box table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.conv-preview-box th, .conv-preview-box td {
+  border: 1px solid #cbd5e1;
+  padding: 6px 8px;
+  text-align: right;
+}
+.conv-preview-box th {
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.diff-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.diff-kpi {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.diff-kpi strong { display: block; font-size: 1.15rem; font-weight: 800; }
+.diff-kpi span { font-size: 0.74rem; color: var(--text-soft); font-weight: 600; }
+.diff-kpi.added strong { color: #059669; }
+.diff-kpi.removed strong { color: #dc2626; }
+
+.diff-list {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: var(--surface);
+}
+.diff-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  unicode-bidi: plaintext;
+}
+.diff-row:last-child { border-bottom: none; }
+.diff-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  min-width: 24px;
+  text-align: center;
+  border-radius: 6px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+.diff-row.added { background: rgba(16, 185, 129, 0.13); }
+.diff-row.added .diff-tag { background: #059669; color: #fff; }
+.diff-row.removed { background: rgba(239, 68, 68, 0.13); text-decoration: line-through; text-decoration-color: rgba(220,38,38,0.6); }
+.diff-row.removed .diff-tag { background: #dc2626; color: #fff; text-decoration: none; }
+.diff-row.same .diff-tag { background: var(--surface-hover); color: var(--text-soft); }
+
+.scan-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.scan-card {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 11px;
+  padding: 8px;
+  text-align: center;
+}
+.scan-card canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  display: block;
+}
+.scan-card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.pt-badge-pro {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-right: 2px;
+}
+
+@media (max-width: 900px) {
+  .diff-summary { grid-template-columns: repeat(2, 1fr); }
+  .pt-img-row { flex-wrap: wrap; }
+}
+
 </style>
 
   <!-- Lightweight client-side PDF/Excel engines (cached offline by sw.js after first load) -->
@@ -2066,6 +2309,9 @@ a { color: var(--primary-text); }
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@pdfsmaller/pdf-encrypt/dist/pdf-encrypt.umd.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -2121,6 +2367,7 @@ a { color: var(--primary-text); }
         </div>
         <div class="sidebar-actions">
           <button type="button" class="btn btn-sm" id="themeToggleDesk">داكن</button>
+          <button type="button" class="btn btn-sm" id="btnFullscreenDesk" title="ملء الشاشة">⛶</button>
         </div>
       </div>
     </aside>
@@ -2135,6 +2382,9 @@ a { color: var(--primary-text); }
         </div>
       </div>
       <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost btn-icon" id="btnFullscreenMob" aria-label="ملء الشاشة" title="ملء الشاشة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:19px;height:19px;"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
         <button type="button" class="btn btn-ghost btn-icon" data-nav="settings" aria-label="الإعدادات">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
@@ -2699,6 +2949,38 @@ a { color: var(--primary-text); }
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M12 12v6"/></svg>
                 <span>تحويل Word/Excel</span>
               </button>
+              <button type="button" class="pt-tool-btn" data-pt-tool="img2pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>صورة ← PDF</span>
+              </button>
+              <button type="button" class="pt-tool-btn" data-pt-tool="stamp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>ختم PDF <span class="pt-badge-pro">مدفوع</span></span>
+              </button>
+              <button type="button" class="pt-tool-btn" data-pt-tool="qr">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M17 17h4v4h-4z"/></svg>
+                <span>إضافة QR</span>
+              </button>
+              <button type="button" class="pt-tool-btn" data-pt-tool="protect">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>كلمة سر PDF</span>
+              </button>
+              <button type="button" class="pt-tool-btn" data-pt-tool="excel2pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+                <span>Excel ← PDF</span>
+              </button>
+              <button type="button" class="pt-tool-btn" data-pt-tool="word2pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h3"/></svg>
+                <span>Word ← PDF</span>
+              </button>
+              <button type="button" class="pt-tool-btn" data-pt-tool="compare">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/><path d="M10 12h4"/></svg>
+                <span>مقارنة ملفين PDF</span>
+              </button>
+              <button type="button" class="pt-tool-btn" data-pt-tool="scan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                <span>سكان ← PDF</span>
+              </button>
             </div>
 
             <!-- 1. NUMBER PAGES -->
@@ -2879,15 +3161,342 @@ a { color: var(--primary-text); }
               </div>
             </div>
 
-            <!-- 7. CONVERT PDF -> WORD / EXCEL -->
+            <!-- 7. CONVERT PDF -> WORD / EXCEL + EXTRACT PREVIEW -->
             <div class="pt-pane hidden" id="pt-pane-convert">
               <p class="hint" style="margin:0 0 12px;">يستخرج النصوص والجداول من ملفات PDF الرقمية (دعم عربي RTL وإنجليزي). الملفات المصوّرة/الممسوحة ضوئياً (Scanned) لا تحتوي على نص رقمي.</p>
               <div style="margin-bottom:12px;">
                 <label class="check-row"><input type="checkbox" id="ptExcelCombine"> عند التحويل لـ Excel: دمج كل الصفحات في ورقة واحدة (بدلاً من ورقة لكل صفحة)</label>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-primary" id="ptRunExtractPreview">معاينة النصوص والجداول</button>
                 <button type="button" class="btn btn-indigo" id="ptRunToWord">تحويل PDF ← Word (.doc)</button>
                 <button type="button" class="btn btn-excel" id="ptRunToExcel">تحويل PDF ← Excel (.xlsx)</button>
+              </div>
+              <div class="hidden" id="ptExtractPreview" style="margin-top:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:0.88rem;">النصوص المستخرجة</strong>
+                  <button type="button" class="btn btn-sm" id="ptBtnCopyExtract">نسخ النص</button>
+                </div>
+                <textarea class="textarea" id="ptExtractText" style="min-height:140px;" readonly></textarea>
+                <strong style="display:block;font-size:0.88rem;margin:12px 0 6px;">معاينة الجدول المكتشف (أول صفحة بها جدول)</strong>
+                <div class="table-scroll" id="ptExtractTableWrap" style="max-height:240px;"></div>
+              </div>
+            </div>
+
+            <!-- 8. IMAGE -> PDF -->
+            <div class="pt-pane hidden" id="pt-pane-img2pdf">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <input type="file" id="psImgInput" accept="image/*" multiple hidden>
+                <button type="button" class="btn btn-primary" id="psBtnPickImgs">اختيار صور (JPG / PNG / WEBP)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="psBtnClearImgs">مسح القائمة</button>
+              </div>
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label for="psImgPageSize">مقاس الصفحة</label>
+                  <select class="select" id="psImgPageSize">
+                    <option value="a4">A4 قياسي</option>
+                    <option value="fit">تلقائي على مقاس الصورة</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="psImgOrient">الاتجاه</label>
+                  <select class="select" id="psImgOrient">
+                    <option value="auto">تلقائي حسب الصورة</option>
+                    <option value="portrait">عمودي (Portrait)</option>
+                    <option value="landscape">أفقي (Landscape)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="psImgMargin">الهامش</label>
+                  <select class="select" id="psImgMargin">
+                    <option value="0">بدون هامش</option>
+                    <option value="16" selected>صغير</option>
+                    <option value="32">متوسط</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="psImgOutName">اسم الملف الناتج</label>
+                  <input type="text" class="input" id="psImgOutName" placeholder="images-to-pdf">
+                </div>
+              </div>
+              <div class="pt-img-list" id="psImgList"></div>
+              <div style="margin-top:14px;">
+                <button type="button" class="btn btn-pdf" id="psRunImg2Pdf">تحويل الصور إلى PDF وتحميله</button>
+              </div>
+            </div>
+
+            <!-- 9. STAMP ALL PAGES (PAID / APPROVED / CUSTOM IMAGE) -->
+            <div class="pt-pane hidden" id="pt-pane-stamp">
+              <div class="pt-stamp-presets" id="psStampPresets">
+                <button type="button" class="pt-stamp-btn active" data-stamp-text="PAID • مدفوع" data-stamp-color="#dc2626">مدفوع / PAID</button>
+                <button type="button" class="pt-stamp-btn" data-stamp-text="APPROVED • معتمد" data-stamp-color="#059669">معتمد / APPROVED</button>
+                <button type="button" class="pt-stamp-btn" data-stamp-text="ORIGINAL • أصل" data-stamp-color="#1d4ed8">أصل / ORIGINAL</button>
+                <button type="button" class="pt-stamp-btn" data-stamp-text="CONFIDENTIAL • سري" data-stamp-color="#b91c1c">سري / CONFIDENTIAL</button>
+                <button type="button" class="pt-stamp-btn" data-stamp-text="COPY • نسخة" data-stamp-color="#475569">نسخة / COPY</button>
+                <button type="button" class="pt-stamp-btn" data-stamp-text="REJECTED • مرفوض" data-stamp-color="#991b1b">مرفوض / REJECTED</button>
+              </div>
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label for="psStampText">نص الختم</label>
+                  <input type="text" class="input" id="psStampText" value="PAID • مدفوع">
+                </div>
+                <div class="field">
+                  <label for="psStampSub">سطر إضافي / تاريخ (اختياري)</label>
+                  <input type="text" class="input" id="psStampSub" placeholder="مثال: 2026/12/26">
+                </div>
+                <div class="field">
+                  <label for="psStampShape">شكل الختم</label>
+                  <select class="select" id="psStampShape">
+                    <option value="rect">مستطيل رسمي</option>
+                    <option value="circle">دائري رسمي</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="psStampColor">لون الختم</label>
+                  <input type="color" class="input" id="psStampColor" value="#dc2626" style="height:40px;padding:4px;">
+                </div>
+                <div class="field">
+                  <label for="psStampPos">الموضع على الصفحة</label>
+                  <select class="select" id="psStampPos">
+                    <option value="bottom-right">أسفل اليمين</option>
+                    <option value="bottom-left">أسفل اليسار</option>
+                    <option value="bottom-center">أسفل الوسط</option>
+                    <option value="top-right">أعلى اليمين</option>
+                    <option value="top-left">أعلى اليسار</option>
+                    <option value="center">وسط الصفحة</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="psStampScope">تطبيق على</label>
+                  <select class="select" id="psStampScope">
+                    <option value="all">جميع الصفحات</option>
+                    <option value="first">الصفحة الأولى فقط</option>
+                    <option value="last">الصفحة الأخيرة فقط</option>
+                    <option value="range">نطاق محدد</option>
+                  </select>
+                </div>
+                <div class="field hidden" id="psStampRangeWrap">
+                  <label for="psStampRange">أرقام الصفحات</label>
+                  <input type="text" class="input" id="psStampRange" placeholder="1-3, 5">
+                </div>
+                <div class="field">
+                  <label for="psStampSize">حجم الختم (<span id="psStampSizeLbl">26%</span>)</label>
+                  <input type="range" id="psStampSize" min="12" max="55" value="26" style="width:100%;accent-color:var(--primary);">
+                </div>
+                <div class="field">
+                  <label for="psStampOpacity">الشفافية (<span id="psStampOpLbl">75%</span>)</label>
+                  <input type="range" id="psStampOpacity" min="15" max="100" value="75" style="width:100%;accent-color:var(--primary);">
+                </div>
+                <div class="field">
+                  <label for="psStampAngle">زاوية الميل (<span id="psStampAngLbl">-18°</span>)</label>
+                  <input type="range" id="psStampAngle" min="-45" max="45" value="-18" style="width:100%;accent-color:var(--primary);">
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;">
+                <input type="file" id="psStampFileInput" accept="image/*" hidden>
+                <button type="button" class="btn btn-sm" id="psBtnUploadStamp">أو ارفع صورة ختم جاهز (PNG/JPG)</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="psBtnClearStampImg">استخدام ختم النص</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:14px;">
+                <div style="border:1px dashed var(--border-strong);border-radius:12px;padding:18px;background:#fff;min-width:210px;text-align:center;">
+                  <img id="psStampPreviewImg" src="" alt="معاينة الختم" style="max-width:190px;max-height:110px;margin:0 auto;display:block;">
+                </div>
+                <button type="button" class="btn btn-pdf" id="psRunStamp">إضافة الختم لكل الصفحات وتحميل PDF</button>
+              </div>
+            </div>
+
+            <!-- 10. QR CODE -> OPEN FILE -->
+            <div class="pt-pane hidden" id="pt-pane-qr">
+              <div class="status-banner info" style="margin-bottom:12px;">
+                <span>💡 عند مسح رمز الـ QR بكاميرا الموبايل يفتح رابط الملف مباشرة (مثل رابط <strong>Google Drive</strong> أو <strong>Dropbox</strong> أو <strong>GitHub</strong> أو رابط موقعك). لأن ملف الـ PDF نفسه حجمه أكبر من سعة صورة QR (~2.9 KB).</span>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="psQrUrl">رابط الملف المباشر (الذي سيُفتح عند مسح الـ QR)</label>
+                  <input type="url" class="input" id="psQrUrl" style="direction:ltr;text-align:left;" placeholder="https://drive.google.com/file/d/... أو رابط PDF مباشر">
+                </div>
+                <div class="field">
+                  <label for="psQrLabel">عنوان تحت الـ QR (اختياري)</label>
+                  <input type="text" class="input" id="psQrLabel" value="امسح لفتح الملف">
+                </div>
+                <div class="field">
+                  <label for="psQrPos">مكان الـ QR داخل الصفحة</label>
+                  <select class="select" id="psQrPos">
+                    <option value="bottom-left">أسفل اليسار</option>
+                    <option value="bottom-right">أسفل اليمين</option>
+                    <option value="bottom-center">أسفل الوسط</option>
+                    <option value="top-left">أعلى اليسار</option>
+                    <option value="top-right">أعلى اليمين</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="psQrScope">إضافة على</label>
+                  <select class="select" id="psQrScope">
+                    <option value="first">الصفحة الأولى فقط</option>
+                    <option value="last">الصفحة الأخيرة فقط</option>
+                    <option value="all">جميع الصفحات</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="psQrSize">حجم رمز QR (pt)</label>
+                  <input type="number" class="input" id="psQrSize" value="88" min="48" max="200">
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px;">
+                <div class="pt-qr-preview-box">
+                  <canvas id="psQrCanvas"></canvas>
+                  <div class="pt-qr-label" id="psQrPreviewLabel">امسح لفتح الملف</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <button type="button" class="btn btn-primary" id="psRunQr">إضافة QR داخل ملف PDF وتحميله</button>
+                  <button type="button" class="btn btn-sm" id="psBtnDownloadQrPng">تحميل صورة QR وحدها (PNG)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11. PROTECT PDF WITH PASSWORD -->
+            <div class="pt-pane hidden" id="pt-pane-protect">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="psProtectPass">كلمة السر لفتح الملف</label>
+                  <input type="password" class="input" id="psProtectPass" placeholder="اكتب كلمة سر قوية">
+                </div>
+                <div class="field">
+                  <label for="psProtectPass2">تأكيد كلمة السر</label>
+                  <input type="password" class="input" id="psProtectPass2" placeholder="أعد كتابة كلمة السر">
+                </div>
+                <div class="field full">
+                  <label for="psProtectOwner">كلمة سر الصلاحيات / المالك (اختياري)</label>
+                  <input type="password" class="input" id="psProtectOwner" placeholder="اتركها فارغة لاستخدام نفس كلمة السر">
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;margin:12px 0;">
+                <label class="check-row"><input type="checkbox" id="psAllowPrint" checked> السماح بالطباعة</label>
+                <label class="check-row"><input type="checkbox" id="psAllowCopy"> السماح بنسخ النص</label>
+                <label class="check-row"><input type="checkbox" id="psAllowModify"> السماح بالتعديل</label>
+              </div>
+              <p class="hint" style="margin:0 0 12px;">يتم التشفير محلياً داخل المتصفح (AES-256 يتطلب فتح التطبيق عبر <strong>HTTPS</strong> مثل GitHub Pages).</p>
+              <button type="button" class="btn btn-pdf" id="psRunProtect">قفل الملف بكلمة سر وتحميل PDF</button>
+            </div>
+
+            <!-- 12. EXCEL -> PDF -->
+            <div class="pt-pane hidden" id="pt-pane-excel2pdf">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <input type="file" id="psExcelInput" accept=".xlsx,.xls,.xlsm,.csv,.tsv" hidden>
+                <button type="button" class="btn btn-excel" id="psBtnPickExcel">رفع ملف Excel</button>
+                <button type="button" class="btn btn-indigo" id="psBtnExcelFromLib">اختيار من المكتبة</button>
+              </div>
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label for="psExcelSheet">الأوراق المطلوبة</label>
+                  <select class="select" id="psExcelSheet"><option value="__ALL__">كل الأوراق</option></select>
+                </div>
+                <div class="field">
+                  <label for="psExcelTitle">عنوان المستند (اختياري)</label>
+                  <input type="text" class="input" id="psExcelTitle" placeholder="تقرير البيانات">
+                </div>
+                <div class="field" style="justify-content:center;">
+                  <label class="check-row"><input type="checkbox" id="psExcelLand" checked> اتجاه أفقي (موصى به للجداول)</label>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+                <button type="button" class="btn btn-pdf" id="psRunExcel2Pdf">تحويل Excel ← PDF مباشر</button>
+                <button type="button" class="btn" id="psPrintExcel2Pdf">طباعة / PDF (قابل للبحث)</button>
+              </div>
+              <div class="conv-preview-box hidden" id="psExcelPreview"></div>
+            </div>
+
+            <!-- 13. WORD (.DOCX) -> PDF -->
+            <div class="pt-pane hidden" id="pt-pane-word2pdf">
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+                <input type="file" id="psWordInput" accept=".docx" hidden>
+                <button type="button" class="btn btn-indigo" id="psBtnPickWord">رفع ملف Word (.docx)</button>
+                <select class="select" id="psWordDir" style="width:auto;min-width:140px;">
+                  <option value="rtl">اتجاه عربي (RTL)</option>
+                  <option value="ltr">اتجاه إنجليزي (LTR)</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-pdf" id="psRunWord2Pdf">تحويل Word ← PDF مباشر</button>
+                <button type="button" class="btn" id="psPrintWord2Pdf">طباعة / PDF (قابل للبحث)</button>
+              </div>
+              <div class="conv-preview-box hidden" id="psWordPreview"></div>
+            </div>
+
+            <!-- 14. COMPARE 2 PDFS -->
+            <div class="pt-pane hidden" id="pt-pane-compare">
+              <div class="form-grid">
+                <div class="field">
+                  <label>الملف الأول (الأصلي)</label>
+                  <input type="file" id="psCmpAInput" accept=".pdf,application/pdf" hidden>
+                  <button type="button" class="btn" id="psBtnCmpA">اختيار PDF الأول</button>
+                  <span class="hint" id="psCmpAName">لم يُختَر ملف</span>
+                </div>
+                <div class="field">
+                  <label>الملف الثاني (المعدّل)</label>
+                  <input type="file" id="psCmpBInput" accept=".pdf,application/pdf" hidden>
+                  <button type="button" class="btn" id="psBtnCmpB">اختيار PDF الثاني</button>
+                  <span class="hint" id="psCmpBName">لم يُختَر ملف</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;">
+                <button type="button" class="btn btn-primary" id="psRunCompare">مقارنة الملفين واستخراج المختلف</button>
+                <div class="hidden" id="psCmpExportBar" style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="btn btn-sm" id="psCmpFilterDiff">المختلف فقط</button>
+                  <button type="button" class="btn btn-sm" id="psCmpFilterAll">كل السطور</button>
+                  <button type="button" class="btn btn-sm btn-excel" id="psCmpExportExcel">تصدير الفروقات Excel</button>
+                  <button type="button" class="btn btn-sm" id="psCmpExportHtml">تصدير HTML</button>
+                </div>
+              </div>
+              <div class="hidden" id="psCmpResult"></div>
+            </div>
+
+            <!-- 15. SCAN (PHOTO/CAMERA OR TEXT -> SCANNER PDF) -->
+            <div class="pt-pane hidden" id="pt-pane-scan">
+              <div class="seg-tabs" style="margin-bottom:12px;">
+                <button type="button" class="seg-tab active" data-scan-mode="image">صورة / كاميرا ← سكان PDF</button>
+                <button type="button" class="seg-tab" data-scan-mode="text">نص ← ورقة سكان PDF</button>
+              </div>
+              <div id="psScanImgPane">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                  <input type="file" id="psScanCamInput" accept="image/*" capture="environment" hidden>
+                  <input type="file" id="psScanFileInput" accept="image/*" multiple hidden>
+                  <button type="button" class="btn btn-primary" id="psBtnScanCam">تصوير بالكاميرا</button>
+                  <button type="button" class="btn btn-indigo" id="psBtnScanPick">اختيار صور من الجهاز</button>
+                </div>
+                <div class="form-grid cols-3">
+                  <div class="field">
+                    <label for="psScanFilter">فلتر السكان</label>
+                    <select class="select" id="psScanFilter">
+                      <option value="bw">أبيض وأسود حاد (Document B&W)</option>
+                      <option value="gray">رمادي نقي (Grayscale)</option>
+                      <option value="magic">ألوان محسّنة (Magic Color)</option>
+                      <option value="original">أصلي بدون فلتر</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="psScanContrast">التباين (<span id="psScanConLbl">35</span>)</label>
+                    <input type="range" id="psScanContrast" min="-20" max="100" value="35" style="width:100%;accent-color:var(--primary);">
+                  </div>
+                  <div class="field">
+                    <label for="psScanBright">السطوع (<span id="psScanBriLbl">15</span>)</label>
+                    <input type="range" id="psScanBright" min="-50" max="80" value="15" style="width:100%;accent-color:var(--primary);">
+                  </div>
+                </div>
+                <div class="scan-preview-grid" id="psScanGrid"></div>
+              </div>
+              <div id="psScanTextPane" class="hidden">
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="psScanTextTitle">عنوان الورقة (اختياري)</label>
+                  <input type="text" class="input" id="psScanTextTitle" placeholder="مثال: مذكرة رسمية / إقرار">
+                </div>
+                <div class="field">
+                  <label for="psScanText">اكتب أو الصق النص لتحويله إلى ورقة سكان PDF</label>
+                  <textarea class="textarea" id="psScanText" style="min-height:160px;" placeholder="اكتب النص العربي أو الإنجليزي هنا..."></textarea>
+                </div>
+              </div>
+              <div style="margin-top:14px;">
+                <button type="button" class="btn btn-pdf" id="psRunScan">إنشاء وتحميل ملف سكان PDF الآن</button>
               </div>
             </div>
 
@@ -3118,7 +3727,7 @@ a { color: var(--primary-text); }
   <!-- Modal & Toast Roots -->
   <div id="modalRoot"></div>
   <div id="toastContainer" class="toast-container"></div>
-            <!-- p0p App Core (inlined so GitHub Pages always loads design & scripts identically) -->
+              <!-- p0p App Core (inlined so GitHub Pages always loads design & scripts identically) -->
   <script>
 /* === db.js === */
 /* p0p — IndexedDB Persistence & Settings Store */
@@ -3540,7 +4149,10 @@ a { color: var(--primary-text); }
     pdfjsWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
     xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
     exceljs: 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',
-    html2pdf: 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'
+    html2pdf: 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
+    qrcode: 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',
+    mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
+    pdfEncrypt: 'https://cdn.jsdelivr.net/npm/@pdfsmaller/pdf-encrypt/dist/pdf-encrypt.umd.js'
   };
 
   const ARABIC_STOPWORDS = new Set([
@@ -3559,7 +4171,10 @@ a { color: var(--primary-text); }
       pdfjs: typeof window.pdfjsLib !== 'undefined',
       xlsx: typeof window.XLSX !== 'undefined',
       exceljs: typeof window.ExcelJS !== 'undefined',
-      html2pdf: typeof window.html2pdf !== 'undefined'
+      html2pdf: typeof window.html2pdf !== 'undefined',
+      qrcode: typeof window.qrcode !== 'undefined',
+      mammoth: typeof window.mammoth !== 'undefined',
+      pdfEncrypt: typeof window.PDFEncrypt !== 'undefined'
     };
   }
 
@@ -3590,6 +4205,9 @@ a { color: var(--primary-text); }
     if (!st.xlsx) tasks.push(loadScript(VENDOR_URLS.xlsx).catch(() => false));
     if (!st.exceljs) tasks.push(loadScript(VENDOR_URLS.exceljs).catch(() => false));
     if (!st.html2pdf) tasks.push(loadScript(VENDOR_URLS.html2pdf).catch(() => false));
+    if (!st.qrcode) tasks.push(loadScript(VENDOR_URLS.qrcode).catch(() => false));
+    if (!st.mammoth) tasks.push(loadScript(VENDOR_URLS.mammoth).catch(() => false));
+    if (!st.pdfEncrypt) tasks.push(loadScript(VENDOR_URLS.pdfEncrypt).catch(() => false));
     await Promise.all(tasks);
     return getLibStatus();
   }
@@ -7375,6 +7993,31 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     UI().toast('تم تحويل PDF إلى Excel وتحميله!');
   }
 
+  async function runPreviewExtract() {
+    if (!state.buffer) { UI().toast('حمّل ملف PDF أولاً.', 'warn'); return; }
+    const pages = await extractStructuredPages();
+    const esc = UI().escapeHtml;
+    const allText = pages.map((pg) => `=== صفحة ${pg.pageNum} ===\n${pg.lines.join('\n')}`).join('\n\n');
+    const previewEl = $('ptExtractPreview');
+    if (previewEl) {
+      previewEl.classList.remove('hidden');
+      const txtEl = $('ptExtractText');
+      if (txtEl) txtEl.value = allText;
+      const tblWrap = $('ptExtractTableWrap');
+      if (tblWrap) {
+        const firstPg = pages.find((p) => p.tableRows.length);
+        if (firstPg) {
+          const maxCols = Math.max(...firstPg.tableRows.map((r) => r.length), 1);
+          tblWrap.innerHTML = `<table class="rpt-table" style="font-size:0.78rem;"><tbody>${firstPg.tableRows.slice(0, 25).map((r) => `<tr>${Array.from({ length: maxCols }, (_, i) => `<td>${esc(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        } else {
+          tblWrap.innerHTML = '<p class="hint" style="margin:0;">لا توجد جداول رقمية مكتشفة في هذا الملف.</p>';
+        }
+      }
+    }
+    setProgress(null);
+    UI().toast('تم استخراج النصوص والجداول للمعاينة!');
+  }
+
   async function safeRun(fn) {
     if (state.busy) return;
     state.busy = true;
@@ -7460,6 +8103,13 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     $('ptRunRotate')?.addEventListener('click', () => safeRun(runRotate));
     $('ptRunToWord')?.addEventListener('click', () => safeRun(runConvertToWord));
     $('ptRunToExcel')?.addEventListener('click', () => safeRun(runConvertToExcel));
+    $('ptRunExtractPreview')?.addEventListener('click', () => safeRun(runPreviewExtract));
+    $('ptBtnCopyExtract')?.addEventListener('click', async () => {
+      const txt = $('ptExtractText')?.value || '';
+      if (!txt) return;
+      try { await navigator.clipboard.writeText(txt); UI().toast('تم نسخ النص المستخرج!'); }
+      catch { $('ptExtractText')?.select(); document.execCommand('copy'); UI().toast('تم نسخ النص!'); }
+    });
   }
 
   function init() {
@@ -7470,7 +8120,1099 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     setTool('number');
   }
 
-  window.P0P.PdfTools = { init, loadPdfBuffer, setTool };
+  window.P0P.PdfTools = {
+    init,
+    loadPdfBuffer,
+    setTool,
+    getLoaded: () => state,
+    helpers: {
+      setProgress,
+      setResult,
+      maybeSavePdfToLib,
+      requirePdfLib,
+      requirePdfJs,
+      parsePageSelection,
+      renderTextToPng,
+      baseNameNoExt,
+      extractStructuredPages,
+      safeRun
+    }
+  };
+})();
+
+
+/* === pdf-suite.js === */
+/* p0p AI — Extended PDF Suite
+ *  - img2pdf   : تحويل صورة / عدة صور إلى PDF
+ *  - stamp     : إضافة ختم رسمي (مدفوع / معتمد / سري / أصل / نسخة / مرفوض أو صورة ختم)
+ *  - qr        : إضافة رمز QR للملف (يمسح بالكاميرا فيفتح رابط الملف فوراً)
+ *  - protect   : إضافة كلمة سر حقيقية للملف (PDFEncrypt)
+ *  - excel2pdf : تحويل Excel (.xlsx/.xls/.csv) إلى PDF
+ *  - word2pdf  : تحويل Word (.docx) إلى PDF (Mammoth)
+ *  - compare   : مقارنة ملفين PDF واستخراج الفروقات (PDF / Excel / HTML)
+ *  - scan      : تحويل صورة / كاميرا أو نص إلى سكان (CamScanner) ثم PDF
+ */
+(function () {
+  window.P0P = window.P0P || {};
+  const UI = () => window.P0P.UI;
+  const P = () => window.P0P.Parsers;
+  const EXP = () => window.P0P.Exporters;
+  const H = () => window.P0P.PdfTools.helpers;
+  const loaded = () => window.P0P.PdfTools.getLoaded();
+
+  const s = {
+    // Image -> PDF
+    images: [], // [{ id, name, size, dataUrl, width, height, type }]
+    // Stamp
+    stampImgDataUrl: null,
+    stampImgName: '',
+    // Excel -> PDF
+    excelWorkbook: null,
+    excelFileName: '',
+    excelSheets: [], // [{ name, headers, rows }]
+    // Word -> PDF
+    wordFileName: '',
+    wordHtml: '',
+    // Compare 2 PDFs
+    cmpA: null, // { name, buffer }
+    cmpB: null, // { name, buffer }
+    cmpDiff: null, // [{ type, lineA, lineB, text }]
+    cmpFilter: 'diff',
+    // Scan -> PDF
+    scanMode: 'image',
+    scanItems: [] // [{ id, name, img, rotation }]
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function dataUrlToUint8(dataUrl) {
+    const bin = atob(dataUrl.split(',')[1]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = () => reject(new Error('تعذّر قراءة الصورة'));
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function loadImageEl(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('صيغة الصورة غير مدعومة'));
+      img.src = src;
+    });
+  }
+
+  /* ---------------- Helper: Target Pages ---------------- */
+  function getTargetPages(scopeVal, rangeStr, total) {
+    if (scopeVal === 'all') return Array.from({ length: total }, (_, i) => i);
+    if (scopeVal === 'first') return [0];
+    if (scopeVal === 'last') return [Math.max(0, total - 1)];
+    return H().parsePageSelection(rangeStr, total).map((p) => p - 1);
+  }
+
+  /* ---------------- 1. IMAGE -> PDF ---------------- */
+  async function addImagesToPdfList(fileList) {
+    const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+    if (!files.length) { UI().toast('اختر صوراً فقط (JPG / PNG / WEBP).', 'warn'); return; }
+    for (const f of files) {
+      const dataUrl = await readFileAsDataUrl(f);
+      const img = await loadImageEl(dataUrl);
+      s.images.push({
+        id: 'im_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name: f.name,
+        size: f.size,
+        dataUrl,
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        type: f.type
+      });
+    }
+    renderImagesList();
+    UI().toast(`تمت إضافة ${files.length} صورة`);
+  }
+
+  function renderImagesList() {
+    const wrap = $('psImgList');
+    if (!wrap) return;
+    if (!s.images.length) {
+      wrap.innerHTML = '<p class="hint" style="margin:6px 0 0;">لم تُضف أي صور بعد.</p>';
+      return;
+    }
+    wrap.innerHTML = s.images.map((im, i) => `
+      <div class="pt-img-row" data-img-idx="${i}">
+        <img class="pt-img-thumb" src="${im.dataUrl}" alt="">
+        <div class="pt-img-info">
+          <div class="pt-img-name">${i + 1}. ${UI().escapeHtml(im.name)}</div>
+          <div class="pt-img-meta">${im.width}×${im.height} • ${UI().formatBytes(im.size)}</div>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="btn btn-icon-sm btn-ghost" data-im-act="up" ${i === 0 ? 'disabled' : ''}>${UI().icons.up}</button>
+          <button type="button" class="btn btn-icon-sm btn-ghost" data-im-act="down" ${i === s.images.length - 1 ? 'disabled' : ''}>${UI().icons.down}</button>
+          <button type="button" class="btn btn-icon-sm btn-ghost" data-im-act="del" style="color:var(--danger);">${UI().icons.trash}</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function runImg2Pdf() {
+    if (!s.images.length) { UI().toast('أضف صورة واحدة على الأقل.', 'warn'); return; }
+    H().requirePdfLib();
+    const { PDFDocument } = window.PDFLib;
+    const doc = await PDFDocument.create();
+    const pageMode = $('psImgPageSize').value; // a4 | fit
+    const orient = $('psImgOrient').value; // auto | portrait | landscape
+    const margin = Number($('psImgMargin').value) || 0;
+
+    for (let i = 0; i < s.images.length; i++) {
+      const im = s.images[i];
+      H().setProgress(Math.round(((i + 1) / s.images.length) * 90), `جاري إضافة الصورة ${i + 1} من ${s.images.length}...`);
+      let embedded;
+      if (im.type === 'image/png') {
+        embedded = await doc.embedPng(dataUrlToUint8(im.dataUrl));
+      } else if (im.type === 'image/jpeg' || im.type === 'image/jpg') {
+        embedded = await doc.embedJpg(dataUrlToUint8(im.dataUrl));
+      } else {
+        // Convert WEBP/BMP/GIF via canvas to crisp JPEG
+        const imgEl = await loadImageEl(im.dataUrl);
+        const cv = document.createElement('canvas');
+        cv.width = imgEl.naturalWidth; cv.height = imgEl.naturalHeight;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cv.width, cv.height);
+        cx.drawImage(imgEl, 0, 0);
+        embedded = await doc.embedJpg(dataUrlToUint8(cv.toDataURL('image/jpeg', 0.92)));
+      }
+
+      if (pageMode === 'fit') {
+        const w = embedded.width * 0.75 + margin * 2;
+        const h = embedded.height * 0.75 + margin * 2;
+        const page = doc.addPage([w, h]);
+        page.drawImage(embedded, { x: margin, y: margin, width: embedded.width * 0.75, height: embedded.height * 0.75 });
+      } else {
+        const isLand = orient === 'landscape' || (orient === 'auto' && embedded.width > embedded.height);
+        const pw = isLand ? 841.89 : 595.28;
+        const ph = isLand ? 595.28 : 841.89;
+        const page = doc.addPage([pw, ph]);
+        const maxW = pw - margin * 2;
+        const maxH = ph - margin * 2;
+        const ratio = Math.min(maxW / embedded.width, maxH / embedded.height);
+        const dw = embedded.width * ratio;
+        const dh = embedded.height * ratio;
+        page.drawImage(embedded, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+      }
+    }
+
+    const bytes = await doc.save({ useObjectStreams: true });
+    const outName = UI().sanitizeFilename($('psImgOutName').value.trim() || `images-${UI().todayISO()}`, 'images') + '.pdf';
+    EXP().downloadBlob(new Blob([bytes], { type: 'application/pdf' }), outName);
+    await H().maybeSavePdfToLib(outName, bytes, `محوّل من ${s.images.length} صورة`);
+    H().setProgress(null);
+    H().setResult(`<strong>تم تحويل ${s.images.length} صورة إلى ملف PDF!</strong><div class="hint">${UI().escapeHtml(outName)} • ${UI().formatBytes(bytes.byteLength)}</div>`);
+    UI().toast('تم إنشاء وتحميل ملف PDF من الصور!');
+  }
+
+  /* ---------------- 2. STAMP (PAID / APPROVED / CUSTOM / IMAGE) ---------------- */
+  function generateVectorStampPng({ text, subText = '', color = '#dc2626', shape = 'rect', sizePx = 420 }) {
+    const cv = document.createElement('canvas');
+    cv.width = sizePx;
+    cv.height = shape === 'circle' ? sizePx : Math.round(sizePx * 0.46);
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const cx = cv.width / 2;
+    const cy = cv.height / 2;
+    const isRtl = /[\u0600-\u06FF]/.test(text);
+
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (shape === 'circle') {
+      const r = sizePx * 0.44;
+      ctx.lineWidth = sizePx * 0.032;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = sizePx * 0.012;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 0.86, 0, Math.PI * 2); ctx.stroke();
+      if ('direction' in ctx) ctx.direction = isRtl ? 'rtl' : 'ltr';
+      const fontSz = Math.round(sizePx * (text.length > 10 ? 0.11 : 0.15));
+      ctx.font = `800 ${fontSz}px Cairo, Arial, sans-serif`;
+      ctx.fillText(text, cx, subText ? cy - sizePx * 0.06 : cy);
+      if (subText) {
+        ctx.font = `700 ${Math.round(sizePx * 0.065)}px Arial, sans-serif`;
+        ctx.fillText(subText, cx, cy + sizePx * 0.13);
+      }
+    } else {
+      const pad = 10;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(pad, pad, cv.width - pad * 2, cv.height - pad * 2);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(pad + 12, pad + 12, cv.width - (pad + 12) * 2, cv.height - (pad + 12) * 2);
+      if ('direction' in ctx) ctx.direction = isRtl ? 'rtl' : 'ltr';
+      const fontSz = Math.round(cv.height * (text.length > 12 ? 0.25 : 0.34));
+      ctx.font = `800 ${fontSz}px Cairo, Arial, sans-serif`;
+      ctx.fillText(text, cx, subText ? cy - cv.height * 0.1 : cy);
+      if (subText) {
+        ctx.font = `700 ${Math.round(cv.height * 0.14)}px Arial, sans-serif`;
+        ctx.fillText(subText, cx, cy + cv.height * 0.21);
+      }
+    }
+    return cv.toDataURL('image/png');
+  }
+
+  function updateStampPreview() {
+    const img = $('psStampPreviewImg');
+    if (!img) return;
+    if (s.stampImgDataUrl) {
+      img.src = s.stampImgDataUrl;
+    } else {
+      img.src = generateVectorStampPng({
+        text: $('psStampText').value.trim() || 'PAID • مدفوع',
+        subText: $('psStampSub').value.trim(),
+        color: $('psStampColor').value || '#dc2626',
+        shape: $('psStampShape').value || 'rect'
+      });
+    }
+    img.style.opacity = String((Number($('psStampOpacity').value) || 75) / 100);
+    img.style.transform = `rotate(${Number($('psStampAngle').value) || -18}deg)`;
+  }
+
+  async function runStampPdf() {
+    const pdfState = loaded();
+    if (!pdfState.buffer) { UI().toast('حمّل ملف PDF أولاً من أعلى قسم أدوات PDF.', 'warn'); return; }
+    H().requirePdfLib();
+    const { PDFDocument, degrees } = window.PDFLib;
+    const doc = await PDFDocument.load(pdfState.buffer.slice(0), { ignoreEncryption: true });
+    const pages = doc.getPages();
+    const targets = getTargetPages($('psStampScope').value, $('psStampRange').value, pages.length);
+    if (!targets.length) { UI().toast('حدد نطاق صفحات صحيح.', 'warn'); return; }
+
+    let stampUrl = s.stampImgDataUrl;
+    if (!stampUrl) {
+      stampUrl = generateVectorStampPng({
+        text: $('psStampText').value.trim() || 'PAID • مدفوع',
+        subText: $('psStampSub').value.trim(),
+        color: $('psStampColor').value || '#dc2626',
+        shape: $('psStampShape').value || 'rect'
+      });
+    }
+
+    const isPng = stampUrl.startsWith('data:image/png');
+    const embedded = isPng ? await doc.embedPng(dataUrlToUint8(stampUrl)) : await doc.embedJpg(dataUrlToUint8(stampUrl));
+    const widthPct = Math.max(10, Math.min(60, Number($('psStampSize').value) || 26)) / 100;
+    const opacity = Math.max(0.1, Math.min(1, (Number($('psStampOpacity').value) || 75) / 100));
+    const angle = Number($('psStampAngle').value) || 0;
+    const pos = $('psStampPos').value || 'bottom-right';
+    const margin = 24;
+
+    targets.forEach((idx, n) => {
+      H().setProgress(Math.round(((n + 1) / targets.length) * 90), `جاري إضافة الختم على صفحة ${idx + 1}...`);
+      const pg = pages[idx];
+      const { width, height } = pg.getSize();
+      const w = width * widthPct;
+      const h = (embedded.height / embedded.width) * w;
+
+      let cx = width / 2, cy = height / 2;
+      if (pos === 'top-right') { cx = width - w / 2 - margin; cy = height - h / 2 - margin; }
+      else if (pos === 'top-left') { cx = w / 2 + margin; cy = height - h / 2 - margin; }
+      else if (pos === 'top-center') { cx = width / 2; cy = height - h / 2 - margin; }
+      else if (pos === 'bottom-right') { cx = width - w / 2 - margin; cy = h / 2 + margin; }
+      else if (pos === 'bottom-left') { cx = w / 2 + margin; cy = h / 2 + margin; }
+      else if (pos === 'bottom-center') { cx = width / 2; cy = h / 2 + margin; }
+
+      const rad = (-angle * Math.PI) / 180;
+      const x = cx + (-w / 2) * Math.cos(rad) - (-h / 2) * Math.sin(rad);
+      const y = cy + (-w / 2) * Math.sin(rad) + (-h / 2) * Math.cos(rad);
+      pg.drawImage(embedded, { x, y, width: w, height: h, opacity, rotate: degrees(-angle) });
+    });
+
+    const bytes = await doc.save();
+    const outName = `${H().baseNameNoExt(pdfState.name)}-stamped.pdf`;
+    EXP().downloadBlob(new Blob([bytes], { type: 'application/pdf' }), outName);
+    await H().maybeSavePdfToLib(outName, bytes, `مختوم (${targets.length} صفحة)`);
+    H().setProgress(null);
+    H().setResult(`<strong>تم إضافة الختم إلى ${targets.length} صفحة بنجاح!</strong><div class="hint">${UI().escapeHtml(outName)} • ${UI().formatBytes(bytes.byteLength)}</div>`);
+    UI().toast('تم ختم الملف وتحميله!');
+  }
+
+  /* ---------------- 3. QR CODE -> OPENS FILE ON SCAN ---------------- */
+  function buildQrCanvas(content, label = '', pxSize = 320) {
+    if (!window.qrcode) throw new Error('مكتبة QR غير محمّلة حالياً. اتصل بالإنترنت واضغط "تحديث المكتبات" من الإعدادات.');
+    const qr = window.qrcode(0, 'M');
+    qr.addData(String(content || '').trim());
+    qr.make();
+    const count = qr.getModuleCount();
+    const padModules = 2;
+    const cell = Math.max(2, Math.floor(pxSize / (count + padModules * 2)));
+    const qrSide = cell * (count + padModules * 2);
+    const labelH = label ? 36 : 0;
+
+    const cv = document.createElement('canvas');
+    cv.width = qrSide;
+    cv.height = qrSide + labelH;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < count; r++) {
+      for (let c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) {
+          ctx.fillRect((c + padModules) * cell, (r + padModules) * cell, cell, cell);
+        }
+      }
+    }
+    if (label) {
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 16px Cairo, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if ('direction' in ctx) ctx.direction = /[\u0600-\u06FF]/.test(label) ? 'rtl' : 'ltr';
+      ctx.fillText(label, cv.width / 2, qrSide + labelH / 2);
+    }
+    return cv;
+  }
+
+  function updateQrPreview() {
+    const cvTarget = $('psQrCanvas');
+    const lblTarget = $('psQrPreviewLabel');
+    if (!cvTarget) return;
+    const url = ($('psQrUrl')?.value || '').trim();
+    const label = ($('psQrLabel')?.value || '').trim();
+    if (!url || !window.qrcode) {
+      const cx = cvTarget.getContext('2d');
+      cvTarget.width = 180; cvTarget.height = 180;
+      cx.fillStyle = '#f1f5f9'; cx.fillRect(0, 0, 180, 180);
+      cx.fillStyle = '#64748b'; cx.font = '13px Cairo, Arial'; cx.textAlign = 'center';
+      cx.fillText(window.qrcode ? 'أدخل رابط الملف بالأسفل' : 'مكتبة QR غير محمّلة', 90, 94);
+      if (lblTarget) lblTarget.textContent = label || '';
+      return;
+    }
+    try {
+      const gen = buildQrCanvas(url, '', 200);
+      cvTarget.width = gen.width; cvTarget.height = gen.height;
+      cvTarget.getContext('2d').drawImage(gen, 0, 0);
+      if (lblTarget) lblTarget.textContent = label;
+    } catch {}
+  }
+
+  async function runAddQrToPdf() {
+    const pdfState = loaded();
+    if (!pdfState.buffer) { UI().toast('حمّل ملف PDF أولاً من أعلى قسم أدوات PDF.', 'warn'); return; }
+    const url = ($('psQrUrl')?.value || '').trim();
+    if (!url) { UI().toast('أدخل رابط الملف المباشر الذي سيفتحه الـ QR.', 'warn'); return; }
+    H().requirePdfLib();
+    const label = ($('psQrLabel')?.value || '').trim();
+    const qrCv = buildQrCanvas(url, label, 360);
+    const pngBytes = dataUrlToUint8(qrCv.toDataURL('image/png'));
+
+    const { PDFDocument } = window.PDFLib;
+    const doc = await PDFDocument.load(pdfState.buffer.slice(0), { ignoreEncryption: true });
+    const img = await doc.embedPng(pngBytes);
+    const pages = doc.getPages();
+    const targets = getTargetPages($('psQrScope').value, '', pages.length);
+    const qrSizePt = Math.max(48, Math.min(200, Number($('psQrSize').value) || 88));
+    const qrH = (img.height / img.width) * qrSizePt;
+    const pos = $('psQrPos').value || 'bottom-left';
+    const margin = 18;
+
+    targets.forEach((idx) => {
+      const pg = pages[idx];
+      const { width, height } = pg.getSize();
+      let x = margin, y = margin;
+      if (pos === 'bottom-right') { x = width - qrSizePt - margin; y = margin; }
+      else if (pos === 'top-right') { x = width - qrSizePt - margin; y = height - qrH - margin; }
+      else if (pos === 'top-left') { x = margin; y = height - qrH - margin; }
+      else if (pos === 'bottom-center') { x = (width - qrSizePt) / 2; y = margin; }
+      pg.drawImage(img, { x, y, width: qrSizePt, height: qrH });
+    });
+
+    const bytes = await doc.save();
+    const outName = `${H().baseNameNoExt(pdfState.name)}-qr.pdf`;
+    EXP().downloadBlob(new Blob([bytes], { type: 'application/pdf' }), outName);
+    await H().maybeSavePdfToLib(outName, bytes, 'مزود برمز QR لفتح الملف');
+    H().setResult(`<strong>تم إضافة رمز QR داخل ${targets.length} صفحة بنجاح!</strong><div class="hint">${UI().escapeHtml(outName)} — عند مسح الكود بكاميرا الموبايل سيفتح الرابط مباشرة.</div>`);
+    UI().toast('تم إضافة QR وتحميل ملف PDF!');
+  }
+
+  /* ---------------- 4. PROTECT PDF WITH PASSWORD ---------------- */
+  async function runProtectPdf() {
+    const pdfState = loaded();
+    if (!pdfState.buffer) { UI().toast('حمّل ملف PDF أولاً من أعلى قسم أدوات PDF.', 'warn'); return; }
+    const pw = $('psProtectPass').value;
+    const pw2 = $('psProtectPass2').value;
+    if (!pw || pw.length < 1) { UI().toast('اكتب كلمة السر المطلوبة.', 'warn'); return; }
+    if (pw !== pw2) { UI().toast('كلمتا السر غير متطابقتين!', 'warn'); return; }
+    if (!window.PDFEncrypt || typeof window.PDFEncrypt.encryptPDF !== 'function') {
+      UI().toast('مكتبة تشفير PDF غير محمّلة حالياً. اتصل بالإنترنت واضغط "تحديث المكتبات" من الإعدادات.', 'error', 5000);
+      return;
+    }
+
+    H().setProgress(35, 'جاري تشفير الملف بكلمة سر...');
+    H().requirePdfLib();
+    const doc = await window.PDFLib.PDFDocument.load(pdfState.buffer.slice(0), { ignoreEncryption: true });
+    const rawBytes = await doc.save();
+    const ownerPass = $('psProtectOwner').value.trim() || pw;
+    const encrypted = await window.PDFEncrypt.encryptPDF(rawBytes, pw, {
+      ownerPassword: ownerPass,
+      permissions: {
+        printing: $('psAllowPrint').checked ? 'high' : false,
+        copying: $('psAllowCopy').checked,
+        modifying: $('psAllowModify').checked
+      }
+    });
+    const outName = `${H().baseNameNoExt(pdfState.name)}-protected.pdf`;
+    EXP().downloadBlob(new Blob([encrypted], { type: 'application/pdf' }), outName);
+    H().setProgress(null);
+    H().setResult(`<strong>تم قفل الملف بكلمة سر وتحميله بنجاح!</strong><div class="hint">${UI().escapeHtml(outName)} (${UI().formatBytes(encrypted.byteLength)}) — احتفظ بكلمة السر في مكان آمن لأنه لا يمكن فتح الملف بدونها.</div>`);
+    UI().toast('تم تشفير PDF بكلمة سر بنجاح!');
+  }
+
+  /* ---------------- 5. EXCEL -> PDF ---------------- */
+  async function loadExcelFileForPdf(file) {
+    if (!file) return;
+    const buf = await file.arrayBuffer();
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    const analysis = await P().analyzeFile({ kind: 'excel', ext, name: file.name }, buf);
+    if (!analysis.sheets || !analysis.sheets.length) {
+      UI().toast(analysis.note || 'تعذّر قراءة ملف Excel.', 'warn');
+      return;
+    }
+    s.excelFileName = file.name;
+    s.excelSheets = analysis.sheets;
+    if (window.XLSX && !['csv', 'tsv', 'txt'].includes(ext)) {
+      try {
+        const wb = window.XLSX.read(buf.slice(0), { type: 'array', cellDates: true });
+        s.excelSheets = wb.SheetNames.map((name) => {
+          const raw = window.XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' })
+            .filter((r) => Array.isArray(r) && r.some((c) => String(c ?? '').trim() !== ''));
+          if (!raw.length) return null;
+          const norm = P().normalizeGrid(raw.map((r) => r.map((c) => c instanceof Date ? c.toISOString().slice(0, 10) : String(c ?? ''))));
+          return { name, headers: norm.headers, rows: norm.rows };
+        }).filter(Boolean);
+      } catch {}
+    } else {
+      s.excelSheets = analysis.sheets.map((sh) => ({ name: sh.name, headers: sh.headers, rows: sh.previewRows || [] }));
+    }
+
+    const sel = $('psExcelSheet');
+    if (sel) {
+      sel.innerHTML = `<option value="__ALL__">كل الأوراق (${s.excelSheets.length})</option>` +
+        s.excelSheets.map((sh, i) => `<option value="${i}">${UI().escapeHtml(sh.name)} (${sh.rows.length} صف)</option>`).join('');
+    }
+    renderExcelToPdfPreview();
+    UI().toast(`تم تحميل "${file.name}" (${s.excelSheets.length} ورقة)`);
+  }
+
+  function buildExcelPreviewHtml() {
+    if (!s.excelSheets.length) return '';
+    const esc = UI().escapeHtml;
+    const choice = $('psExcelSheet')?.value || '__ALL__';
+    const picked = choice === '__ALL__' ? s.excelSheets : [s.excelSheets[Number(choice)]].filter(Boolean);
+    const title = ($('psExcelTitle')?.value || '').trim() || UI().stripExt(s.excelFileName);
+
+    return `
+      <div class="report-sheet" style="padding:18px;box-shadow:none;border:none;">
+        <div style="border-bottom:3px solid #0f766e;padding-bottom:8px;margin-bottom:12px;">
+          <h2 style="margin:0;color:#0f766e;font-size:18pt;">${esc(title)}</h2>
+          <div style="font-size:9pt;color:#64748b;">تم التحويل من Excel بواسطة p0p AI — ${esc(UI().formatDateAr(UI().todayISO()))}</div>
+        </div>
+        ${picked.map((sh, idx) => `
+          <div style="margin-bottom:16px;${idx > 0 ? 'page-break-before:always;' : ''}">
+            <h3 style="margin:0 0 6px;font-size:12pt;color:#0f172a;">${esc(sh.name)}</h3>
+            <table class="rpt-table" style="font-size:8.5pt;">
+              <thead><tr>${sh.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${sh.rows.slice(0, 250).map((r) => `<tr>${sh.headers.map((_, ci) => `<td>${esc(r[ci] ?? '')}</td>`).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+            ${sh.rows.length > 250 ? `<div style="font-size:8pt;color:#64748b;margin-top:4px;">عرض أول 250 صف من أصل ${sh.rows.length}.</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderExcelToPdfPreview() {
+    const box = $('psExcelPreview');
+    if (!box) return;
+    const html = buildExcelPreviewHtml();
+    box.classList.toggle('hidden', !html);
+    box.innerHTML = html;
+  }
+
+  async function runExcelToPdf() {
+    if (!s.excelSheets.length) { UI().toast('ارفع ملف Excel أولاً.', 'warn'); return; }
+    const box = $('psExcelPreview');
+    const el = box?.querySelector('.report-sheet');
+    if (!el) return;
+    const land = $('psExcelLand').checked;
+    const fname = H().baseNameNoExt(s.excelFileName) + '.pdf';
+    if (!window.html2pdf) {
+      EXP().printView('view-tools', land);
+      return;
+    }
+    H().setProgress(35, 'جاري تحويل جدول Excel إلى PDF...');
+    const opt = {
+      margin: [8, 8, 8, 8],
+      filename: fname,
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: land ? 'landscape' : 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'] }
+    };
+    const blob = await window.html2pdf().set(opt).from(el).outputPdf('blob');
+    const buf = await blob.arrayBuffer();
+    EXP().downloadBlob(blob, fname);
+    await H().maybeSavePdfToLib(fname, new Uint8Array(buf), `محوّل من Excel: ${s.excelFileName}`);
+    H().setProgress(null);
+    H().setResult(`<strong>تم تحويل Excel إلى PDF بنجاح!</strong><div class="hint">${UI().escapeHtml(fname)} • ${UI().formatBytes(blob.size)}</div>`);
+    UI().toast('تم تحميل ملف PDF من Excel!');
+  }
+
+  /* ---------------- 6. WORD (.DOCX) -> PDF ---------------- */
+  async function loadWordFileForPdf(file) {
+    if (!file) return;
+    if (!window.mammoth) {
+      UI().toast('مكتبة Mammoth (تحويل Word) غير محمّلة حالياً. اتصل بالإنترنت واضغط "تحديث المكتبات" من الإعدادات.', 'error', 5000);
+      return;
+    }
+    H().setProgress(30, 'جاري قراءة مستند Word...');
+    const buf = await file.arrayBuffer();
+    const res = await window.mammoth.convertToHtml({ arrayBuffer: buf });
+    s.wordFileName = file.name;
+    s.wordHtml = res.value || '';
+    renderWordPreview();
+    H().setProgress(null);
+    UI().toast(`تم تحميل مستند "${file.name}"`);
+  }
+
+  function renderWordPreview() {
+    const box = $('psWordPreview');
+    if (!box) return;
+    if (!s.wordHtml) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    const dir = $('psWordDir')?.value || 'rtl';
+    box.classList.remove('hidden');
+    box.innerHTML = `<div class="word-doc-render" dir="${dir}" style="direction:${dir};text-align:${dir === 'rtl' ? 'right' : 'left'};font-family:'Times New Roman','Cairo',serif;line-height:1.65;color:#0f172a;">${s.wordHtml}</div>`;
+  }
+
+  async function runWordToPdf() {
+    if (!s.wordHtml) { UI().toast('ارفع ملف Word (.docx) أولاً.', 'warn'); return; }
+    const el = $('psWordPreview')?.querySelector('.word-doc-render');
+    if (!el) return;
+    const fname = H().baseNameNoExt(s.wordFileName) + '.pdf';
+    if (!window.html2pdf) {
+      EXP().printView('view-tools', false);
+      return;
+    }
+    H().setProgress(35, 'جاري تحويل Word إلى PDF...');
+    const opt = {
+      margin: [12, 12, 12, 12],
+      filename: fname,
+      image: { type: 'jpeg', quality: 0.96 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+    const blob = await window.html2pdf().set(opt).from(el).outputPdf('blob');
+    const buf = await blob.arrayBuffer();
+    EXP().downloadBlob(blob, fname);
+    await H().maybeSavePdfToLib(fname, new Uint8Array(buf), `محوّل من Word: ${s.wordFileName}`);
+    H().setProgress(null);
+    H().setResult(`<strong>تم تحويل Word إلى PDF بنجاح!</strong><div class="hint">${UI().escapeHtml(fname)} • ${UI().formatBytes(blob.size)}</div>`);
+    UI().toast('تم تحميل ملف PDF من Word!');
+  }
+
+  /* ---------------- 7. COMPARE 2 PDFS (LINE DIFF) ---------------- */
+  async function extractLinesFromBuffer(buffer) {
+    H().requirePdfJs();
+    const pdf = await window.pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
+    const lines = [];
+    for (let p = 1; p <= Math.min(pdf.numPages, 60); p++) {
+      const page = await pdf.getPage(p);
+      const content = await page.getTextContent();
+      const rowMap = new Map();
+      for (const item of content.items) {
+        if (!item || typeof item.str !== 'string') continue;
+        const st = item.str.trim();
+        if (!st) continue;
+        const y = Math.round((item.transform?.[5] || 0) / 5) * 5;
+        if (!rowMap.has(y)) rowMap.set(y, []);
+        rowMap.get(y).push(item);
+      }
+      const ys = [...rowMap.keys()].sort((a, b) => b - a);
+      ys.forEach((y) => {
+        const items = rowMap.get(y);
+        const isRtl = /[\u0600-\u06FF]/.test(items.map((i) => i.str).join(''));
+        items.sort((a, b) => isRtl ? (b.transform[4] - a.transform[4]) : (a.transform[4] - b.transform[4]));
+        const line = items.map((i) => i.str).join(' ').replace(/\s+/g, ' ').trim();
+        if (line) lines.push(line);
+      });
+    }
+    return lines;
+  }
+
+  /** Fast LCS diff (falls back to multiset diff if documents > 700 lines to stay instant on mobile) */
+  function diffLines(a, b) {
+    if (a.length * b.length <= 490000) {
+      const n = a.length, m = b.length;
+      const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+      for (let i = n - 1; i >= 0; i--) {
+        for (let j = m - 1; j >= 0; j--) {
+          dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const out = [];
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (a[i] === b[j]) { out.push({ type: 'same', lineA: i + 1, lineB: j + 1, text: a[i] }); i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ type: 'removed', lineA: i + 1, lineB: '', text: a[i] }); i++; }
+        else { out.push({ type: 'added', lineA: '', lineB: j + 1, text: b[j] }); j++; }
+      }
+      while (i < n) { out.push({ type: 'removed', lineA: i + 1, lineB: '', text: a[i++] }); }
+      while (j < m) { out.push({ type: 'added', lineA: '', lineB: j + 1, text: b[j++] }); }
+      return out;
+    }
+    // Large-doc fast set diff
+    const setA = new Set(a), setB = new Set(b);
+    const out = [];
+    a.forEach((l, i) => out.push({ type: setB.has(l) ? 'same' : 'removed', lineA: i + 1, lineB: '', text: l }));
+    b.forEach((l, j) => { if (!setA.has(l)) out.push({ type: 'added', lineA: '', lineB: j + 1, text: l }); });
+    return out;
+  }
+
+  function renderCompareResult() {
+    const wrap = $('psCmpResult');
+    if (!wrap || !s.cmpDiff) return;
+    const same = s.cmpDiff.filter((d) => d.type === 'same').length;
+    const added = s.cmpDiff.filter((d) => d.type === 'added').length;
+    const removed = s.cmpDiff.filter((d) => d.type === 'removed').length;
+    const total = Math.max(1, same + added + removed);
+    const matchPct = Math.round((same / total) * 100);
+    const shown = s.cmpFilter === 'all' ? s.cmpDiff : s.cmpDiff.filter((d) => d.type !== 'same');
+
+    wrap.classList.remove('hidden');
+    wrap.innerHTML = `
+      <div class="diff-summary">
+        <div class="diff-kpi"><strong>${matchPct}%</strong><span>نسبة التطابق</span></div>
+        <div class="diff-kpi"><strong>${same}</strong><span>سطر متطابق</span></div>
+        <div class="diff-kpi added"><strong>+${added}</strong><span>مضاف في الثاني</span></div>
+        <div class="diff-kpi removed"><strong>-${removed}</strong><span>محذوف من الأول</span></div>
+      </div>
+      <div class="diff-list">
+        ${shown.length ? shown.slice(0, 400).map((d) => `
+          <div class="diff-row ${d.type}">
+            <span class="diff-tag">${d.type === 'added' ? '+' : d.type === 'removed' ? '−' : '='}</span>
+            <span>${UI().escapeHtml(d.text)}</span>
+          </div>
+        `).join('') : '<div style="padding:18px;text-align:center;color:var(--excel);font-weight:700;">الملفان متطابقان تماماً! لا توجد فروقات نصية.</div>'}
+      </div>
+    `;
+    $('psCmpExportBar')?.classList.remove('hidden');
+  }
+
+  async function runComparePdfs() {
+    if (!s.cmpA || !s.cmpB) { UI().toast('اختر الملفين (الأصلي والمعدّل) للمقارنة.', 'warn'); return; }
+    H().setProgress(25, `جاري استخراج نصوص الملف الأول: ${s.cmpA.name}...`);
+    const linesA = await extractLinesFromBuffer(s.cmpA.buffer);
+    H().setProgress(60, `جاري استخراج نصوص الملف الثاني: ${s.cmpB.name}...`);
+    const linesB = await extractLinesFromBuffer(s.cmpB.buffer);
+    if (!linesA.length && !linesB.length) {
+      H().setProgress(null);
+      UI().toast('الملفان مصوّران (بدون نص رقمي قابل للمقارنة).', 'warn', 5000);
+      return;
+    }
+    H().setProgress(85, 'جاري مقارنة السطور واستخراج المختلف...');
+    s.cmpDiff = diffLines(linesA, linesB);
+    H().setProgress(null);
+    renderCompareResult();
+    const diffCount = s.cmpDiff.filter((d) => d.type !== 'same').length;
+    UI().toast(diffCount ? `تم العثور على ${diffCount} اختلاف بين الملفين!` : 'الملفان متطابقان تماماً!');
+  }
+
+  /* ---------------- 8. SCAN (PHOTO/CAMERA OR TEXT -> SCANNER PDF) ---------------- */
+  function applyScanFilter(img, filter, contrast, brightness, rotation) {
+    const rot = ((rotation % 360) + 360) % 360;
+    const maxDim = 1400;
+    const sc = Math.min(1, maxDim / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+    const iw = Math.max(1, Math.round((img.naturalWidth || img.width) * sc));
+    const ih = Math.max(1, Math.round((img.naturalHeight || img.height) * sc));
+    const cv = document.createElement('canvas');
+    cv.width = rot % 180 === 0 ? iw : ih;
+    cv.height = rot % 180 === 0 ? ih : iw;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.save();
+    ctx.translate(cv.width / 2, cv.height / 2);
+    ctx.rotate((rot * Math.PI) / 180);
+    ctx.drawImage(img, -iw / 2, -ih / 2, iw, ih);
+    ctx.restore();
+
+    if (filter !== 'original') {
+      const id = ctx.getImageData(0, 0, cv.width, cv.height);
+      const d = id.data;
+      const cFactor = (259 * (contrast + 255)) / (255 * (259 - contrast));
+      for (let i = 0; i < d.length; i += 4) {
+        let r = cFactor * (d[i] + brightness - 128) + 128;
+        let g = cFactor * (d[i + 1] + brightness - 128) + 128;
+        let b = cFactor * (d[i + 2] + brightness - 128) + 128;
+        if (filter === 'bw') {
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const v = lum > 152 ? 255 : lum < 90 ? 0 : Math.round(((lum - 90) / 62) * 255);
+          d[i] = d[i + 1] = d[i + 2] = v;
+        } else if (filter === 'gray') {
+          const lum = Math.max(0, Math.min(255, Math.round(0.299 * r + 0.587 * g + 0.114 * b)));
+          d[i] = d[i + 1] = d[i + 2] = lum;
+        } else {
+          // magic color
+          d[i] = Math.max(0, Math.min(255, Math.round(r)));
+          d[i + 1] = Math.max(0, Math.min(255, Math.round(g)));
+          d[i + 2] = Math.max(0, Math.min(255, Math.round(b)));
+        }
+      }
+      ctx.putImageData(id, 0, 0);
+    }
+    return cv;
+  }
+
+  function renderScanGrid() {
+    const grid = $('psScanGrid');
+    if (!grid) return;
+    if (!s.scanItems.length) {
+      grid.innerHTML = '';
+      return;
+    }
+    const filter = $('psScanFilter').value;
+    const contrast = Number($('psScanContrast').value) || 35;
+    const brightness = Number($('psScanBright').value) || 15;
+    grid.innerHTML = '';
+    s.scanItems.forEach((it, idx) => {
+      const card = document.createElement('div');
+      card.className = 'scan-card';
+      const cv = applyScanFilter(it.img, filter, contrast, brightness, it.rotation);
+      card.appendChild(cv);
+      const act = document.createElement('div');
+      act.className = 'scan-card-actions';
+      act.innerHTML = `
+        <button type="button" class="btn btn-sm btn-ghost" data-sc-rot="${idx}" title="تدوير 90°">↻ 90°</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-sc-del="${idx}" style="color:var(--danger);" title="حذف">${UI().icons.trash}</button>
+      `;
+      card.appendChild(act);
+      grid.appendChild(card);
+    });
+  }
+
+  async function runScanToPdf() {
+    H().requirePdfLib();
+    const { PDFDocument } = window.PDFLib;
+    const doc = await PDFDocument.create();
+
+    if (s.scanMode === 'text') {
+      const text = ($('psScanText')?.value || '').trim();
+      if (!text) { UI().toast('اكتب النص أولاً لتحويله إلى ورقة سكان PDF.', 'warn'); return; }
+      const title = ($('psScanTextTitle')?.value || '').trim();
+      H().setProgress(40, 'جاري تحويل النص إلى ورقة سكان...');
+      const W = 1240, Hpx = 1754; // A4 @ 150dpi
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = Hpx;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fcfcfb';
+      ctx.fillRect(0, 0, W, Hpx);
+      // Subtle paper border like scanned sheet
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, W - 72, Hpx - 72);
+
+      let y = 110;
+      const isRtl = /[\u0600-\u06FF]/.test(text + title);
+      if ('direction' in ctx) ctx.direction = isRtl ? 'rtl' : 'ltr';
+      ctx.textAlign = isRtl ? 'right' : 'left';
+      const xStart = isRtl ? W - 96 : 96;
+      const maxW = W - 192;
+
+      if (title) {
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 42px Cairo, "Times New Roman", Arial, sans-serif';
+        ctx.fillText(title, xStart, y);
+        y += 28;
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(W - 96, y); ctx.stroke();
+        y += 48;
+      }
+
+      ctx.fillStyle = '#111827';
+      ctx.font = '30px Cairo, "Times New Roman", Arial, sans-serif';
+      const lineH = 48;
+      const paragraphs = text.split(/\r?\n/);
+      let page = null;
+      const flushPage = async () => {
+        const jpg = dataUrlToUint8(cv.toDataURL('image/jpeg', 0.88));
+        const img = await doc.embedJpg(jpg);
+        page = doc.addPage([595.28, 841.89]);
+        page.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
+      };
+
+      for (const para of paragraphs) {
+        if (!para.trim()) { y += lineH * 0.6; continue; }
+        const words = para.split(/\s+/);
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && cur) {
+            ctx.fillText(cur, xStart, y);
+            y += lineH;
+            cur = w;
+            if (y > Hpx - 100) {
+              await flushPage();
+              ctx.fillStyle = '#fcfcfb'; ctx.fillRect(0, 0, W, Hpx);
+              ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4; ctx.strokeRect(36, 36, W - 72, Hpx - 72);
+              ctx.fillStyle = '#111827'; ctx.font = '30px Cairo, "Times New Roman", Arial, sans-serif';
+              y = 110;
+            }
+          } else { cur = test; }
+        }
+        if (cur) { ctx.fillText(cur, xStart, y); y += lineH; }
+      }
+      await flushPage();
+
+      const bytes = await doc.save({ useObjectStreams: true });
+      const outName = UI().sanitizeFilename(title || `scan-${UI().todayISO()}`, 'scan') + '.pdf';
+      EXP().downloadBlob(new Blob([bytes], { type: 'application/pdf' }), outName);
+      await H().maybeSavePdfToLib(outName, bytes, 'نص محوّل إلى سكان PDF');
+      H().setProgress(null);
+      H().setResult(`<strong>تم تحويل النص إلى مستند سكان PDF!</strong><div class="hint">${UI().escapeHtml(outName)} • ${UI().formatBytes(bytes.byteLength)}</div>`);
+      UI().toast('تم إنشاء مستند السكان وتحميله!');
+      return;
+    }
+
+    if (!s.scanItems.length) { UI().toast('صوّر أو اختر صورة واحدة على الأقل.', 'warn'); return; }
+    const filter = $('psScanFilter').value;
+    const contrast = Number($('psScanContrast').value) || 35;
+    const brightness = Number($('psScanBright').value) || 15;
+    for (let i = 0; i < s.scanItems.length; i++) {
+      H().setProgress(Math.round(((i + 1) / s.scanItems.length) * 90), `جاري معالجة سكان صفحة ${i + 1}...`);
+      const cv = applyScanFilter(s.scanItems[i].img, filter, contrast, brightness, s.scanItems[i].rotation);
+      const jpg = dataUrlToUint8(cv.toDataURL('image/jpeg', 0.85));
+      const emb = await doc.embedJpg(jpg);
+      const isLand = emb.width > emb.height;
+      const pw = isLand ? 841.89 : 595.28;
+      const ph = isLand ? 595.28 : 841.89;
+      const pg = doc.addPage([pw, ph]);
+      const sc = Math.min((pw - 24) / emb.width, (ph - 24) / emb.height);
+      const dw = emb.width * sc, dh = emb.height * sc;
+      pg.drawImage(emb, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+    }
+    const bytes = await doc.save({ useObjectStreams: true });
+    const outName = `scan-${UI().todayISO()}.pdf`;
+    EXP().downloadBlob(new Blob([bytes], { type: 'application/pdf' }), outName);
+    await H().maybeSavePdfToLib(outName, bytes, `مستند سكان (${s.scanItems.length} صفحة)`);
+    H().setProgress(null);
+    H().setResult(`<strong>تم إنشاء ملف سكان PDF من ${s.scanItems.length} صورة!</strong><div class="hint">${UI().escapeHtml(outName)} • ${UI().formatBytes(bytes.byteLength)}</div>`);
+    UI().toast('تم تحويل الصور إلى سكان PDF!');
+  }
+
+  /* ---------------- EVENT BINDINGS ---------------- */
+  function bindEvents() {
+    // IMG -> PDF
+    $('psBtnPickImgs')?.addEventListener('click', () => $('psImgInput')?.click());
+    $('psImgInput')?.addEventListener('change', async (e) => { await addImagesToPdfList(e.target.files); e.target.value = ''; });
+    $('psImgList')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-im-act]');
+      if (!btn) return;
+      const idx = Number(btn.closest('[data-img-idx]').dataset.imgIdx);
+      const act = btn.dataset.imAct;
+      if (act === 'up' && idx > 0) [s.images[idx - 1], s.images[idx]] = [s.images[idx], s.images[idx - 1]];
+      else if (act === 'down' && idx < s.images.length - 1) [s.images[idx + 1], s.images[idx]] = [s.images[idx], s.images[idx + 1]];
+      else if (act === 'del') s.images.splice(idx, 1);
+      renderImagesList();
+    });
+    $('psBtnClearImgs')?.addEventListener('click', () => { s.images = []; renderImagesList(); });
+    $('psRunImg2Pdf')?.addEventListener('click', () => H().safeRun(runImg2Pdf));
+
+    // STAMP
+    $('psStampPresets')?.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-stamp-text]');
+      if (!b) return;
+      s.stampImgDataUrl = null;
+      $('psStampText').value = b.dataset.stampText;
+      $('psStampColor').value = b.dataset.stampColor || '#dc2626';
+      $('psStampPresets').querySelectorAll('.pt-stamp-btn').forEach((x) => x.classList.toggle('active', x === b));
+      updateStampPreview();
+    });
+    $('psBtnUploadStamp')?.addEventListener('click', () => $('psStampFileInput')?.click());
+    $('psStampFileInput')?.addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      s.stampImgDataUrl = await readFileAsDataUrl(f);
+      s.stampImgName = f.name;
+      updateStampPreview();
+      UI().toast('تم تحميل صورة الختم!');
+    });
+    $('psBtnClearStampImg')?.addEventListener('click', () => { s.stampImgDataUrl = null; updateStampPreview(); });
+    ['psStampText', 'psStampSub', 'psStampColor', 'psStampShape', 'psStampOpacity', 'psStampAngle', 'psStampSize'].forEach((id) => {
+      $(id)?.addEventListener('input', () => {
+        if (id === 'psStampText' || id === 'psStampSub') s.stampImgDataUrl = null;
+        if ($('psStampOpLbl') && id === 'psStampOpacity') $('psStampOpLbl').textContent = $(id).value + '%';
+        if ($('psStampAngLbl') && id === 'psStampAngle') $('psStampAngLbl').textContent = $(id).value + '°';
+        if ($('psStampSizeLbl') && id === 'psStampSize') $('psStampSizeLbl').textContent = $(id).value + '%';
+        updateStampPreview();
+      });
+      $(id)?.addEventListener('change', updateStampPreview);
+    });
+    $('psStampScope')?.addEventListener('change', (e) => $('psStampRangeWrap')?.classList.toggle('hidden', e.target.value !== 'range'));
+    $('psRunStamp')?.addEventListener('click', () => H().safeRun(runStampPdf));
+
+    // QR
+    ['psQrUrl', 'psQrLabel'].forEach((id) => $(id)?.addEventListener('input', updateQrPreview));
+    $('psBtnDownloadQrPng')?.addEventListener('click', () => {
+      const url = ($('psQrUrl')?.value || '').trim();
+      if (!url) { UI().toast('أدخل رابط الملف أولاً.', 'warn'); return; }
+      try {
+        const cv = buildQrCanvas(url, ($('psQrLabel')?.value || '').trim(), 480);
+        cv.toBlob((blob) => blob && EXP().downloadBlob(blob, 'p0p-qr.png'));
+        UI().toast('تم تحميل صورة QR بنجاح!');
+      } catch (err) { UI().toast(err.message, 'error'); }
+    });
+    $('psRunQr')?.addEventListener('click', () => H().safeRun(runAddQrToPdf));
+
+    // PROTECT
+    $('psRunProtect')?.addEventListener('click', () => H().safeRun(runProtectPdf));
+
+    // EXCEL -> PDF
+    $('psBtnPickExcel')?.addEventListener('click', () => $('psExcelInput')?.click());
+    $('psExcelInput')?.addEventListener('change', async (e) => { await loadExcelFileForPdf(e.target.files?.[0]); e.target.value = ''; });
+    $('psBtnExcelFromLib')?.addEventListener('click', async () => {
+      const files = (await window.P0P.DB.getAllFiles(false)).filter((f) => f.kind === 'excel');
+      if (!files.length) { UI().toast('لا توجد ملفات Excel في المكتبة بعد.', 'warn'); return; }
+      UI().openModal({
+        title: 'اختر ملف Excel من المكتبة',
+        body: `<div class="picker-list">${files.map((f) => `<button type="button" class="cat-pick-item" data-xl-id="${UI().escapeHtml(f.id)}"><strong>${UI().escapeHtml(f.name)}</strong><span class="badge excel">اختيار</span></button>`).join('')}</div>`,
+        onOpen: (m) => m.addEventListener('click', async (ev) => {
+          const btn = ev.target.closest('[data-xl-id]');
+          if (!btn) return;
+          const rec = await window.P0P.DB.getFile(btn.dataset.xlId);
+          UI().closeModal();
+          if (rec?.buffer) await loadExcelFileForPdf(new File([rec.buffer], rec.name));
+        })
+      });
+    });
+    ['psExcelSheet', 'psExcelTitle'].forEach((id) => {
+      $(id)?.addEventListener('change', renderExcelToPdfPreview);
+      $(id)?.addEventListener('input', renderExcelToPdfPreview);
+    });
+    $('psRunExcel2Pdf')?.addEventListener('click', () => H().safeRun(runExcelToPdf));
+    $('psPrintExcel2Pdf')?.addEventListener('click', () => {
+      if (!s.excelSheets.length) { UI().toast('ارفع ملف Excel أولاً.', 'warn'); return; }
+      EXP().printView('view-tools', $('psExcelLand').checked);
+    });
+
+    // WORD -> PDF
+    $('psBtnPickWord')?.addEventListener('click', () => $('psWordInput')?.click());
+    $('psWordInput')?.addEventListener('change', async (e) => { await H().safeRun(() => loadWordFileForPdf(e.target.files?.[0])); e.target.value = ''; });
+    $('psWordDir')?.addEventListener('change', renderWordPreview);
+    $('psRunWord2Pdf')?.addEventListener('click', () => H().safeRun(runWordToPdf));
+    $('psPrintWord2Pdf')?.addEventListener('click', () => {
+      if (!s.wordHtml) { UI().toast('ارفع ملف Word أولاً.', 'warn'); return; }
+      EXP().printView('view-tools', false);
+    });
+
+    // COMPARE 2 PDFS
+    const pickCmpFile = (slot, file) => {
+      if (!file) return;
+      file.arrayBuffer().then((buf) => {
+        s[slot] = { name: file.name, buffer: buf };
+        $(slot === 'cmpA' ? 'psCmpAName' : 'psCmpBName').textContent = file.name;
+        UI().toast(`تم تحديد ${slot === 'cmpA' ? 'الملف الأول' : 'الملف الثاني'}`);
+      });
+    };
+    $('psBtnCmpA')?.addEventListener('click', () => $('psCmpAInput')?.click());
+    $('psBtnCmpB')?.addEventListener('click', () => $('psCmpBInput')?.click());
+    $('psCmpAInput')?.addEventListener('change', (e) => pickCmpFile('cmpA', e.target.files?.[0]));
+    $('psCmpBInput')?.addEventListener('change', (e) => pickCmpFile('cmpB', e.target.files?.[0]));
+    $('psRunCompare')?.addEventListener('click', () => H().safeRun(runComparePdfs));
+    $('psCmpFilterDiff')?.addEventListener('click', () => { s.cmpFilter = 'diff'; renderCompareResult(); });
+    $('psCmpFilterAll')?.addEventListener('click', () => { s.cmpFilter = 'all'; renderCompareResult(); });
+    $('psCmpExportExcel')?.addEventListener('click', () => {
+      if (!s.cmpDiff) return;
+      EXP().exportExcelFromTables({
+        filename: 'PDF-Compare-Report',
+        sheets: [{
+          name: 'الفروقات',
+          headers: ['الحالة', 'سطر الملف 1', 'سطر الملف 2', 'النص'],
+          rows: s.cmpDiff.filter((d) => d.type !== 'same').map((d) => [d.type === 'added' ? 'مضاف' : 'محذوف', d.lineA, d.lineB, d.text])
+        }]
+      });
+      UI().toast('تم تصدير تقرير الفروقات كـ Excel!');
+    });
+    $('psCmpExportHtml')?.addEventListener('click', () => {
+      if (!s.cmpDiff) return;
+      const html = $('psCmpResult')?.innerHTML || '';
+      EXP().exportStandaloneHTML(`<div class="report-sheet"><h2>تقرير مقارنة ملفين PDF</h2><p>${UI().escapeHtml(s.cmpA?.name)} ⟷ ${UI().escapeHtml(s.cmpB?.name)}</p>${html}</div>`, 'PDF-Compare-Report');
+    });
+
+    // SCAN -> PDF
+    document.querySelectorAll('[data-scan-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        s.scanMode = b.dataset.scanMode;
+        document.querySelectorAll('[data-scan-mode]').forEach((x) => x.classList.toggle('active', x === b));
+        $('psScanImgPane')?.classList.toggle('hidden', s.scanMode !== 'image');
+        $('psScanTextPane')?.classList.toggle('hidden', s.scanMode !== 'text');
+      });
+    });
+    const addScanFiles = async (fileList) => {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      for (const f of files) {
+        const url = await readFileAsDataUrl(f);
+        const img = await loadImageEl(url);
+        s.scanItems.push({ id: 'sc_' + Date.now() + Math.random(), name: f.name, img, rotation: 0 });
+      }
+      renderScanGrid();
+      if (files.length) UI().toast(`تمت إضافة ${files.length} صورة للسكان`);
+    };
+    $('psBtnScanCam')?.addEventListener('click', () => $('psScanCamInput')?.click());
+    $('psBtnScanPick')?.addEventListener('click', () => $('psScanFileInput')?.click());
+    $('psScanCamInput')?.addEventListener('change', async (e) => { await addScanFiles(e.target.files); e.target.value = ''; });
+    $('psScanFileInput')?.addEventListener('change', async (e) => { await addScanFiles(e.target.files); e.target.value = ''; });
+    ['psScanFilter', 'psScanContrast', 'psScanBright'].forEach((id) => {
+      $(id)?.addEventListener('input', () => {
+        if ($('psScanConLbl') && id === 'psScanContrast') $('psScanConLbl').textContent = $(id).value;
+        if ($('psScanBriLbl') && id === 'psScanBright') $('psScanBriLbl').textContent = $(id).value;
+        renderScanGrid();
+      });
+      $(id)?.addEventListener('change', renderScanGrid);
+    });
+    $('psScanGrid')?.addEventListener('click', (e) => {
+      const rot = e.target.closest('[data-sc-rot]');
+      if (rot) { s.scanItems[Number(rot.dataset.scRot)].rotation += 90; renderScanGrid(); return; }
+      const del = e.target.closest('[data-sc-del]');
+      if (del) { s.scanItems.splice(Number(del.dataset.scDel), 1); renderScanGrid(); }
+    });
+    $('psRunScan')?.addEventListener('click', () => H().safeRun(runScanToPdf));
+
+    // Refresh previews when switching into stamp/qr tools
+    document.querySelectorAll('[data-pt-tool]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (b.dataset.ptTool === 'stamp') updateStampPreview();
+        if (b.dataset.ptTool === 'qr') updateQrPreview();
+      });
+    });
+  }
+
+  function init() {
+    if (!$('view-tools')) return;
+    bindEvents();
+    renderImagesList();
+    updateStampPreview();
+    updateQrPreview();
+  }
+
+  window.P0P.PdfSuite = { init };
 })();
 
 
@@ -7832,7 +9574,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
             ${f.kind === 'pdf' ? `<button type="button" class="btn btn-sm" data-action="to-merge" title="إرسال للدمج">${UI.icons.merge} دمج</button>` : ''}
             <span class="spacer"></span>
             <button type="button" class="btn btn-sm btn-ghost" data-action="edit" title="تعديل البيانات">${UI.icons.edit}</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-action="delete" style="color:var(--danger)" title="حذف">${UI.icons.trash}</button>
+            <button type="button" class="btn btn-sm btn-danger btn-del-explicit" data-action="delete" title="حذف">${UI.icons.trash} حذف</button>
           </div>
         </article>
       `;
@@ -8435,7 +10177,10 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
         { name: 'PDF.js (استخراج النصوص)', ok: st.pdfjs },
         { name: 'SheetJS (Excel)', ok: st.xlsx },
         { name: 'ExcelJS (تصميم عرض السعر)', ok: st.exceljs },
-        { name: 'html2pdf (تصدير مباشر)', ok: st.html2pdf }
+        { name: 'html2pdf (تصدير مباشر)', ok: st.html2pdf },
+        { name: 'QR Generator (رمز QR)', ok: st.qrcode },
+        { name: 'Mammoth (Word ← PDF)', ok: st.mammoth },
+        { name: 'PDFEncrypt (كلمة سر PDF)', ok: st.pdfEncrypt }
       ];
       grid.innerHTML = items.map((i) => `
         <div class="lib-pill">
@@ -8464,6 +10209,21 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     };
     $('themeToggleDesk')?.addEventListener('click', toggleTheme);
     $('themeToggleMob')?.addEventListener('click', toggleTheme);
+
+    // Fullscreen toggle for mobile/desktop
+    const toggleFullscreen = async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch {
+        UI.toast('لتشغيل التطبيق بملء الشاشة على الموبايل: اضغط ⋮ ← الإضافة إلى الشاشة الرئيسية.', 'warn', 4000);
+      }
+    };
+    $('btnFullscreenMob')?.addEventListener('click', toggleFullscreen);
+    $('btnFullscreenDesk')?.addEventListener('click', toggleFullscreen);
 
     // Reload missing vendor libs banner button
     $('btnReloadLibsBanner')?.addEventListener('click', async () => {
@@ -8946,6 +10706,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     window.P0P.refreshLibrary = refreshFiles;
     if (window.P0P.Offer) window.P0P.Offer.init();
     if (window.P0P.PdfTools) window.P0P.PdfTools.init();
+    if (window.P0P.PdfSuite) window.P0P.PdfSuite.init();
     // Select all files for composite report by default if any exist
     if (state.files.length) state.files.forEach((f) => state.reportSelectedIds.add(f.id));
 
