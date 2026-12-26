@@ -1620,6 +1620,13 @@ a { color: var(--primary-text); }
   min-height: 640px;
   border: 2px solid #000000;
 }
+/* Exported PDF typography — Times New Roman, 12pt, Bold on all 3 pages */
+.ece-doc,
+.ece-doc * {
+  font-family: 'Times New Roman', Times, 'Traditional Arabic', serif !important;
+  font-size: 12pt !important;
+  font-weight: 700 !important;
+}
 
 /* Exact Official Uploaded Banner Image */
 .ece-banner-img-wrap {
@@ -6251,16 +6258,13 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       </div>
     `;
 
-    // Pad to at least 16 rows just like the official PDF Page 2
-    const minRows = Math.max(16, offer.items.length);
+    // Render exactly the items added — no padding/empty rows
     let priceRowsHtml = '';
-    for (let i = 0; i < minRows; i++) {
-      const it = offer.items[i];
-      if (it) {
-        const up = calcUnitPrice(it);
-        const qty = Number(it.qty) || 0;
-        const lineTotal = up * qty;
-        priceRowsHtml += `
+    offer.items.forEach((it, i) => {
+      const up = calcUnitPrice(it);
+      const qty = Number(it.qty) || 0;
+      const lineTotal = up * qty;
+      priceRowsHtml += `
           <tr>
             <td>${i + 1}</td>
             <td class="ece-size-cell">${esc(it.size)}</td>
@@ -6272,21 +6276,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
             <td>${formatMoney(lineTotal)}</td>
           </tr>
         `;
-      } else {
-        priceRowsHtml += `
-          <tr>
-            <td>${i + 1}</td>
-            <td class="ece-size-cell"></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>0.00</td>
-            <td>0</td>
-          </tr>
-        `;
-      }
-    }
+    });
 
     const page2 = `
       <div class="ece-page ece-page-2">
@@ -6731,7 +6721,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     const med = { style: 'medium', color: { argb: 'FF000000' } };
     const allThin = { top: thin, left: thin, bottom: thin, right: thin };
     const fontTNR = (size, bold = false, color = 'FF000000', underline = false) => ({
-      name: 'Times New Roman', size, bold, color: { argb: color }, underline
+      name: 'Times New Roman', size: 12, bold: true, color: { argb: color }, underline
     });
     const tealFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF4BACC6' } };
     const whiteFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } };
@@ -6743,8 +6733,8 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     });
     ws1.views = [{ showGridLines: false }];
     ws1.columns = [
-      { width: 14 }, { width: 16 }, { width: 14 }, { width: 14 },
-      { width: 14 }, { width: 14 }, { width: 14 }, { width: 16 }, { width: 14 }
+      { width: 10 }, { width: 14 }, { width: 12 }, { width: 12 },
+      { width: 12 }, { width: 12 }, { width: 12 }, { width: 14 }, { width: 12 }
     ];
     for (let r = 1; r <= 7; r++) ws1.getRow(r).height = 13;
     ws1.addImage(bannerId, { tl: { col: 0, row: 0 }, br: { col: 9, row: 7 } });
@@ -6754,7 +6744,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     cTitle.value = 'Commercial Offer';
     cTitle.font = fontTNR(34, false, 'FF16365C');
     cTitle.alignment = { horizontal: 'center', vertical: 'middle' };
-    ws1.getRow(8).height = 24; ws1.getRow(9).height = 24; ws1.getRow(10).height = 24;
+    ws1.getRow(8).height = 18; ws1.getRow(9).height = 18; ws1.getRow(10).height = 18;
     for (let c = 1; c <= 9; c++) ws1.getCell(10, c).border = { bottom: thin };
 
     const metaRows = [
@@ -6838,21 +6828,21 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     });
     ws2.views = [{ showGridLines: false }];
     ws2.columns = [
-      { width: 12 },   // No.
-      { width: 32 },   // Size
-      { width: 52 },   // DESCRIPTION
-      { width: 28 },   // VOLTAGE
-      { width: 16 },   // Unit
-      { width: 26 },   // Qty
-      { width: 34 },   // Unit Price / L.E
-      { width: 42 }    // Total / L.E
+      { width: 5 },    // No.
+      { width: 13 },   // Size
+      { width: 26 },   // DESCRIPTION
+      { width: 12 },   // VOLTAGE
+      { width: 7 },    // Unit
+      { width: 10 },   // Qty
+      { width: 14 },   // Unit Price / L.E
+      { width: 16 }    // Total / L.E
     ];
-    for (let r = 1; r <= 5; r++) ws2.getRow(r).height = 33;
+    for (let r = 1; r <= 5; r++) ws2.getRow(r).height = 18;
     ws2.addImage(bannerId, { tl: { col: 0, row: 0 }, br: { col: 8, row: 5 } });
 
     const cur = offer.currency || 'L.E';
     const hdr2 = ['No.', 'Size', 'DESCRIPTION', 'VOLTAGE', 'Unit', 'Qty', `Unit Price / ${cur}`, `Total / ${cur}`];
-    ws2.getRow(6).height = 84;
+    ws2.getRow(6).height = 32;
     hdr2.forEach((h, i) => {
       const c = ws2.getCell(6, i + 1);
       c.value = h;
@@ -6862,49 +6852,37 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       c.border = allThin;
     });
 
-    const minRows = Math.max(16, offer.items.length);
-    for (let i = 0; i < minRows; i++) {
+    // Render exactly the items added — no padding/empty rows
+    offer.items.forEach((it, i) => {
       const r = 7 + i;
-      ws2.getRow(r).height = 68;
-      const it = offer.items[i];
-      if (it) {
-        const up = calcUnitPrice(it);
-        const qty = Number(it.qty) || 0;
-        const vals = [i + 1, it.size, it.description, it.voltage, it.unit || 'Mt', qty, up, { formula: `F${r}*G${r}`, result: up * qty }];
-        vals.forEach((v, ci) => {
-          const cell = ws2.getCell(r, ci + 1);
-          cell.value = v;
-          cell.font = fontTNR(30, true, 'FF000000');
-          cell.alignment = { horizontal: 'center', vertical: 'middle' };
-          cell.fill = whiteFill;
-          cell.border = allThin;
-          if (ci === 5) cell.numFmt = '#,##0';
-          if (ci === 6) cell.numFmt = '#,##0.00';
-          if (ci === 7) cell.numFmt = '#,##0.00';
-        });
-      } else {
-        const vals = [i + 1, '', '', '', '', '', 0, { formula: `F${r}*G${r}`, result: 0 }];
-        vals.forEach((v, ci) => {
-          const cell = ws2.getCell(r, ci + 1);
-          cell.value = v;
-          cell.font = fontTNR(30, true, 'FF000000');
-          cell.alignment = { horizontal: 'center', vertical: 'middle' };
-          cell.border = allThin;
-          if (ci === 6) cell.numFmt = '0.00';
-          if (ci === 7) cell.numFmt = '0';
-        });
-      }
-    }
+      ws2.getRow(r).height = 22;
+      const up = calcUnitPrice(it);
+      const qty = Number(it.qty) || 0;
+      const vals = [i + 1, it.size, it.description, it.voltage, it.unit || 'Mt', qty, up, { formula: `F${r}*G${r}`, result: up * qty }];
+      vals.forEach((v, ci) => {
+        const cell = ws2.getCell(r, ci + 1);
+        cell.value = v;
+        cell.font = fontTNR(12, true, 'FF000000');
+        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        cell.fill = whiteFill;
+        cell.border = allThin;
+        if (ci === 5) cell.numFmt = '#,##0';
+        if (ci === 6) cell.numFmt = '#,##0.00';
+        if (ci === 7) cell.numFmt = '#,##0.00';
+      });
+    });
 
-    const lastDataRow = 6 + minRows;
+    const lastDataRow = 6 + offer.items.length;
     const { subtotal, total } = calcTotals();
     const subRow = lastDataRow + 1;
-    ws2.getRow(subRow).height = 70;
+    ws2.getRow(subRow).height = 24;
     ws2.mergeCells(`B${subRow}:G${subRow}`);
     ws2.getCell(`B${subRow}`).value = 'Total excluding VAT';
     ws2.getCell(`B${subRow}`).font = fontTNR(30, true, 'FF000000');
     ws2.getCell(`B${subRow}`).alignment = { horizontal: 'center', vertical: 'middle' };
-    ws2.getCell(`H${subRow}`).value = { formula: `SUM(H7:H${lastDataRow})`, result: Number(subtotal.toFixed(2)) };
+    ws2.getCell(`H${subRow}`).value = offer.items.length
+      ? { formula: `SUM(H7:H${lastDataRow})`, result: Number(subtotal.toFixed(2)) }
+      : 0;
     ws2.getCell(`H${subRow}`).font = fontTNR(30, true, 'FF000000');
     ws2.getCell(`H${subRow}`).numFmt = '#,##0.00;(#,##0.00);"-"';
     ws2.getCell(`H${subRow}`).alignment = { horizontal: 'right', vertical: 'middle' };
@@ -6914,7 +6892,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     if (offer.vatEnabled) {
       const vatRow = subRow + 1;
       const vr = (Number(offer.vatRate) || 14) / 100;
-      ws2.getRow(vatRow).height = 70;
+      ws2.getRow(vatRow).height = 24;
       ws2.mergeCells(`B${vatRow}:G${vatRow}`);
       ws2.getCell(`B${vatRow}`).value = 'TOTAL including vat';
       ws2.getCell(`B${vatRow}`).font = fontTNR(30, true, 'FF000000');
@@ -6927,7 +6905,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       codeRow = vatRow + 1;
     }
 
-    ws2.getRow(codeRow).height = 50;
+    ws2.getRow(codeRow).height = 22;
     ws2.getCell(`B${codeRow}`).value = formCode;
     ws2.getCell(`B${codeRow}`).font = fontTNR(24, true, 'FF000000');
     ws2.getCell(`B${codeRow}`).alignment = { horizontal: 'center', vertical: 'middle' };
@@ -6941,12 +6919,12 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 1 }
     });
     ws3.views = [{ showGridLines: false }];
-    ws3.columns = [{ width: 42 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }];
-    for (let r = 1; r <= 5; r++) ws3.getRow(r).height = 23;
+    ws3.columns = [{ width: 26 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 12 }];
+    for (let r = 1; r <= 5; r++) ws3.getRow(r).height = 18;
     ws3.addImage(bannerId, { tl: { col: 0, row: 0 }, br: { col: 8, row: 5 } });
 
     ws3.mergeCells('A6:H6');
-    ws3.getRow(6).height = 46;
+    ws3.getRow(6).height = 24;
     ws3.getCell('A6').value = 'Terms & Conditions';
     ws3.getCell('A6').font = fontTNR(26, true, 'FF16365C');
     ws3.getCell('A6').alignment = { horizontal: 'center', vertical: 'middle' };
@@ -6954,7 +6932,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     let curR = 8;
     offer.terms.forEach((t) => {
       const isPay = /payment/i.test(t.label || '');
-      ws3.getRow(curR).height = isPay ? 86 : 54;
+      ws3.getRow(curR).height = isPay ? 34 : 22;
       ws3.mergeCells(`B${curR}:H${curR}`);
       const cl = ws3.getCell(`A${curR}`);
       cl.value = t.label;
