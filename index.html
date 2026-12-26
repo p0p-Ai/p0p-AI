@@ -1151,27 +1151,51 @@ a { color: var(--primary-text); }
   color: #1e1b4b;
   white-space: pre-wrap;
 }
+/* Theme-aware tables (modals, price list manager, extract preview) */
 .rpt-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.82rem;
   margin-top: 6px;
+  background: var(--surface);
+  color: var(--text);
 }
 .rpt-table th, .rpt-table td {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   padding: 7px 9px;
   text-align: right;
-  vertical-align: top;
+  vertical-align: middle;
+  color: var(--text);
 }
 .rpt-table th {
-  background: var(--accent);
+  background: var(--primary);
   color: #fff;
   font-weight: 700;
 }
-.rpt-table tbody tr:nth-child(even) { background: #f8fafc; }
+.rpt-table tbody tr:nth-child(odd) { background: var(--surface); }
+.rpt-table tbody tr:nth-child(even) { background: var(--surface-2); }
+.rpt-table tbody tr:hover { background: var(--surface-hover); }
 .rpt-table tfoot td {
-  background: #e2e8f0;
+  background: var(--surface-hover);
   font-weight: 800;
+  color: var(--text);
+}
+
+/* Keep crisp white paper styling inside printable A4 .report-sheet */
+.report-sheet .rpt-table { background: #ffffff; color: #0f172a; }
+.report-sheet .rpt-table th, .report-sheet .rpt-table td {
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+.report-sheet .rpt-table th {
+  background: var(--accent);
+  color: #ffffff;
+}
+.report-sheet .rpt-table tbody tr:nth-child(odd) { background: #ffffff; }
+.report-sheet .rpt-table tbody tr:nth-child(even) { background: #f8fafc; }
+.report-sheet .rpt-table tbody tr:hover { background: #f1f5f9; }
+.report-sheet .rpt-table tfoot td {
+  background: #e2e8f0;
   color: #0f172a;
 }
 
@@ -1486,6 +1510,7 @@ a { color: var(--primary-text); }
   width: 100%;
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--text);
   border-radius: 9px;
   padding: 8px 11px;
   transition: border-color 0.15s, background 0.15s;
@@ -1503,7 +1528,7 @@ a { color: var(--primary-text); }
 }
 .cat-pick-desc {
   font-size: 0.76rem;
-  color: var(--text-soft);
+  color: var(--text-muted);
   direction: ltr;
   unicode-bidi: isolate;
 }
@@ -2301,6 +2326,56 @@ a { color: var(--primary-text); }
   .pt-img-row { flex-wrap: wrap; }
 }
 
+/* ==========================================================================
+   Manual DD/MM/YYYY Date Input + Optional Calendar Picker
+   ========================================================================== */
+.date-dmy-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.date-dmy-wrap .date-dmy-input {
+  direction: ltr;
+  text-align: center;
+  letter-spacing: 0.4px;
+  padding-left: 42px;
+  font-variant-numeric: tabular-nums;
+}
+.date-dmy-btn {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.date-dmy-btn:hover {
+  background: var(--surface-hover);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+.date-dmy-btn svg { width: 16px; height: 16px; }
+.date-dmy-native {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+}
+
 </style>
 
   <!-- Lightweight client-side PDF/Excel engines (cached offline by sw.js after first load) -->
@@ -2446,8 +2521,14 @@ a { color: var(--primary-text); }
                 <select class="select" id="uploadDefaultTag"></select>
               </div>
               <div class="field">
-                <label for="uploadDefaultDate">تاريخ التقرير</label>
-                <input type="date" class="input" id="uploadDefaultDate">
+                <label for="uploadDefaultDate">تاريخ التقرير (يوم/شهر/سنة)</label>
+                <div class="date-dmy-wrap">
+                  <input type="text" class="input date-dmy-input" id="uploadDefaultDate" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off">
+                  <input type="date" class="date-dmy-native" tabindex="-1" aria-hidden="true">
+                  <button type="button" class="date-dmy-btn" title="اختيار من التقويم" aria-label="اختيار من التقويم">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </button>
+                </div>
               </div>
               <div class="field">
                 <label for="uploadDefaultNote">ملاحظة سريعة (اختياري)</label>
@@ -2556,8 +2637,14 @@ a { color: var(--primary-text); }
                   <input type="text" class="input" id="offAttention" placeholder="مثال: م/محمود عبد العزيز">
                 </div>
                 <div class="field">
-                  <label for="offDate">تاريخ إنشاء العرض (Date)</label>
-                  <input type="date" class="input" id="offDate">
+                  <label for="offDate">تاريخ إنشاء العرض (Date — يوم/شهر/سنة)</label>
+                  <div class="date-dmy-wrap">
+                    <input type="text" class="input date-dmy-input" id="offDate" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off">
+                    <input type="date" class="date-dmy-native" tabindex="-1" aria-hidden="true">
+                    <button type="button" class="date-dmy-btn" title="اختيار من التقويم" aria-label="اختيار من التقويم">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <div class="field">
                   <label for="offRef">الرقم المرجعي للعرض (Ref:)</label>
@@ -3727,7 +3814,7 @@ a { color: var(--primary-text); }
   <!-- Modal & Toast Roots -->
   <div id="modalRoot"></div>
   <div id="toastContainer" class="toast-container"></div>
-              <!-- p0p App Core (inlined so GitHub Pages always loads design & scripts identically) -->
+                <!-- p0p App Core (inlined so GitHub Pages always loads design & scripts identically) -->
   <script>
 /* === db.js === */
 /* p0p — IndexedDB Persistence & Settings Store */
@@ -4023,6 +4110,101 @@ a { color: var(--primary-text); }
     return `${y}-${m}-${day}`;
   }
 
+  function isoToDMY(iso) {
+    if (!iso) return '';
+    const s = String(iso).trim();
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+    const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+    if (dmy) return `${dmy[1].padStart(2, '0')}/${dmy[2].padStart(2, '0')}/${dmy[3]}`;
+    return s;
+  }
+
+  function dmyToISO(str) {
+    if (!str) return '';
+    const norm = String(str)
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .trim();
+    if (!norm) return '';
+    // Already YYYY-MM-DD
+    const isoM = norm.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    if (isoM) {
+      const y = Number(isoM[1]), mo = Number(isoM[2]), da = Number(isoM[3]);
+      if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+        return `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
+      }
+    }
+    // DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY
+    const dmyM = norm.match(/^(\d{1,2})[\/\-\.\s](\d{1,2})[\/\-\.\s](\d{4})$/);
+    if (dmyM) {
+      const da = Number(dmyM[1]), mo = Number(dmyM[2]), y = Number(dmyM[3]);
+      if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31 && y >= 1900 && y <= 2100) {
+        return `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
+      }
+    }
+    // Compact 8 digits: DDMMYYYY
+    const digits = norm.replace(/\D/g, '');
+    if (digits.length === 8) {
+      const da = Number(digits.slice(0, 2)), mo = Number(digits.slice(2, 4)), y = Number(digits.slice(4, 8));
+      if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31 && y >= 1900 && y <= 2100) {
+        return `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
+      }
+    }
+    return '';
+  }
+
+  function todayDMY() {
+    return isoToDMY(todayISO());
+  }
+
+  function bindDateControl(wrapOrTextId) {
+    const textEl = typeof wrapOrTextId === 'string' ? document.getElementById(wrapOrTextId) : wrapOrTextId;
+    if (!textEl || textEl.dataset.dmyBound) return;
+    textEl.dataset.dmyBound = '1';
+    const wrap = textEl.closest('.date-dmy-wrap');
+    if (!wrap) return;
+    const nativeEl = wrap.querySelector('.date-dmy-native');
+    const calBtn = wrap.querySelector('.date-dmy-btn');
+
+    // Sync typed input cleanly without blocking backspace/editing
+    textEl.addEventListener('input', () => {
+      const norm = textEl.value.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      if (norm !== textEl.value) textEl.value = norm;
+      const iso = dmyToISO(textEl.value);
+      if (iso && nativeEl) nativeEl.value = iso;
+    });
+
+    textEl.addEventListener('blur', () => {
+      const iso = dmyToISO(textEl.value);
+      if (iso) {
+        textEl.value = isoToDMY(iso);
+        if (nativeEl) nativeEl.value = iso;
+      }
+    });
+
+    if (nativeEl) {
+      nativeEl.addEventListener('change', () => {
+        if (!nativeEl.value) return;
+        textEl.value = isoToDMY(nativeEl.value);
+        textEl.dispatchEvent(new Event('input', { bubbles: true }));
+        textEl.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
+
+    if (calBtn && nativeEl) {
+      calBtn.addEventListener('click', () => {
+        const curIso = dmyToISO(textEl.value);
+        if (curIso) nativeEl.value = curIso;
+        if (typeof nativeEl.showPicker === 'function') {
+          try { nativeEl.showPicker(); return; } catch {}
+        }
+        nativeEl.focus();
+        nativeEl.click();
+      });
+    }
+  }
+
   function sanitizeFilename(name, fallback = 'p0p-file') {
     const cleaned = String(name || fallback)
       .replace(/[\\/:*?"<>|]+/g, '-')
@@ -4127,6 +4309,10 @@ a { color: var(--primary-text); }
     formatNumber,
     formatDateAr,
     todayISO,
+    isoToDMY,
+    dmyToISO,
+    todayDMY,
+    bindDateControl,
     sanitizeFilename,
     stripExt,
     toast,
@@ -6194,8 +6380,10 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     };
     Object.entries(map).forEach(([id, key]) => {
       const el = $(id);
-      if (el) el.value = offer[key] ?? '';
+      if (!el) return;
+      el.value = key === 'date' ? UI().isoToDMY(offer[key] || UI().todayISO()) : (offer[key] ?? '');
     });
+    if ($('offDate')) UI().bindDateControl('offDate');
     if ($('offVatEnabled')) $('offVatEnabled').checked = Boolean(offer.vatEnabled);
   }
 
@@ -6360,7 +6548,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
           <td style="direction:ltr;font-size:0.78rem;">${UI().escapeHtml(it.description)}</td>
           <td style="direction:ltr;font-size:0.76rem;">${UI().escapeHtml(it.voltage)}</td>
           <td style="direction:ltr;font-size:0.76rem;">${UI().escapeHtml(it.unit)}</td>
-          <td><input type="number" step="any" class="input" style="padding:4px 7px;min-width:95px;direction:ltr;text-align:center;" value="${it.price !== null ? it.price : ''}" data-pl-price="${UI().escapeHtml(it.id)}" placeholder="يدوي"></td>
+          <td><input type="number" step="any" class="input" style="padding:5px 7px;min-width:95px;direction:ltr;text-align:center;background:var(--surface);color:var(--text);" value="${it.price !== null ? it.price : ''}" data-pl-price="${UI().escapeHtml(it.id)}" placeholder="يدوي"></td>
         </tr>
       `).join('') || '<tr><td colspan="5" style="text-align:center;padding:12px;">لا توجد نتائج</td></tr>';
     };
@@ -6921,18 +7109,19 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       offVatRate: 'vatRate', offCurrency: 'currency'
     };
     Object.entries(fieldMap).forEach(([id, key]) => {
-      $(id)?.addEventListener('input', (e) => {
-        offer[key] = e.target.value;
+      const applyVal = (rawVal) => {
+        if (key === 'date') {
+          const iso = UI().dmyToISO(rawVal);
+          offer.date = iso || rawVal;
+        } else {
+          offer[key] = rawVal;
+        }
         saveDraft();
         renderItemsTable();
         renderPreview();
-      });
-      $(id)?.addEventListener('change', (e) => {
-        offer[key] = e.target.value;
-        saveDraft();
-        renderItemsTable();
-        renderPreview();
-      });
+      };
+      $(id)?.addEventListener('input', (e) => applyVal(e.target.value));
+      $(id)?.addEventListener('change', (e) => applyVal(e.target.value));
     });
 
     $('offVatEnabled')?.addEventListener('change', (e) => {
@@ -9412,7 +9601,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
 
     const defaultTag = $('uploadDefaultTag')?.value || 'عام';
     const defaultNote = ($('uploadDefaultNote')?.value || '').trim();
-    const defaultDate = $('uploadDefaultDate')?.value || UI.todayISO();
+    const defaultDate = UI.dmyToISO($('uploadDefaultDate')?.value) || UI.todayISO();
 
     let added = 0;
     let skipped = 0;
@@ -9674,8 +9863,14 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
             <select class="select" id="editFileTag">${tagOpts}</select>
           </div>
           <div class="field">
-            <label>تاريخ التقرير</label>
-            <input type="date" class="input" id="editFileDate" value="${UI.escapeHtml(f.reportDate || UI.todayISO())}">
+            <label>تاريخ التقرير (يوم/شهر/سنة)</label>
+            <div class="date-dmy-wrap">
+              <input type="text" class="input date-dmy-input" id="editFileDate" inputmode="numeric" placeholder="DD/MM/YYYY" value="${UI.escapeHtml(UI.isoToDMY(f.reportDate || UI.todayISO()))}" autocomplete="off">
+              <input type="date" class="date-dmy-native" tabindex="-1" aria-hidden="true">
+              <button type="button" class="date-dmy-btn" title="اختيار من التقويم" aria-label="اختيار من التقويم">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </button>
+            </div>
           </div>
           <div class="field full">
             <label>ملاحظة / وصف مختصر</label>
@@ -9688,10 +9883,11 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
         <button type="button" class="btn btn-primary" id="saveFileMetaBtn">${UI.icons.save} حفظ التعديلات</button>
       `,
       onOpen: (m) => {
+        UI.bindDateControl(m.querySelector('#editFileDate'));
         m.querySelector('#saveFileMetaBtn').onclick = async () => {
           const name = m.querySelector('#editFileName').value.trim() || f.name;
           const tag = m.querySelector('#editFileTag').value;
-          const reportDate = m.querySelector('#editFileDate').value || f.reportDate;
+          const reportDate = UI.dmyToISO(m.querySelector('#editFileDate').value) || f.reportDate;
           const note = m.querySelector('#editFileNote').value.trim();
           await DB.updateFileMeta(f.id, { name, tag, reportDate, note });
           await refreshFiles();
@@ -10688,7 +10884,10 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
   /* ---------------- INIT ---------------- */
   async function init() {
     applyTheme(state.settings.theme);
-    if ($('uploadDefaultDate')) $('uploadDefaultDate').value = UI.todayISO();
+    if ($('uploadDefaultDate')) {
+      $('uploadDefaultDate').value = UI.todayDMY();
+      UI.bindDateControl('uploadDefaultDate');
+    }
     if ($('mergeOutputName')) $('mergeOutputName').value = `p0p-merged-${UI.todayISO()}`;
     if ($('dataTitle')) $('dataTitle').value = 'تقرير البيانات';
 
