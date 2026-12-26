@@ -782,9 +782,9 @@
     ws1.mergeCells('A8:I10');
     const cTitle = ws1.getCell('A8');
     cTitle.value = 'Commercial Offer';
-    cTitle.font = fontTNR(34, false, 'FF16365C');
+    cTitle.font = { ...fontTNR(12, true, 'FF16365C'), size: 36 };
     cTitle.alignment = { horizontal: 'center', vertical: 'middle' };
-    ws1.getRow(8).height = 18; ws1.getRow(9).height = 18; ws1.getRow(10).height = 18;
+    ws1.getRow(8).height = 20; ws1.getRow(9).height = 20; ws1.getRow(10).height = 20;
     for (let c = 1; c <= 9; c++) ws1.getCell(10, c).border = { bottom: thin };
 
     const metaRows = [
@@ -964,9 +964,9 @@
     ws3.addImage(bannerId, { tl: { col: 0, row: 0 }, br: { col: 8, row: 5 } });
 
     ws3.mergeCells('A6:H6');
-    ws3.getRow(6).height = 24;
+    ws3.getRow(6).height = 30;
     ws3.getCell('A6').value = 'Terms & Conditions';
-    ws3.getCell('A6').font = fontTNR(26, true, 'FF16365C');
+    ws3.getCell('A6').font = { ...fontTNR(12, true, 'FF16365C'), size: 20 };
     ws3.getCell('A6').alignment = { horizontal: 'center', vertical: 'middle' };
 
     let curR = 8;

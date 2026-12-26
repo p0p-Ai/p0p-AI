@@ -1606,6 +1606,13 @@ a { color: var(--primary-text); }
   font-size: 12pt !important;
   font-weight: 700 !important;
 }
+/* Main document titles keep their own larger sizes */
+.ece-doc .ece-cover-title {
+  font-size: 36pt !important;
+}
+.ece-doc .ece-terms-title {
+  font-size: 20pt !important;
+}
 
 /* Exact Official Uploaded Banner Image */
 .ece-banner-img-wrap {
