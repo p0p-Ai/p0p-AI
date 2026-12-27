@@ -591,11 +591,57 @@
     return { diff: formatMoney(0), pct: 'مطابق لسعر اللستة', color: 'var(--text-muted)' };
   }
 
+  let pctQuickPickId = '';
+
+  function quickPickBasePrice() {
+    const val = $('offPctQuickSize')?.value || '';
+    if (!val) return null;
+    if (val.startsWith('hk:')) {
+      const item = HK_ITEMS.find((x) => 'hk:' + x.id === val);
+      return item ? hkListPrice(item.basePrice) : null;
+    }
+    const item = catalog.find((x) => x.id === val);
+    if (!item || item.price === null || item.price === undefined) return null;
+    return Number(item.price);
+  }
+
+  function buildPctQuickSizeOptions() {
+    const sel = $('offPctQuickSize');
+    if (!sel) return;
+    const current = pctQuickPickId || sel.value || '';
+    const used = new Set();
+    const groups = [];
+    const knownCats = new Set();
+    PL().CATEGORIES.filter((c) => c.id !== 'all').forEach((c) => {
+      knownCats.add(c.id);
+      const items = catalog.filter((it) => it.cat === c.id && it.price !== null && it.price !== undefined);
+      if (!items.length) return;
+      items.forEach((it) => used.add(it.id));
+      groups.push(`<optgroup label="${UI().escapeHtml(c.label)}">${items.map((it) => `<option value="${UI().escapeHtml(it.id)}">${UI().escapeHtml(it.size)} — ${UI().escapeHtml(it.description)} — ${UI().escapeHtml(it.voltage)} — ${formatMoney(it.price)}</option>`).join('')}</optgroup>`);
+    });
+    const others = catalog.filter((it) => !knownCats.has(it.cat) && !used.has(it.id) && it.price !== null && it.price !== undefined);
+    if (others.length) {
+      groups.push(`<optgroup label="مقاسات أخرى">${others.map((it) => `<option value="${UI().escapeHtml(it.id)}">${UI().escapeHtml(it.size)} — ${UI().escapeHtml(it.description)} — ${UI().escapeHtml(it.voltage)} — ${formatMoney(it.price)}</option>`).join('')}</optgroup>`);
+    }
+    if (HK_ITEMS.length) {
+      groups.push(`<optgroup label="حياة كريمة">${HK_ITEMS.map((it) => `<option value="hk:${UI().escapeHtml(it.id)}">${UI().escapeHtml(it.size)} — ${UI().escapeHtml(it.voltage)} — ${formatMoney(hkListPrice(it.basePrice))}</option>`).join('')}</optgroup>`);
+    }
+    sel.innerHTML = `<option value="">— اختر المقاس —</option>${groups.join('')}`;
+    const hasCurrent = current && [...sel.options].some((o) => o.value === current);
+    sel.value = hasCurrent ? current : '';
+    pctQuickPickId = sel.value;
+  }
+
   function updatePctQuickCalc() {
-    const listEl = $('offPctListPrice');
-    const targetEl = $('offPctTargetPrice');
-    if (!listEl || !targetEl) return;
-    const res = calcPctFromPrice(listEl.value, targetEl.value);
+    const base = quickPickBasePrice();
+    const target = $('offPctTargetPrice')?.value;
+    const baseHint = $('offPctQuickBase');
+    if (baseHint) {
+      baseHint.textContent = base !== null
+        ? `سعر اللستة للمقاس المختار: ${formatMoney(base)} ${offer?.currency || 'L.E'}`
+        : 'كل مقاسات لستة الأسعار الرسمية وحياة كريمة';
+    }
+    const res = calcPctFromPrice(base === null ? '' : base, target);
     const out = formatPctResult(res);
     const diffEl = $('offPctQuickDiff');
     const pctEl = $('offPctQuickPct');
@@ -604,6 +650,7 @@
   }
 
   function renderPricePct() {
+    buildPctQuickSizeOptions();
     updatePctQuickCalc();
     const tbody = $('offPctBody');
     if (!tbody) return;
@@ -846,11 +893,13 @@
           catalog = PL().resetCatalog();
           refresh();
           renderCatalogDropdown();
+          renderPricePct();
           UI().toast('تمت استعادة اللستة الأصلية');
         };
         m.querySelector('#plSaveCloseBtn').onclick = () => {
           PL().saveCatalog(catalog);
           renderCatalogDropdown();
+          renderPricePct();
           UI().closeModal();
           UI().toast('تم حفظ تحديثات لستة الأسعار!');
         };
@@ -1395,7 +1444,10 @@
     });
 
     // Step 4: price percentage calculator (increase / discount from list price)
-    $('offPctListPrice')?.addEventListener('input', updatePctQuickCalc);
+    $('offPctQuickSize')?.addEventListener('change', (e) => {
+      pctQuickPickId = e.target.value;
+      updatePctQuickCalc();
+    });
     $('offPctTargetPrice')?.addEventListener('input', updatePctQuickCalc);
     $('offPctBody')?.addEventListener('input', (e) => {
       const inp = e.target.closest('[data-pct-target]');
