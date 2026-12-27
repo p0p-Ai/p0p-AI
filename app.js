@@ -110,13 +110,15 @@
   }
 
   function switchView(viewName) {
-    state.view = viewName;
-    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + viewName));
+    const isOffer = viewName === 'offer' || viewName === 'offer-gpi';
+    const targetView = isOffer ? 'offer' : viewName;
+    state.view = targetView;
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + targetView));
     document.querySelectorAll('[data-nav]').forEach((btn) => btn.classList.toggle('active', btn.dataset.nav === viewName));
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (viewName === 'report') renderReportPicker();
-    if (viewName === 'offer' && window.P0P.Offer) window.P0P.Offer.render();
+    if (isOffer && window.P0P.Offer) window.P0P.Offer.setMode(viewName === 'offer-gpi' ? 'gpi' : 'ece');
     if (viewName === 'assistant' && window.P0P.Assistant) window.P0P.Assistant.refreshBadge();
     if (viewName === 'merge') renderMergeQueue();
     if (viewName === 'data') { renderDataEditor(); renderDataPreview(); }
@@ -969,7 +971,8 @@
         { name: 'html2pdf (تصدير مباشر)', ok: st.html2pdf },
         { name: 'QR Generator (رمز QR)', ok: st.qrcode },
         { name: 'Mammoth (Word ← PDF)', ok: st.mammoth },
-        { name: 'PDFEncrypt (كلمة سر PDF)', ok: st.pdfEncrypt }
+        { name: 'PDFEncrypt (كلمة سر PDF)', ok: st.pdfEncrypt },
+        { name: 'JSZip (قالب عرض سعر GPI)', ok: st.jszip }
       ];
       grid.innerHTML = items.map((i) => `
         <div class="lib-pill">

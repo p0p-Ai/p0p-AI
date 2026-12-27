@@ -6,6 +6,7 @@
   const EXP = () => window.P0P.Exporters;
 
   const DRAFT_KEY = 'p0p_offer_draft_v1';
+  const DRAFT_KEY_GPI = 'p0p_offer_draft_gpi_v1';
   const HISTORY_KEY = 'p0p_offer_history_v1';
   const COMPANY_KEY = 'p0p_offer_company_v1';
 
@@ -56,6 +57,7 @@
   let offer = null;
   let activeStep = 1;
   let activeListTab = 'regular';
+  let mode = 'ece'; // 'ece' = نموذج ECE | 'gpi' = نموذج GPI (Excel بنموذج Price offer GPI)
 
   function isHkItem(item) {
     return item.hkBasePrice !== null && item.hkBasePrice !== undefined && item.hkBasePrice !== '';
@@ -178,9 +180,13 @@
     };
   }
 
+  function draftKey() {
+    return mode === 'gpi' ? DRAFT_KEY_GPI : DRAFT_KEY;
+  }
+
   function loadDraft() {
     try {
-      const raw = localStorage.getItem(DRAFT_KEY);
+      const raw = localStorage.getItem(draftKey());
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
@@ -199,7 +205,7 @@
   }
 
   function saveDraft() {
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(offer)); } catch {}
+    try { localStorage.setItem(draftKey(), JSON.stringify(offer)); } catch {}
   }
 
   function loadHistory() {
@@ -214,6 +220,7 @@
     const entry = {
       id: 'off_' + Date.now().toString(36),
       savedAt: new Date().toISOString(),
+      mode,
       title: `${offer.to || 'عميل'} — ${offer.ref || offer.date}`,
       data: JSON.parse(JSON.stringify(offer))
     };
@@ -776,6 +783,44 @@
     renderPreview();
   }
 
+  /* ---------------- ECE / GPI mode switch ---------------- */
+  function updateModeUI() {
+    const isGpi = mode === 'gpi';
+    const title = $('offerViewTitle');
+    if (title) title.textContent = `إنشاء عرض سعر ${isGpi ? 'GPI' : 'ECE'} (Commercial Offer)`;
+    const desc = $('offerViewDesc');
+    if (desc) {
+      desc.textContent = isGpi
+        ? 'نفس خطوات وأدوات عرض سعر ECE (PDF / طباعة / لستة الأسعار / حياة كريمة / الخصم والضريبة) — مع تصدير ملف Excel بنموذج GPI الرسمي (Price offer GPI).'
+        : 'عرض سعر احترافي من 3 صفحات مطابق لنموذج Electro Cable Egypt مع لستة الأسعار الرسمية وقائمة حياة كريمة ونسبة الخصم والضريبة.';
+    }
+    const excelBtn = $('btnOffExportExcel');
+    if (excelBtn) excelBtn.textContent = isGpi ? 'تصدير Excel (نموذج GPI)' : 'تصدير Excel (3 أوراق)';
+  }
+
+  function syncModeNav() {
+    const navKey = mode === 'gpi' ? 'offer-gpi' : 'offer';
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.nav === navKey);
+    });
+  }
+
+  function setMode(nextMode, opts = {}) {
+    const m = nextMode === 'gpi' ? 'gpi' : 'ece';
+    if (m === mode) {
+      updateModeUI();
+      renderAll();
+      return;
+    }
+    if (!opts.skipSave) saveDraft();
+    mode = m;
+    offer = loadDraft();
+    updateModeUI();
+    syncModeNav();
+    renderAll();
+    setStep(1);
+  }
+
   /* ---------------- Actions ---------------- */
   function addCatalogItemToOffer(item, qty = null) {
     const q = qty !== null ? qty : (Number($('offQuickQty')?.value) || 1000);
@@ -1018,7 +1063,7 @@
           ${hist.map((h) => `
             <div class="picker-item" style="justify-content:space-between;">
               <div>
-                <div class="picker-item-title">${UI().escapeHtml(h.title)}</div>
+                <div class="picker-item-title">${UI().escapeHtml(h.title)} <span class="badge tag" style="margin-inline-start:6px;">${h.mode === 'gpi' ? 'GPI' : 'ECE'}</span></div>
                 <div class="picker-item-sub">${UI().formatDateAr(h.savedAt.slice(0, 10))} • ${(h.data?.items || []).length} صنف</div>
               </div>
               <div style="display:flex;gap:6px;">
@@ -1036,11 +1081,19 @@
             const found = hist.find((x) => x.id === loadBtn.dataset.loadHist);
             if (found) {
               const data = upgradeLegacyHkPricing(upgradeLegacyHkPercent(JSON.parse(JSON.stringify(found.data))));
+              const targetMode = found.mode === 'gpi' ? 'gpi' : 'ece';
+              if (targetMode !== mode) {
+                saveDraft();
+                mode = targetMode;
+                updateModeUI();
+                syncModeNav();
+              }
               offer = { ...defaultOffer(), ...data };
               saveDraft();
               renderAll();
+              setStep(1);
               UI().closeModal();
-              UI().toast('تم فتح عرض السعر');
+              UI().toast(`تم فتح عرض السعر (${targetMode === 'gpi' ? 'GPI' : 'ECE'})`);
             }
           }
           const delBtn = e.target.closest('[data-del-hist]');
@@ -1324,8 +1377,331 @@
     return buf;
   }
 
+  /* ---------------- GPI Excel Export (Official "Price offer GPI.xlsx" Template) ---------------- */
+  const GPI_ITEM_FIRST_ROW = 7;
+  const GPI_ITEM_TEMPLATE_ROWS = 19; // template item rows 7..25
+  const GPI_TERM_SLOTS = [
+    { row: 8, label: '1- Delivery Period' },
+    { row: 10, label: '2- Delivery Place' },
+    { row: 12, label: '3- Payment' },
+    { row: 14, label: '4-Price' },
+    { row: 30, label: '5- Warranty' },
+    { row: 33, label: '6- Validity' },
+    { row: 36, label: '8- Lengths' },
+    { row: 38, label: '9-Min Order Qty.' },
+    { row: 40, label: '10- Packing' }
+  ];
+
+  function base64ToBytes(b64) {
+    const bin = atob(String(b64 || ''));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function xmlEscText(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function colNum(col) {
+    let n = 0;
+    for (let i = 0; i < col.length; i++) n = n * 26 + (col.charCodeAt(i) - 64);
+    return n;
+  }
+
+  function parseCellAddr(addr) {
+    const m = /^([A-Z]+)(\d+)$/.exec(addr);
+    return { col: m[1], row: Number(m[2]) };
+  }
+
+  function buildGpiCellXml(addr, style, spec) {
+    const s = style !== null && style !== undefined && style !== '' ? ` s="${style}"` : '';
+    if (!spec || spec.type === 'empty') return `<c r="${addr}"${s}/>`;
+    if (spec.type === 's') {
+      const txt = spec.value === null || spec.value === undefined ? '' : String(spec.value);
+      if (txt === '') return `<c r="${addr}"${s}/>`;
+      return `<c r="${addr}"${s} t="inlineStr"><is><t xml:space="preserve">${xmlEscText(txt)}</t></is></c>`;
+    }
+    if (spec.type === 'n') {
+      const num = Number(spec.value);
+      if (!Number.isFinite(num)) return `<c r="${addr}"${s}/>`;
+      return `<c r="${addr}"${s}><v>${num}</v></c>`;
+    }
+    if (spec.type === 'f') {
+      const cached = Number(spec.value);
+      return `<c r="${addr}"${s}><f>${xmlEscText(spec.formula)}</f><v>${Number.isFinite(cached) ? cached : 0}</v></c>`;
+    }
+    return `<c r="${addr}"${s}/>`;
+  }
+
+  function setGpiCell(xml, addr, spec) {
+    const cellRe = new RegExp(`<c r="${addr}"(?:\\s[^>]*?)?(?:\\/>|>[\\s\\S]*?<\\/c>)`);
+    const m = cellRe.exec(xml);
+    if (m) {
+      const tag = m[0];
+      const openTag = tag.slice(0, tag.indexOf('>') + 1);
+      const sm = /\ss="(\d+)"/.exec(openTag);
+      return xml.slice(0, m.index) + buildGpiCellXml(addr, sm ? sm[1] : null, spec) + xml.slice(m.index + tag.length);
+    }
+    const { col, row } = parseCellAddr(addr);
+    const rowRe = new RegExp(`<row r="${row}"(?:\\s[^>]*?)?(?:\\/>|>([\\s\\S]*?)<\\/row>)`);
+    const rm = rowRe.exec(xml);
+    if (!rm) return xml;
+    const selfClose = /\/>$/.test(rm[0]);
+    let openTag, inner;
+    if (selfClose) {
+      openTag = rm[0].slice(0, -2) + '>';
+      inner = '';
+    } else {
+      openTag = rm[0].slice(0, rm[0].indexOf('>') + 1);
+      inner = rm[1] || '';
+    }
+    const cellXml = buildGpiCellXml(addr, spec.style ?? null, spec);
+    const targetCol = colNum(col);
+    let insertAt = inner.length;
+    const re = /<c r="([A-Z]+)\d+"/g;
+    let cm;
+    while ((cm = re.exec(inner))) {
+      if (colNum(cm[1]) > targetCol) { insertAt = cm.index; break; }
+    }
+    const newRow = openTag + inner.slice(0, insertAt) + cellXml + inner.slice(insertAt) + '</row>';
+    return xml.slice(0, rm.index) + newRow + xml.slice(rm.index + rm[0].length);
+  }
+
+  function applyGpiCellUpdates(xml, updates) {
+    let out = xml;
+    Object.entries(updates).forEach(([addr, spec]) => { out = setGpiCell(out, addr, spec); });
+    return out;
+  }
+
+  function gpiShiftRowXml(rowXml, delta) {
+    let out = rowXml.replace(/^<row r="(\d+)"/, (m, r) => `<row r="${Number(r) + delta}"`);
+    out = out.replace(/<c r="([A-Z]+)(\d+)"/g, (m, col, r) => `<c r="${col}${Number(r) + delta}"`);
+    return out;
+  }
+
+  function gpiCloneEmptyRowXml(rowXml, toRow) {
+    let out = rowXml.replace(/^<row r="\d+"/, `<row r="${toRow}"`);
+    out = out.replace(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>[\s\S]*?<\/c>)/g, (m, col, attrs) => {
+      const sm = /\ss="(\d+)"/.exec(attrs);
+      return `<c r="${col}${toRow}"${sm ? ` s="${sm[1]}"` : ''}/>`;
+    });
+    return out;
+  }
+
+  function normTermKey(s) {
+    return String(s ?? '')
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/^[\s\d]+[-.)–—:]*\s*/, '')
+      .replace(/[\s\-_.:]+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  async function buildGpiOfferWorkbook() {
+    const JSZip = window.JSZip;
+    const zip = await JSZip.loadAsync(base64ToBytes(window.P0P.GPI_TEMPLATE_B64));
+
+    /* ---- Sheet 1: Information ---- */
+    let s1 = await zip.file('xl/worksheets/sheet1.xml').async('string');
+    const sig = {
+      salesTitle: String(offer.salesTitle || '').trim(),
+      salesName: String(offer.salesName || '').trim(),
+      managerTitle: String(offer.managerTitle || '').trim(),
+      managerName: String(offer.managerName || '').trim(),
+      commercialTitle: String(offer.commercialTitle || '').trim(),
+      commercialName: String(offer.commercialName || '').trim()
+    };
+    const u1 = {
+      B11: { type: 's', value: offer.to || '' },
+      B12: { type: 's', value: offer.attention || '' },
+      B13: { type: 's', value: formatDateDDMMYYYY(offer.date) },
+      B14: { type: 's', value: offer.subject || '' },
+      B15: { type: 's', value: offer.ref || '' },
+      A20: { type: 's', value: offer.letter || company.letter || DEFAULT_COMPANY.letter }
+    };
+    // Keep the template's printed manager names/titles when the offer field is left empty
+    if (sig.salesTitle) u1.A36 = { type: 's', value: sig.salesTitle };
+    if (sig.salesName) u1.A37 = { type: 's', value: sig.salesName };
+    if (sig.managerTitle) u1.E36 = { type: 's', value: sig.managerTitle };
+    if (sig.managerName) u1.E37 = { type: 's', value: sig.managerName };
+    if (sig.commercialTitle) u1.H36 = { type: 's', value: sig.commercialTitle };
+    if (sig.commercialName) u1.H37 = { type: 's', value: sig.commercialName };
+    s1 = applyGpiCellUpdates(s1, u1);
+    zip.file('xl/worksheets/sheet1.xml', s1);
+
+    /* ---- Sheet 2: Price ---- */
+    let s2 = await zip.file('xl/worksheets/sheet2.xml').async('string');
+    const items = Array.isArray(offer.items) ? offer.items : [];
+    const extra = Math.max(0, items.length - GPI_ITEM_TEMPLATE_ROWS);
+    if (extra > 0) {
+      const row24 = /<row r="24"[\s\S]*?<\/row>/.exec(s2);
+      if (!row24) throw new Error('GPI template row 24 not found');
+      let clones = '';
+      for (let k = 0; k < extra; k++) clones += gpiCloneEmptyRowXml(row24[0], 25 + k);
+      let inserted = false;
+      s2 = s2.replace(/<row r="(\d+)"[^>]*(?:\/>|>[\s\S]*?<\/row>)/g, (m) => {
+        const r = Number(/^<row r="(\d+)"/.exec(m)[1]);
+        if (r < 25) return m;
+        const shifted = gpiShiftRowXml(m, extra);
+        if (!inserted) { inserted = true; return clones + shifted; }
+        return shifted;
+      });
+      s2 = s2.replace(/<mergeCell ref="A(\d+):G(\d+)"\/>/g, (m, a, b) => {
+        const n1 = Number(a), n2 = Number(b);
+        if (n1 < 26) return m;
+        return `<mergeCell ref="A${n1 + extra}:G${n2 + extra}"/>`;
+      });
+      s2 = s2.replace(/<dimension ref="A1:Z(\d+)"\/>/, (m, r) => `<dimension ref="A1:Z${Number(r) + extra}"/>`);
+    }
+    const lastItemRow = 25 + extra;
+    const totalRow = 26 + extra;
+    const vatRow = 27 + extra;
+    const u2 = {};
+    for (let r = GPI_ITEM_FIRST_ROW; r <= lastItemRow; r++) {
+      const it = items[r - GPI_ITEM_FIRST_ROW];
+      if (it) {
+        const up = Number(calcUnitPrice(it)) || 0;
+        const qty = Number(it.qty) || 0;
+        const refPrice = Number(itemPctRefPrice(it)) || 0;
+        const targetRaw = it.targetPrice;
+        const hasTarget = targetRaw !== undefined && targetRaw !== null && targetRaw !== '' && Number.isFinite(Number(targetRaw));
+        const discRaw = it.discount !== undefined && it.discount !== null && it.discount !== '' ? Number(it.discount) : (isHkItem(it) ? 0 : Number(offer.globalDiscount) || 0);
+        u2[`A${r}`] = { type: 'n', value: r - 6 };
+        u2[`B${r}`] = { type: 's', value: it.size || '' };
+        u2[`C${r}`] = { type: 's', value: it.description || '' };
+        u2[`D${r}`] = { type: 's', value: it.voltage || '' };
+        u2[`E${r}`] = { type: 's', value: it.unit || 'Mt' };
+        u2[`F${r}`] = { type: 'n', value: qty };
+        u2[`G${r}`] = { type: 'n', value: up };
+        u2[`H${r}`] = { type: 'f', formula: `G${r}*F${r}`, value: Number((up * qty).toFixed(2)) };
+        u2[`I${r}`] = refPrice > 0 ? { type: 'n', value: refPrice, style: '169' } : { type: 'empty', style: '169' };
+        u2[`J${r}`] = { type: 'n', value: up, style: '169' };
+        u2[`K${r}`] = hasTarget ? { type: 'n', value: Number(targetRaw), style: '169' } : { type: 'empty', style: '169' };
+        u2[`L${r}`] = Number.isFinite(discRaw) ? { type: 'n', value: Number(discRaw.toFixed(4)), style: '170' } : { type: 'empty', style: '170' };
+      } else {
+        u2[`A${r}`] = { type: 'empty' };
+        u2[`B${r}`] = { type: 'empty' };
+        u2[`C${r}`] = { type: 'empty' };
+        u2[`D${r}`] = { type: 'empty' };
+        u2[`E${r}`] = { type: 'empty' };
+        u2[`F${r}`] = { type: 'empty' };
+        u2[`G${r}`] = { type: 'empty' };
+        u2[`H${r}`] = { type: 'f', formula: `G${r}*F${r}`, value: 0 };
+        u2[`I${r}`] = { type: 'empty', style: '169' };
+        u2[`J${r}`] = { type: 'empty', style: '169' };
+        u2[`K${r}`] = { type: 'empty', style: '169' };
+        u2[`L${r}`] = { type: 'empty', style: '170' };
+      }
+    }
+    // Remove stale helper formulas in row 7 (cols V/W/Y/Z) that would only show #DIV/0!
+    ['V7', 'W7', 'Y7', 'Z7'].forEach((a) => { u2[a] = { type: 'empty' }; });
+
+    const { subtotal, total } = calcTotals();
+    const vatEnabled = offer.vatEnabled !== false;
+    const vatRate = Number.isFinite(Number(offer.vatRate)) ? Number(offer.vatRate) : 14;
+    const vatFactor = Number((1 + (vatEnabled ? vatRate : 0) / 100).toFixed(6));
+    if (!(vatEnabled && Math.abs(vatRate - 14) < 1e-9)) {
+      u2[`A${vatRow}`] = { type: 's', value: vatEnabled ? `TOTAL  INCLUDING VAT ${Number(vatRate.toFixed(2))}%` : 'TOTAL' };
+    }
+    u2[`H${totalRow}`] = { type: 'f', formula: `SUM(H7:H${lastItemRow})`, value: Number(subtotal.toFixed(2)) };
+    u2[`H${vatRow}`] = {
+      type: 'f',
+      formula: vatEnabled ? `H${totalRow}*${vatFactor}` : `H${totalRow}`,
+      value: Number((vatEnabled ? total : subtotal).toFixed(2))
+    };
+    u2[`I${vatRow}`] = {
+      type: 'f',
+      formula: vatEnabled ? `I${totalRow}*${vatFactor}` : `I${totalRow}`,
+      value: 0
+    };
+    s2 = applyGpiCellUpdates(s2, u2);
+    zip.file('xl/worksheets/sheet2.xml', s2);
+
+    /* ---- Sheet 3: Terms & Conditions ---- */
+    let s3 = await zip.file('xl/worksheets/sheet3.xml').async('string');
+    const slots = GPI_TERM_SLOTS.map((s) => ({ ...s, value: null, labelOverride: '' }));
+    const unmatched = [];
+    (Array.isArray(offer.terms) ? offer.terms : []).forEach((t) => {
+      const key = normTermKey(t.label);
+      const slot = slots.find((s) => s.value === null && normTermKey(s.label) === key);
+      if (slot) slot.value = String(t.value ?? '');
+      else unmatched.push(t);
+    });
+    unmatched.forEach((t) => {
+      const slot = slots.find((s) => s.value === null);
+      if (!slot) return;
+      slot.value = String(t.value ?? '');
+      slot.labelOverride = String(t.label ?? '');
+    });
+    const u3 = {};
+    slots.forEach((slot) => {
+      if (slot.value === null) return;
+      u3[`B${slot.row}`] = { type: 's', value: slot.value };
+      if (slot.labelOverride) u3[`A${slot.row}`] = { type: 's', value: slot.labelOverride };
+      if (slot.row === 12) u3.B13 = { type: 's', value: slot.value };
+    });
+    s3 = applyGpiCellUpdates(s3, u3);
+    zip.file('xl/worksheets/sheet3.xml', s3);
+
+    /* ---- Workbook: open on Information, recalc formulas, drop stale calcChain ---- */
+    let wbXml = await zip.file('xl/workbook.xml').async('string');
+    wbXml = wbXml.replace(/(<workbookView\b[^>]*?)\sactiveTab="\d+"/, '$1 activeTab="0"');
+    if (extra > 0) {
+      wbXml = wbXml.replace(
+        /(<definedName name="_xlnm\.Print_Area" localSheetId="1">)Price!\$A\$1:\$H\$\d+(<\/definedName>)/,
+        (m, open, close) => `${open}Price!$A$1:$H$${40 + extra}${close}`
+      );
+    }
+    wbXml = wbXml.replace(/<calcPr\b([^>]*?)\/>/, (m, attrs) => `<calcPr${/\bfullCalcOnLoad=/.test(attrs) ? attrs : attrs + ' fullCalcOnLoad="1"'}/>`);
+    zip.file('xl/workbook.xml', wbXml);
+
+    if (zip.file('xl/calcChain.xml')) zip.remove('xl/calcChain.xml');
+    const relsFile = zip.file('xl/_rels/workbook.xml.rels');
+    if (relsFile) {
+      let rels = await relsFile.async('string');
+      rels = rels.replace(/<Relationship\b[^>]*Target="calcChain\.xml"[^>]*\/>/g, '');
+      zip.file('xl/_rels/workbook.xml.rels', rels);
+    }
+    const ctFile = zip.file('[Content_Types].xml');
+    if (ctFile) {
+      let ct = await ctFile.async('string');
+      ct = ct.replace(/<Override\b[^>]*PartName="\/xl\/calcChain\.xml"[^>]*\/>/g, '');
+      zip.file('[Content_Types].xml', ct);
+    }
+
+    return await zip.generateAsync({ type: 'arraybuffer', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+  }
+
+  async function exportOfferGpiExcel(filename) {
+    if (!window.JSZip) {
+      UI().toast('جاري تحميل مكتبة JSZip الخاصة بنموذج GPI...');
+      try { if (window.P0P.Parsers?.reloadMissingLibs) await window.P0P.Parsers.reloadMissingLibs(); } catch {}
+    }
+    if (!window.JSZip) {
+      UI().toast('تعذّر تحميل مكتبة JSZip — اتصل بالإنترنت مرة واحدة ثم أعد المحاولة.', 'error', 5000);
+      return null;
+    }
+    if (!window.P0P.GPI_TEMPLATE_B64) {
+      UI().toast('قالب Excel الخاص بنموذج GPI غير متوفر.', 'error', 5000);
+      return null;
+    }
+    try {
+      UI().toast('جاري تجهيز ملف Excel بنموذج GPI...');
+      const buf = await buildGpiOfferWorkbook();
+      const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      EXP().downloadBlob(blob, `${filename}.xlsx`);
+      UI().toast(`تم تحميل ${filename}.xlsx بنموذج GPI!`);
+      return { blob, buffer: buf, ext: 'xlsx', filename: `${filename}.xlsx`, mime: blob.type };
+    } catch (err) {
+      UI().toast('تعذّر تجهيز ملف GPI: ' + (err && err.message ? err.message : err), 'error', 5000);
+      return null;
+    }
+  }
+
   async function exportOfferExcel() {
     const filename = offerFileBaseName();
+    if (mode === 'gpi') return exportOfferGpiExcel(filename);
     if (window.ExcelJS) {
       try {
         UI().toast('جاري تجهيز ملف Excel بنفس تصميم الـ PDF...');
@@ -1719,9 +2095,10 @@
     catalog = PL().loadCatalog();
     company = loadCompany();
     offer = loadDraft();
+    updateModeUI();
     bindOfferEvents();
     renderAll();
   }
 
-  window.P0P.Offer = { init, render: renderAll, setStep };
+  window.P0P.Offer = { init, render: renderAll, setStep, setMode };
 })();
