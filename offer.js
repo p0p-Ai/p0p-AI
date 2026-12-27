@@ -492,6 +492,181 @@
     return `<div class="ece-doc">${page1}${page2}${page3}</div>`;
   }
 
+  /* ---------------- GPI 3-Page Offer HTML Preview (matches "Price offer GPI.xlsx") ---------------- */
+  function buildGpiDocumentHTML() {
+    const esc = UI().escapeHtml;
+    const logoUrl = (window.P0P && window.P0P.GPI_LOGO_DATAURL) || '';
+    const logo = (cls) => (logoUrl ? `<img class="gpi-logo ${cls}" src="${logoUrl}" alt="GPI">` : '');
+    const { subtotal, total } = calcTotals();
+    const money = (v) => {
+      const num = Number(v) || 0;
+      return Math.abs(num) < 0.005 ? '-' : formatMoney(num);
+    };
+    const qtyFmt = (v) => Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    const footer = (center, right) => `
+      <div class="gpi-footer">
+        <span class="gpi-f-l">SAF-08-02-02</span>
+        <span class="gpi-f-c">${esc(center)}</span>
+        <span class="gpi-f-r">${esc(right)}</span>
+      </div>
+    `;
+    const txtOr = (v, d) => String(v ?? '').trim() || d;
+
+    /* Page 1 — Information */
+    const infoRow = (label, val) => `
+            <tr><td class="gpi-i-lbl">${esc(label)}</td><td class="gpi-i-val" colspan="8">${esc(val || '')}</td></tr>`;
+    const gpiCols = `
+            <colgroup>
+              <col style="width:11.96%"><col style="width:21.2%"><col style="width:8.32%"><col style="width:8.32%"><col style="width:8.32%"><col style="width:9.23%"><col style="width:9.23%"><col style="width:15.09%"><col style="width:8.33%">
+            </colgroup>`;
+    const page1 = `
+      <div class="ece-page gpi-page gpi-page-1">
+        <div class="gpi-head gpi-head-1">${logo('gpi-logo-1')}</div>
+        <div class="gpi-p1-gap"></div>
+        <table class="gpi-info-table">${gpiCols}
+          <tbody>
+            ${infoRow('TO:', offer.to)}
+            ${infoRow('Attention:', offer.attention)}
+            ${infoRow('Date:', formatDateDDMMYYYY(offer.date))}
+            ${infoRow('Subject:', offer.subject)}
+            ${infoRow('Ref:', offer.ref)}
+          </tbody>
+        </table>
+        <div class="gpi-box">
+          <div class="gpi-box-gap-1"></div>
+          <div class="gpi-greet">Dear Sir,</div>
+          <div class="gpi-box-gap-2"></div>
+          <div class="gpi-letter">${esc(offer.letter || company.letter || DEFAULT_COMPANY.letter)}</div>
+          <div class="gpi-box-fill"></div>
+          <table class="gpi-sig-table">${gpiCols}
+            <tbody>
+              <tr>
+                <td class="gpi-sig-t" colspan="3">${esc(txtOr(offer.salesTitle, 'Account Sales Manager'))}</td>
+                <td></td>
+                <td class="gpi-sig-t" colspan="2">${esc(txtOr(offer.managerTitle, 'Private Sales Manager'))}</td>
+                <td></td>
+                <td class="gpi-sig-t">${esc(txtOr(offer.commercialTitle, 'Commercial manager'))}</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td class="gpi-sig-n" colspan="3">${esc(String(offer.salesName || '').trim())}</td>
+                <td></td>
+                <td class="gpi-sig-n" colspan="2">${esc(txtOr(offer.managerName, 'Mostafa Al anany'))}</td>
+                <td></td>
+                <td class="gpi-sig-n">${esc(txtOr(offer.commercialName, 'Haitham Aly'))}</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="gpi-box-gap-3"></div>
+        </div>
+        ${footer('Rev.2', 'Issue Date:01/08/2024')}
+      </div>
+    `;
+
+    /* Page 2 — Price */
+    const items = Array.isArray(offer.items) ? offer.items : [];
+    const rowCount = Math.max(GPI_ITEM_TEMPLATE_ROWS, items.length);
+    let priceRows = '';
+    for (let i = 0; i < rowCount; i++) {
+      const it = items[i];
+      if (it) {
+        const up = Number(calcUnitPrice(it)) || 0;
+        const q = Number(it.qty) || 0;
+        priceRows += `
+            <tr>
+              <td class="gpi-pc">${i + 1}</td>
+              <td class="gpi-pc">${esc(it.size || '')}</td>
+              <td class="gpi-pc">${esc(it.description || '')}</td>
+              <td class="gpi-pc">${esc(it.voltage || '')}</td>
+              <td class="gpi-pc">${esc(it.unit || 'Mt')}</td>
+              <td class="gpi-pc">${qtyFmt(q)}</td>
+              <td class="gpi-pc">${formatMoney(up)}</td>
+              <td class="gpi-pc gpi-pc-total">${formatMoney(up * q)}</td>
+            </tr>`;
+      } else {
+        priceRows += `
+            <tr>
+              <td class="gpi-pc"></td>
+              <td class="gpi-pc"></td>
+              <td class="gpi-pc"></td>
+              <td class="gpi-pc"></td>
+              <td class="gpi-pc"></td>
+              <td class="gpi-pc"></td>
+              <td class="gpi-pc"></td>
+              <td class="gpi-pc gpi-pc-total">0</td>
+            </tr>`;
+      }
+    }
+    const vatEnabled = offer.vatEnabled !== false;
+    const vatRate = Number.isFinite(Number(offer.vatRate)) ? Number(offer.vatRate) : 14;
+    const vatLabel = !vatEnabled
+      ? 'TOTAL'
+      : (Math.abs(vatRate - 14) < 1e-9 ? 'TOTAL INCLUDING VAT 14%' : `TOTAL INCLUDING VAT ${Number(vatRate.toFixed(2))}%`);
+    const page2 = `
+      <div class="ece-page gpi-page gpi-page-2">
+        <div class="gpi-head gpi-head-2">${logo('gpi-logo-2')}</div>
+        <div class="gpi-p2-gap"></div>
+        <table class="gpi-price-table">
+          <colgroup>
+            <col style="width:6.12%"><col style="width:14.13%"><col style="width:17.16%"><col style="width:12.62%"><col style="width:9.04%"><col style="width:9.04%"><col style="width:16.18%"><col style="width:15.71%">
+          </colgroup>
+          <thead>
+            <tr class="gpi-price-head">
+              <th>No.</th><th>Size</th><th>DESCRIPTION</th><th>VOLTAGE</th><th>Unite</th><th>Qty</th><th>Unit Price / L.E</th><th>Total / L.E</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${priceRows}
+            <tr class="gpi-total-row">
+              <td colspan="7" class="gpi-total-lbl">Total excluding VAT</td>
+              <td class="gpi-total-val">${money(subtotal)}</td>
+            </tr>
+            <tr class="gpi-total-row">
+              <td colspan="7" class="gpi-total-lbl">${esc(vatLabel)}</td>
+              <td class="gpi-total-val">${money(vatEnabled ? total : subtotal)}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="gpi-p2-bottom"><span class="gpi-page-num">Page 2 of 3</span></div>
+        <div class="gpi-bottom-rule"></div>
+        ${footer('Issue Date:01/08/2024', 'Rev no. 2')}
+      </div>
+    `;
+
+    /* Page 3 — Terms & Conditions */
+    const slots = resolveGpiTermSlots();
+    const termRows = slots.map((s) => `
+            <tr>
+              <td class="gpi-term-lbl">${esc(s.labelOverride || s.label)}</td>
+              <td class="gpi-term-val" colspan="7">${esc(s.value === null ? s.defaultValue : s.value)}</td>
+            </tr>`).join('');
+    const page3 = `
+      <div class="ece-page gpi-page gpi-page-3">
+        <div class="gpi-head gpi-head-3">${logo('gpi-logo-3')}</div>
+        <div class="gpi-p3-gap"></div>
+        <table class="gpi-terms-table">
+          <colgroup>
+            <col style="width:23.34%"><col style="width:17.08%"><col style="width:8.34%"><col style="width:8.34%"><col style="width:8.34%"><col style="width:8.86%"><col style="width:9.26%"><col style="width:16.44%">
+          </colgroup>
+          <tbody>
+            <tr><td class="gpi-terms-title" colspan="8">Terms &amp; Conditions</td></tr>
+            <tr class="gpi-terms-spacer"><td colspan="8"></td></tr>
+            ${termRows}
+            <tr>
+              <td class="gpi-tl gpi-tl-l"></td>
+              <td class="gpi-tl" colspan="6"></td>
+              <td class="gpi-tl gpi-tl-r">Page 3 of 3</td>
+            </tr>
+          </tbody>
+        </table>
+        ${footer('Issue Date:01/08/2024', 'Rev no. 2')}
+      </div>
+    `;
+
+    return `<div class="ece-doc gpi-doc">${page1}${page2}${page3}</div>`;
+  }
+
   /* ---------------- UI Sync & Rendering ---------------- */
   function setStep(step) {
     activeStep = step;
@@ -771,7 +946,7 @@
 
   function renderPreview() {
     const el = $('offerPreview');
-    if (el) el.innerHTML = buildOfferDocumentHTML();
+    if (el) el.innerHTML = mode === 'gpi' ? buildGpiDocumentHTML() : buildOfferDocumentHTML();
   }
 
   function renderAll() {
@@ -791,7 +966,7 @@
     const desc = $('offerViewDesc');
     if (desc) {
       desc.textContent = isGpi
-        ? 'نفس خطوات وأدوات عرض سعر ECE (PDF / طباعة / لستة الأسعار / حياة كريمة / الخصم والضريبة) — مع تصدير ملف Excel بنموذج GPI الرسمي (Price offer GPI).'
+        ? 'نفس خطوات وأدوات عرض سعر ECE (الطباعة / لستة الأسعار / حياة كريمة / الخصم والضريبة) — مع تصدير Excel وتحميل PDF (3 صفحات) بنموذج GPI الرسمي (Price offer GPI).'
         : 'عرض سعر احترافي من 3 صفحات مطابق لنموذج Electro Cable Egypt مع لستة الأسعار الرسمية وقائمة حياة كريمة ونسبة الخصم والضريبة.';
     }
     const excelBtn = $('btnOffExportExcel');
@@ -1381,16 +1556,34 @@
   const GPI_ITEM_FIRST_ROW = 7;
   const GPI_ITEM_TEMPLATE_ROWS = 19; // template item rows 7..25
   const GPI_TERM_SLOTS = [
-    { row: 8, label: '1- Delivery Period' },
-    { row: 10, label: '2- Delivery Place' },
-    { row: 12, label: '3- Payment' },
-    { row: 14, label: '4-Price' },
-    { row: 30, label: '5- Warranty' },
-    { row: 33, label: '6- Validity' },
-    { row: 36, label: '8- Lengths' },
-    { row: 38, label: '9-Min Order Qty.' },
-    { row: 40, label: '10- Packing' }
+    { row: 8, label: '1- Delivery Period', defaultValue: 'خلال 2-3 شهور من استلام امر التوريد والدفعة المقدمة' },
+    { row: 10, label: '2- Delivery Place', defaultValue: 'التسليم مخازننا' },
+    { row: 12, label: '3- Payment', defaultValue: '50% دفعه مقدمة & 50% عند الاستلام' },
+    { row: 14, label: '4-Price', defaultValue: 'الاسعار غير شامله ضريبه القيمه المضافه' },
+    { row: 30, label: '5- Warranty', defaultValue: 'الضمان 12 شهر من الاستلام' },
+    { row: 33, label: '6- Validity', defaultValue: '48 ساعة' },
+    { row: 36, label: '8- Lengths', defaultValue: 'الاطوال +او - 5%' },
+    { row: 38, label: '9-Min Order Qty.', defaultValue: 'اقل كميه للتصنيع 1000 متر' },
+    { row: 40, label: '10- Packing', defaultValue: 'التوريد بكر خشب ولفات' }
   ];
+
+  function resolveGpiTermSlots() {
+    const slots = GPI_TERM_SLOTS.map((s) => ({ ...s, value: null, labelOverride: '' }));
+    const unmatched = [];
+    (Array.isArray(offer.terms) ? offer.terms : []).forEach((t) => {
+      const key = normTermKey(t.label);
+      const slot = slots.find((s) => s.value === null && normTermKey(s.label) === key);
+      if (slot) slot.value = String(t.value ?? '');
+      else unmatched.push(t);
+    });
+    unmatched.forEach((t) => {
+      const slot = slots.find((s) => s.value === null);
+      if (!slot) return;
+      slot.value = String(t.value ?? '');
+      slot.labelOverride = String(t.label ?? '');
+    });
+    return slots;
+  }
 
   function base64ToBytes(b64) {
     const bin = atob(String(b64 || ''));
@@ -1620,20 +1813,7 @@
 
     /* ---- Sheet 3: Terms & Conditions ---- */
     let s3 = await zip.file('xl/worksheets/sheet3.xml').async('string');
-    const slots = GPI_TERM_SLOTS.map((s) => ({ ...s, value: null, labelOverride: '' }));
-    const unmatched = [];
-    (Array.isArray(offer.terms) ? offer.terms : []).forEach((t) => {
-      const key = normTermKey(t.label);
-      const slot = slots.find((s) => s.value === null && normTermKey(s.label) === key);
-      if (slot) slot.value = String(t.value ?? '');
-      else unmatched.push(t);
-    });
-    unmatched.forEach((t) => {
-      const slot = slots.find((s) => s.value === null);
-      if (!slot) return;
-      slot.value = String(t.value ?? '');
-      slot.labelOverride = String(t.label ?? '');
-    });
+    const slots = resolveGpiTermSlots();
     const u3 = {};
     slots.forEach((slot) => {
       if (slot.value === null) return;
