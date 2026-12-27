@@ -566,7 +566,7 @@
 
     /* Page 2 — Price */
     const items = Array.isArray(offer.items) ? offer.items : [];
-    const rowCount = Math.max(GPI_ITEM_TEMPLATE_ROWS, items.length);
+    const rowCount = items.length;
     let priceRows = '';
     for (let i = 0; i < rowCount; i++) {
       const it = items[i];
@@ -1726,7 +1726,8 @@
     /* ---- Sheet 2: Price ---- */
     let s2 = await zip.file('xl/worksheets/sheet2.xml').async('string');
     const items = Array.isArray(offer.items) ? offer.items : [];
-    const extra = Math.max(0, items.length - GPI_ITEM_TEMPLATE_ROWS);
+    const effectiveCount = Math.max(1, items.length);
+    const extra = effectiveCount - GPI_ITEM_TEMPLATE_ROWS;
     if (extra > 0) {
       const row24 = /<row r="24"[\s\S]*?<\/row>/.exec(s2);
       if (!row24) throw new Error('GPI template row 24 not found');
@@ -1739,6 +1740,20 @@
         const shifted = gpiShiftRowXml(m, extra);
         if (!inserted) { inserted = true; return clones + shifted; }
         return shifted;
+      });
+      s2 = s2.replace(/<mergeCell ref="A(\d+):G(\d+)"\/>/g, (m, a, b) => {
+        const n1 = Number(a), n2 = Number(b);
+        if (n1 < 26) return m;
+        return `<mergeCell ref="A${n1 + extra}:G${n2 + extra}"/>`;
+      });
+      s2 = s2.replace(/<dimension ref="A1:Z(\d+)"\/>/, (m, r) => `<dimension ref="A1:Z${Number(r) + extra}"/>`);
+    } else if (extra < 0) {
+      const keepEnd = GPI_ITEM_FIRST_ROW + effectiveCount - 1;
+      s2 = s2.replace(/<row r="(\d+)"[^>]*(?:\/>|>[\s\S]*?<\/row>)/g, (m) => {
+        const r = Number(/^<row r="(\d+)"/.exec(m)[1]);
+        if (r <= keepEnd) return m;
+        if (r <= 25) return '';
+        return gpiShiftRowXml(m, extra);
       });
       s2 = s2.replace(/<mergeCell ref="A(\d+):G(\d+)"\/>/g, (m, a, b) => {
         const n1 = Number(a), n2 = Number(b);

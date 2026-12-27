@@ -2770,11 +2770,11 @@ a { color: var(--primary-text); }
         </button>
         <button type="button" class="nav-item" data-nav="offer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          <span>إنشاء عرض سعر ECE</span>
+          <span>إنشاء عرض سعر <span style="color:#2563eb;font-weight:700;">ECE</span></span>
         </button>
         <button type="button" class="nav-item" data-nav="offer-gpi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          <span>إنشاء عرض سعر GPI</span>
+          <span style="color:#dc2626;font-weight:700;">إنشاء عرض سعر GPI</span>
         </button>
         <button type="button" class="nav-item" data-nav="report">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
@@ -7295,7 +7295,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
 
     /* Page 2 — Price */
     const items = Array.isArray(offer.items) ? offer.items : [];
-    const rowCount = Math.max(GPI_ITEM_TEMPLATE_ROWS, items.length);
+    const rowCount = items.length;
     let priceRows = '';
     for (let i = 0; i < rowCount; i++) {
       const it = items[i];
@@ -8455,7 +8455,8 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     /* ---- Sheet 2: Price ---- */
     let s2 = await zip.file('xl/worksheets/sheet2.xml').async('string');
     const items = Array.isArray(offer.items) ? offer.items : [];
-    const extra = Math.max(0, items.length - GPI_ITEM_TEMPLATE_ROWS);
+    const effectiveCount = Math.max(1, items.length);
+    const extra = effectiveCount - GPI_ITEM_TEMPLATE_ROWS;
     if (extra > 0) {
       const row24 = /<row r="24"[\s\S]*?<\/row>/.exec(s2);
       if (!row24) throw new Error('GPI template row 24 not found');
@@ -8468,6 +8469,20 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
         const shifted = gpiShiftRowXml(m, extra);
         if (!inserted) { inserted = true; return clones + shifted; }
         return shifted;
+      });
+      s2 = s2.replace(/<mergeCell ref="A(\d+):G(\d+)"\/>/g, (m, a, b) => {
+        const n1 = Number(a), n2 = Number(b);
+        if (n1 < 26) return m;
+        return `<mergeCell ref="A${n1 + extra}:G${n2 + extra}"/>`;
+      });
+      s2 = s2.replace(/<dimension ref="A1:Z(\d+)"\/>/, (m, r) => `<dimension ref="A1:Z${Number(r) + extra}"/>`);
+    } else if (extra < 0) {
+      const keepEnd = GPI_ITEM_FIRST_ROW + effectiveCount - 1;
+      s2 = s2.replace(/<row r="(\d+)"[^>]*(?:\/>|>[\s\S]*?<\/row>)/g, (m) => {
+        const r = Number(/^<row r="(\d+)"/.exec(m)[1]);
+        if (r <= keepEnd) return m;
+        if (r <= 25) return '';
+        return gpiShiftRowXml(m, extra);
       });
       s2 = s2.replace(/<mergeCell ref="A(\d+):G(\d+)"\/>/g, (m, a, b) => {
         const n1 = Number(a), n2 = Number(b);
