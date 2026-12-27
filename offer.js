@@ -33,10 +33,40 @@
     { label: '9- Packing', value: 'التوريد بكر خشب ولفات' }
   ];
 
+  const DEFAULT_HK_PERCENT = 2.2;
+
+  // قائمة حياة كريمة (من شيت حياة كريمة.xlsx): السعر النهائي = السعر الأساسي × (1 + النسبة)
+  const HK_ITEMS = [
+    { id: 'hk_1', size: '3X400', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 730 },
+    { id: 'hk_2', size: '3X300', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 617 },
+    { id: 'hk_3', size: '3X240', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 556 },
+    { id: 'hk_4', size: '3X150', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 445 },
+    { id: 'hk_5', size: '3X70', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 338 },
+    { id: 'hk_6', size: '3X400', description: 'AL/XLPE/STA/PVC', voltage: '12/20', unit: 'MT', basePrice: 632 },
+    { id: 'hk_7', size: '3X300', description: 'AL/XLPE/STA/PVC', voltage: '12/20', unit: 'MT', basePrice: 550.5 },
+    { id: 'hk_8', size: '3X240', description: 'AL/XLPE/STA/PVC', voltage: '12/20', unit: 'MT', basePrice: 461.9 },
+    { id: 'hk_9', size: '3X150', description: 'AL/XLPE/STA/PVC', voltage: '12/20', unit: 'MT', basePrice: 374 },
+    { id: 'hk_10', size: '3X70', description: 'AL/XLPE/STA/PVC', voltage: '12/20', unit: 'MT', basePrice: 249 }
+  ];
+
   let catalog = [];
   let company = {};
   let offer = null;
   let activeStep = 1;
+  let activeListTab = 'regular';
+
+  function isHkItem(item) {
+    return item.hkBasePrice !== null && item.hkBasePrice !== undefined && item.hkBasePrice !== '';
+  }
+
+  function hkPercentValue() {
+    const pct = Number(offer?.hkPercent);
+    return Number.isFinite(pct) ? pct : DEFAULT_HK_PERCENT;
+  }
+
+  function hkListPrice(basePrice) {
+    return Number(((Number(basePrice) || 0) * (1 + hkPercentValue())).toFixed(2));
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -84,6 +114,7 @@
       vatEnabled: true,
       vatRate: 14,
       currency: 'L.E',
+      hkPercent: DEFAULT_HK_PERCENT,
       items: [],
       terms: DEFAULT_TERMS.map((t) => ({ ...t }))
     };
@@ -131,15 +162,21 @@
     UI().toast('تم حفظ العرض في سجل العروض!');
   }
 
+  function applyPct(base, pct) {
+    const p = Number(pct) || 0;
+    if (offer.discountMode === 'markup') return Number((base * (1 + p / 100)).toFixed(2));
+    return Number((base * (1 - p / 100)).toFixed(2));
+  }
+
   function calcUnitPrice(item) {
     if (item.manualUnitPrice !== null && item.manualUnitPrice !== undefined && item.manualUnitPrice !== '') {
       const mp = Number(item.manualUnitPrice);
       if (Number.isFinite(mp)) return mp;
     }
-    const base = Number(item.listPrice) || 0;
-    const pct = Number(item.discount ?? offer.globalDiscount) || 0;
-    if (offer.discountMode === 'markup') return Number((base * (1 + pct / 100)).toFixed(2));
-    return Number((base * (1 - pct / 100)).toFixed(2));
+    if (isHkItem(item)) {
+      return applyPct(hkListPrice(item.hkBasePrice), item.discount ?? 0);
+    }
+    return applyPct(Number(item.listPrice) || 0, item.discount ?? offer.globalDiscount);
   }
 
   function calcTotals() {
@@ -406,7 +443,7 @@
       offManagerName: 'managerName', offManagerTitle: 'managerTitle',
       offCommercialName: 'commercialName', offCommercialTitle: 'commercialTitle',
       offGlobalDiscount: 'globalDiscount', offDiscountMode: 'discountMode',
-      offVatRate: 'vatRate', offCurrency: 'currency'
+      offVatRate: 'vatRate', offCurrency: 'currency', offHkPercent: 'hkPercent'
     };
     Object.entries(map).forEach(([id, key]) => {
       const el = $(id);
@@ -415,6 +452,37 @@
     });
     if ($('offDate')) UI().bindDateControl('offDate');
     if ($('offVatEnabled')) $('offVatEnabled').checked = Boolean(offer.vatEnabled);
+  }
+
+  function updateHkPercentHint() {
+    const hint = $('offHkPercentHint');
+    if (!hint) return;
+    const factor = 1 + hkPercentValue();
+    hint.textContent = `السعر النهائي = الأساسي × (1 + النسبة) = ×${Number(factor.toFixed(4))}`;
+  }
+
+  function renderHkPicker() {
+    updateHkPercentHint();
+    const listEl = $('offHkPick');
+    if (!listEl) return;
+    const q = ($('offHkSearch')?.value || '').trim().toLowerCase().replace(/\s+/g, '');
+    const matches = HK_ITEMS.filter((m) => {
+      if (!q) return true;
+      return [m.size, m.voltage, m.description].some((v) => String(v).toLowerCase().includes(q));
+    });
+    if (!matches.length) {
+      listEl.innerHTML = `<div style="padding:10px;text-align:center;font-size:0.82rem;color:var(--text-soft);">لا توجد مقاسات مطابقة في قائمة حياة كريمة.</div>`;
+      return;
+    }
+    listEl.innerHTML = matches.map((m) => `
+      <button type="button" class="cat-pick-item" data-pick-hk="${UI().escapeHtml(m.id)}">
+        <div style="text-align:right;">
+          <strong>${UI().escapeHtml(m.size)}</strong>
+          <span class="cat-pick-desc">${UI().escapeHtml(m.description)} • ${UI().escapeHtml(m.voltage)} • أساسي ${formatMoney(m.basePrice)}</span>
+        </div>
+        <span class="cat-pick-price">${formatMoney(hkListPrice(m.basePrice))} ${UI().escapeHtml(m.unit)}</span>
+      </button>
+    `).join('');
   }
 
   function renderCatalogDropdown() {
@@ -451,16 +519,21 @@
       tbody.innerHTML = offer.items.map((it, idx) => {
         const up = calcUnitPrice(it);
         const total = up * (Number(it.qty) || 0);
-        const discVal = it.discount ?? offer.globalDiscount ?? 0;
+        const hk = isHkItem(it);
+        const discVal = it.discount ?? (hk ? 0 : offer.globalDiscount) ?? 0;
+        const listVal = hk ? hkListPrice(it.hkBasePrice) : (it.listPrice ?? '');
+        const listInputStyle = hk
+          ? 'min-width:84px;direction:ltr;text-align:center;background:var(--surface-2);color:var(--text-muted);cursor:not-allowed;'
+          : 'min-width:84px;direction:ltr;text-align:center;';
         return `
-          <tr data-item-idx="${idx}">
+          <tr data-item-idx="${idx}"${hk ? ' class="hk-item-row" title="حياة كريمة — السعر محسوب تلقائياً من نسبة حياة كريمة"' : ''}>
             <td class="row-idx">${idx + 1}</td>
             <td><input type="text" data-k="size" value="${UI().escapeHtml(it.size)}" style="min-width:84px;direction:ltr;text-align:center;font-weight:700;"></td>
             <td><input type="text" data-k="description" value="${UI().escapeHtml(it.description)}" style="min-width:130px;direction:ltr;text-align:center;"></td>
             <td><input type="text" data-k="voltage" value="${UI().escapeHtml(it.voltage)}" style="min-width:74px;direction:ltr;text-align:center;"></td>
             <td><input type="text" data-k="unit" value="${UI().escapeHtml(it.unit || 'Mt')}" style="min-width:64px;direction:ltr;text-align:center;"></td>
             <td><input type="number" step="any" data-k="qty" value="${UI().escapeHtml(it.qty)}" style="min-width:82px;direction:ltr;text-align:center;font-weight:700;"></td>
-            <td><input type="number" step="any" data-k="listPrice" value="${UI().escapeHtml(it.listPrice ?? '')}" placeholder="0" style="min-width:84px;direction:ltr;text-align:center;"></td>
+            <td><input type="number" step="any" data-k="listPrice" value="${UI().escapeHtml(listVal)}" placeholder="0" style="${listInputStyle}"${hk ? ' readonly tabindex="-1" title="سعر حياة كريمة يُحسب تلقائياً من النسبة"' : ''}></td>
             <td><input type="number" step="any" data-k="discount" value="${UI().escapeHtml(discVal)}" style="min-width:62px;direction:ltr;text-align:center;"></td>
             <td><input type="number" step="any" data-k="manualUnitPrice" value="${UI().escapeHtml(it.manualUnitPrice !== null && it.manualUnitPrice !== undefined && it.manualUnitPrice !== '' ? it.manualUnitPrice : up)}" style="min-width:92px;direction:ltr;text-align:center;font-weight:800;color:var(--primary-text);"></td>
             <td style="text-align:center;font-weight:800;white-space:nowrap;padding:0 8px;direction:ltr;">${formatMoney(total)}</td>
@@ -497,6 +570,7 @@
   function renderAll() {
     syncFormInputs();
     renderCatalogDropdown();
+    renderHkPicker();
     renderItemsTable();
     renderTermsEditor();
     renderPreview();
@@ -520,6 +594,37 @@
     renderItemsTable();
     renderPreview();
     UI().toast(`تمت إضافة ${item.size} (${item.description})${hasPrice ? '' : ' — أدخل سعر الوحدة يدوياً'}`);
+  }
+
+  function addHkItemToOffer(item, qty = null) {
+    const q = qty !== null ? qty : (Number($('offHkQty')?.value) || Number($('offQuickQty')?.value) || 1000);
+    offer.items.push({
+      hkBasePrice: Number(item.basePrice),
+      size: item.size,
+      description: item.description,
+      voltage: item.voltage,
+      unit: item.unit || 'MT',
+      qty: q,
+      listPrice: hkListPrice(item.basePrice),
+      discount: 0,
+      manualUnitPrice: ''
+    });
+    saveDraft();
+    renderItemsTable();
+    renderPreview();
+    UI().toast(`تمت إضافة ${item.size} (فولت ${item.voltage}) من حياة كريمة بسعر ${formatMoney(hkListPrice(item.basePrice))}`);
+  }
+
+  function setListTab(tab) {
+    activeListTab = tab === 'hk' ? 'hk' : 'regular';
+    document.querySelectorAll('[data-offer-list]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.offerList === activeListTab);
+    });
+    $('offRegularPicker')?.classList.toggle('hidden', activeListTab !== 'regular');
+    $('offHkPicker')?.classList.toggle('hidden', activeListTab !== 'hk');
+    $('offHkPercentWrap')?.classList.toggle('hidden', activeListTab !== 'hk');
+    if (activeListTab === 'hk') renderHkPicker();
+    else renderCatalogDropdown();
   }
 
   function applyBulkPaste() {
@@ -1170,6 +1275,32 @@
       if (item) addCatalogItemToOffer(item);
     });
 
+    // Switch between regular price list and Hayah Karima list
+    document.querySelectorAll('[data-offer-list]').forEach((b) => {
+      b.addEventListener('click', () => setListTab(b.dataset.offerList));
+    });
+    $('offHkSearch')?.addEventListener('input', renderHkPicker);
+    $('offHkPick')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick-hk]');
+      if (!btn) return;
+      const item = HK_ITEMS.find((x) => x.id === btn.dataset.pickHk);
+      if (item) addHkItemToOffer(item);
+    });
+    $('offHkPercent')?.addEventListener('input', (e) => {
+      const raw = e.target.value;
+      const pct = raw === '' ? 0 : Number(raw);
+      offer.hkPercent = Number.isFinite(pct) ? pct : DEFAULT_HK_PERCENT;
+      offer.items.forEach((it) => {
+        if (!isHkItem(it)) return;
+        it.listPrice = hkListPrice(it.hkBasePrice);
+        it.manualUnitPrice = '';
+      });
+      saveDraft();
+      renderHkPicker();
+      renderItemsTable();
+      renderPreview();
+    });
+
     // Bulk paste
     $('btnOffBulkAdd')?.addEventListener('click', applyBulkPaste);
 
@@ -1209,6 +1340,7 @@
       const k = e.target.dataset.k;
       const it = offer.items[idx];
       if (!it || !k) return;
+      if (k === 'listPrice' && isHkItem(it)) return;
       if (k === 'listPrice' || k === 'discount') {
         it[k] = e.target.value;
         it.manualUnitPrice = '';

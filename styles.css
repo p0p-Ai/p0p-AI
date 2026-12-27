@@ -1518,6 +1518,9 @@ a { color: var(--primary-text); }
   white-space: nowrap;
   direction: ltr;
 }
+.edit-table tr.hk-item-row td {
+  background: rgba(26, 155, 168, 0.08);
+}
 
 .term-edit-row {
   display: flex;
