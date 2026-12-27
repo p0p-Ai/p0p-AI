@@ -119,6 +119,18 @@
     return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  function offerFileBaseName() {
+    const custom = String(offer?.fileName || '').trim()
+      .replace(/[\\/:*?"<>|]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
+      .replace(/\.(pdf|xlsx?)$/i, '')
+      .trim()
+      .slice(0, 120);
+    if (custom) return custom;
+    return UI().sanitizeFilename(`Offer-${offer?.to || 'Client'}-${offer?.ref || offer?.date || ''}`, 'p0p-offer');
+  }
+
   function formatDateDDMMYYYY(iso) {
     if (!iso) return '';
     const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -160,6 +172,7 @@
       hkPercent: DEFAULT_HK_PERCENT,
       hkPercentVersion: HK_PERCENT_VERSION,
       hkAvgPctVersion: HK_AVG_PCT_VERSION,
+      fileName: '',
       items: [],
       terms: DEFAULT_TERMS.map((t) => ({ ...t }))
     };
@@ -490,7 +503,7 @@
       offManagerName: 'managerName', offManagerTitle: 'managerTitle',
       offCommercialName: 'commercialName', offCommercialTitle: 'commercialTitle',
       offGlobalDiscount: 'globalDiscount', offDiscountMode: 'discountMode',
-      offVatRate: 'vatRate', offCurrency: 'currency', offHkPercent: 'hkPercent'
+      offVatRate: 'vatRate', offCurrency: 'currency', offHkPercent: 'hkPercent', offFileName: 'fileName'
     };
     Object.entries(map).forEach(([id, key]) => {
       const el = $(id);
@@ -1312,7 +1325,7 @@
   }
 
   async function exportOfferExcel() {
-    const filename = UI().sanitizeFilename(`Offer-${offer.to || 'Client'}-${offer.ref || offer.date}`, 'p0p-offer');
+    const filename = offerFileBaseName();
     if (window.ExcelJS) {
       try {
         UI().toast('جاري تجهيز ملف Excel بنفس تصميم الـ PDF...');
@@ -1369,7 +1382,7 @@
         rows: offer.terms.map((t) => [t.label, t.value])
       }
     ];
-    const res = EXP().exportExcelFromTables({ filename, sheets });
+    const res = EXP().exportExcelFromTables({ filename, sheets, rawFilename: true });
     UI().toast(res.fallback ? 'تم التصدير كملف CSV متوافق مع Excel!' : `تم تحميل ${res.filename} (اتصل بالإنترنت مرة لتحميل ExcelJS وتفعيل التصميم والألوان داخل الإكسيل!)`);
     return res;
   }
@@ -1377,7 +1390,7 @@
   async function downloadOfferPDF() {
     const docEl = $('offerPreview')?.querySelector('.ece-doc');
     if (!docEl) return;
-    const fname = UI().sanitizeFilename(`Offer-${offer.to || 'Client'}-${offer.ref || offer.date}`, 'p0p-offer') + '.pdf';
+    const fname = offerFileBaseName() + '.pdf';
     if (!window.html2pdf) {
       UI().toast('تم فتح الطباعة / الحفظ كـ PDF بجودة فائقة (3 صفحات)!', 'warn', 4000);
       EXP().printView('view-offer', false);
@@ -1403,6 +1416,11 @@
 
   function printOfferPDF() {
     renderPreview();
+    const prevTitle = document.title;
+    document.title = offerFileBaseName();
+    const restore = () => { document.title = prevTitle; window.removeEventListener('afterprint', restore); };
+    window.addEventListener('afterprint', restore);
+    setTimeout(restore, 30000);
     EXP().printView('view-offer', false);
   }
 
@@ -1442,6 +1460,11 @@
       saveDraft();
       renderItemsTable();
       renderPreview();
+    });
+
+    $('offFileName')?.addEventListener('input', (e) => {
+      offer.fileName = e.target.value;
+      saveDraft();
     });
 
     // Apply global discount to all items

@@ -675,6 +675,25 @@ a { color: var(--primary-text); }
   border-color: var(--primary);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
 }
+.offer-filename-input {
+  flex: 1 1 200px;
+  width: auto;
+  min-width: 190px;
+  max-width: 340px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: center;
+  caret-color: #fff;
+}
+.offer-filename-input::placeholder { color: rgba(255, 255, 255, 0.82); opacity: 1; font-weight: 700; }
+.offer-filename-input:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.offer-filename-input:focus { background: #1d4ed8; border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.32); color: #fff; }
 .textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
 .textarea.code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.84rem; direction: ltr; text-align: left; }
 .hint { font-size: 0.76rem; color: var(--text-soft); }
@@ -3012,6 +3031,7 @@ a { color: var(--primary-text); }
               <button type="button" class="btn btn-primary" id="btnOffPrintPdf">طباعة / حفظ PDF (جودة فائقة)</button>
               <button type="button" class="btn btn-excel" id="btnOffExportExcel">تصدير Excel (3 أوراق)</button>
               <button type="button" class="btn btn-indigo" id="btnOffSaveLib">حفظ في مكتبة p0p</button>
+              <input type="text" class="input offer-filename-input" id="offFileName" placeholder="اسم الملف" title="اسم ملف PDF و Excel عند التحميل (اختياري)" autocomplete="off" spellcheck="false" maxlength="120">
             </div>
           </div>
 
@@ -5593,8 +5613,10 @@ a { color: var(--primary-text); }
   }
 
   /** Build Excel workbook (with RTL support) or fallback to UTF-8 BOM CSV */
-  function exportExcelFromTables({ filename, sheets, includeTotals = false }) {
-    const safeName = UI().sanitizeFilename(filename, 'p0p-data');
+  function exportExcelFromTables({ filename, sheets, includeTotals = false, rawFilename = false }) {
+    const safeName = rawFilename
+      ? (String(filename || '').replace(/[\\/:*?"<>|]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').trim().slice(0, 120) || 'p0p-data')
+      : UI().sanitizeFilename(filename, 'p0p-data');
 
     if (window.XLSX) {
       const wb = window.XLSX.utils.book_new();
@@ -6545,6 +6567,18 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  function offerFileBaseName() {
+    const custom = String(offer?.fileName || '').trim()
+      .replace(/[\\/:*?"<>|]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
+      .replace(/\.(pdf|xlsx?)$/i, '')
+      .trim()
+      .slice(0, 120);
+    if (custom) return custom;
+    return UI().sanitizeFilename(`Offer-${offer?.to || 'Client'}-${offer?.ref || offer?.date || ''}`, 'p0p-offer');
+  }
+
   function formatDateDDMMYYYY(iso) {
     if (!iso) return '';
     const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -6586,6 +6620,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       hkPercent: DEFAULT_HK_PERCENT,
       hkPercentVersion: HK_PERCENT_VERSION,
       hkAvgPctVersion: HK_AVG_PCT_VERSION,
+      fileName: '',
       items: [],
       terms: DEFAULT_TERMS.map((t) => ({ ...t }))
     };
@@ -6916,7 +6951,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       offManagerName: 'managerName', offManagerTitle: 'managerTitle',
       offCommercialName: 'commercialName', offCommercialTitle: 'commercialTitle',
       offGlobalDiscount: 'globalDiscount', offDiscountMode: 'discountMode',
-      offVatRate: 'vatRate', offCurrency: 'currency', offHkPercent: 'hkPercent'
+      offVatRate: 'vatRate', offCurrency: 'currency', offHkPercent: 'hkPercent', offFileName: 'fileName'
     };
     Object.entries(map).forEach(([id, key]) => {
       const el = $(id);
@@ -7738,7 +7773,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
   }
 
   async function exportOfferExcel() {
-    const filename = UI().sanitizeFilename(`Offer-${offer.to || 'Client'}-${offer.ref || offer.date}`, 'p0p-offer');
+    const filename = offerFileBaseName();
     if (window.ExcelJS) {
       try {
         UI().toast('جاري تجهيز ملف Excel بنفس تصميم الـ PDF...');
@@ -7795,7 +7830,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
         rows: offer.terms.map((t) => [t.label, t.value])
       }
     ];
-    const res = EXP().exportExcelFromTables({ filename, sheets });
+    const res = EXP().exportExcelFromTables({ filename, sheets, rawFilename: true });
     UI().toast(res.fallback ? 'تم التصدير كملف CSV متوافق مع Excel!' : `تم تحميل ${res.filename} (اتصل بالإنترنت مرة لتحميل ExcelJS وتفعيل التصميم والألوان داخل الإكسيل!)`);
     return res;
   }
@@ -7803,7 +7838,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
   async function downloadOfferPDF() {
     const docEl = $('offerPreview')?.querySelector('.ece-doc');
     if (!docEl) return;
-    const fname = UI().sanitizeFilename(`Offer-${offer.to || 'Client'}-${offer.ref || offer.date}`, 'p0p-offer') + '.pdf';
+    const fname = offerFileBaseName() + '.pdf';
     if (!window.html2pdf) {
       UI().toast('تم فتح الطباعة / الحفظ كـ PDF بجودة فائقة (3 صفحات)!', 'warn', 4000);
       EXP().printView('view-offer', false);
@@ -7829,6 +7864,11 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
 
   function printOfferPDF() {
     renderPreview();
+    const prevTitle = document.title;
+    document.title = offerFileBaseName();
+    const restore = () => { document.title = prevTitle; window.removeEventListener('afterprint', restore); };
+    window.addEventListener('afterprint', restore);
+    setTimeout(restore, 30000);
     EXP().printView('view-offer', false);
   }
 
@@ -7868,6 +7908,11 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       saveDraft();
       renderItemsTable();
       renderPreview();
+    });
+
+    $('offFileName')?.addEventListener('input', (e) => {
+      offer.fileName = e.target.value;
+      saveDraft();
     });
 
     // Apply global discount to all items

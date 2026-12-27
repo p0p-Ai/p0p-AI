@@ -111,8 +111,10 @@
   }
 
   /** Build Excel workbook (with RTL support) or fallback to UTF-8 BOM CSV */
-  function exportExcelFromTables({ filename, sheets, includeTotals = false }) {
-    const safeName = UI().sanitizeFilename(filename, 'p0p-data');
+  function exportExcelFromTables({ filename, sheets, includeTotals = false, rawFilename = false }) {
+    const safeName = rawFilename
+      ? (String(filename || '').replace(/[\\/:*?"<>|]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').trim().slice(0, 120) || 'p0p-data')
+      : UI().sanitizeFilename(filename, 'p0p-data');
 
     if (window.XLSX) {
       const wb = window.XLSX.utils.book_new();
