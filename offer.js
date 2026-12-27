@@ -35,6 +35,7 @@
 
   const DEFAULT_HK_PERCENT = 220;
   const HK_PERCENT_VERSION = 2;
+  const HK_AVG_PCT_VERSION = 2;
 
   // قائمة حياة كريمة (من شيت حياة كريمة.xlsx): السعر النهائي = السعر الأساسي × (1 + النسبة ÷ 100)
   const HK_ITEMS = [
@@ -77,6 +78,35 @@
         obj.hkPercent = Number((legacy * 100).toFixed(4));
       }
       obj.hkPercentVersion = HK_PERCENT_VERSION;
+    }
+    return obj;
+  }
+
+  // النسبة على متوسط السعر (so): النسبة = (السعر - المتوسط) ÷ المتوسط × 100، والسعر = المتوسط × (1 + النسبة ÷ 100)
+  function upgradeLegacyHkPricing(obj) {
+    if (!obj || typeof obj !== 'object') return obj;
+    if (obj.hkAvgPctVersion !== HK_AVG_PCT_VERSION) {
+      const hp = Number(obj.hkPercent);
+      const factor = 1 + (Number.isFinite(hp) ? hp : DEFAULT_HK_PERCENT) / 100;
+      const markup = obj.discountMode === 'markup';
+      (Array.isArray(obj.items) ? obj.items : []).forEach((it) => {
+        if (!it || !isHkItem(it)) return;
+        const avg = Number(it.hkBasePrice) || 0;
+        if (!(avg > 0)) return;
+        let unit;
+        const manual = it.manualUnitPrice;
+        if (manual !== null && manual !== undefined && manual !== '' && Number.isFinite(Number(manual))) {
+          unit = Number(manual);
+        } else {
+          const d = Number(it.discount) || 0;
+          const list = avg * factor;
+          unit = markup ? list * (1 + d / 100) : list * (1 - d / 100);
+        }
+        it.discount = Number((((unit - avg) / avg) * 100).toFixed(6));
+        it.listPrice = Number((avg * factor).toFixed(2));
+        it.manualUnitPrice = '';
+      });
+      obj.hkAvgPctVersion = HK_AVG_PCT_VERSION;
     }
     return obj;
   }
@@ -129,6 +159,7 @@
       currency: 'L.E',
       hkPercent: DEFAULT_HK_PERCENT,
       hkPercentVersion: HK_PERCENT_VERSION,
+      hkAvgPctVersion: HK_AVG_PCT_VERSION,
       items: [],
       terms: DEFAULT_TERMS.map((t) => ({ ...t }))
     };
@@ -141,6 +172,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
           upgradeLegacyHkPercent(parsed);
+          upgradeLegacyHkPricing(parsed);
           return {
             ...defaultOffer(),
             ...parsed,
@@ -189,7 +221,7 @@
       if (Number.isFinite(mp)) return mp;
     }
     if (isHkItem(item)) {
-      return applyPct(hkListPrice(item.hkBasePrice), item.discount ?? 0);
+      return Number(((Number(item.hkBasePrice) || 0) * (1 + (Number(item.discount) || 0) / 100)).toFixed(2));
     }
     return applyPct(Number(item.listPrice) || 0, item.discount ?? offer.globalDiscount);
   }
@@ -536,23 +568,23 @@
         const up = calcUnitPrice(it);
         const total = up * (Number(it.qty) || 0);
         const hk = isHkItem(it);
-        const discVal = it.discount ?? (hk ? 0 : offer.globalDiscount) ?? 0;
+        const discVal = it.discount ?? (hk ? hkPercentValue() : offer.globalDiscount) ?? 0;
         const discDisplay = discVal !== '' && discVal !== null && Number.isFinite(Number(discVal)) ? Number(Number(discVal).toFixed(4)) : discVal;
-        const listVal = hk ? hkListPrice(it.hkBasePrice) : (it.listPrice ?? '');
+        const listVal = hk ? (Number(it.hkBasePrice) || 0) : (it.listPrice ?? '');
         const listInputStyle = hk
           ? 'min-width:84px;direction:ltr;text-align:center;background:var(--surface-2);color:var(--text-muted);cursor:not-allowed;'
           : 'min-width:84px;direction:ltr;text-align:center;';
         return `
-          <tr data-item-idx="${idx}"${hk ? ' class="hk-item-row" title="حياة كريمة — السعر محسوب تلقائياً من نسبة حياة كريمة"' : ''}>
+          <tr data-item-idx="${idx}"${hk ? ' class="hk-item-row" title="حياة كريمة — النسبة محسوبة على المتوسط (so): السعر = المتوسط × (1 + النسبة ÷ 100)"' : ''}>
             <td class="row-idx">${idx + 1}</td>
             <td><input type="text" data-k="size" value="${UI().escapeHtml(it.size)}" style="min-width:84px;direction:ltr;text-align:center;font-weight:700;"></td>
             <td><input type="text" data-k="description" value="${UI().escapeHtml(it.description)}" style="min-width:130px;direction:ltr;text-align:center;"></td>
             <td><input type="text" data-k="voltage" value="${UI().escapeHtml(it.voltage)}" style="min-width:74px;direction:ltr;text-align:center;"></td>
             <td><input type="text" data-k="unit" value="${UI().escapeHtml(it.unit || 'Mt')}" style="min-width:64px;direction:ltr;text-align:center;"></td>
             <td><input type="number" step="any" data-k="qty" value="${UI().escapeHtml(it.qty)}" style="min-width:82px;direction:ltr;text-align:center;font-weight:700;"></td>
-            <td><input type="number" step="any" data-k="listPrice" value="${UI().escapeHtml(listVal)}" placeholder="0" style="${listInputStyle}"${hk ? ' readonly tabindex="-1" title="سعر حياة كريمة يُحسب تلقائياً من النسبة"' : ''}></td>
-            <td><input type="number" step="any" data-k="discount" value="${UI().escapeHtml(discDisplay)}" style="min-width:62px;direction:ltr;text-align:center;"></td>
-            <td><input type="number" step="any" data-k="manualUnitPrice" value="${UI().escapeHtml(it.manualUnitPrice !== null && it.manualUnitPrice !== undefined && it.manualUnitPrice !== '' ? it.manualUnitPrice : up)}" style="min-width:92px;direction:ltr;text-align:center;font-weight:800;color:var(--primary-text);"></td>
+            <td><input type="number" step="any" data-k="listPrice" value="${UI().escapeHtml(listVal)}" placeholder="0" style="${listInputStyle}"${hk ? ' readonly tabindex="-1" title="متوسط سعر حياة كريمة (so) — مرجع حساب النسبة"' : ''}></td>
+            <td><input type="number" step="any" data-k="discount" value="${UI().escapeHtml(discDisplay)}" style="min-width:62px;direction:ltr;text-align:center;"${hk ? ' title="لحياة كريمة: النسبة على المتوسط — بالموجب زيادة وبالسالب خصم"' : ''}></td>
+            <td><input type="number" step="any" data-k="manualUnitPrice" value="${UI().escapeHtml(it.manualUnitPrice !== null && it.manualUnitPrice !== undefined && it.manualUnitPrice !== '' ? it.manualUnitPrice : up)}" style="min-width:92px;direction:ltr;text-align:center;font-weight:800;color:var(--primary-text);"${hk ? ' title="اكتب السعر المطلوب وهتتحسب نسبته على المتوسط فورًا"' : ''}></td>
             <td style="text-align:center;font-weight:800;white-space:nowrap;padding:0 8px;direction:ltr;">${formatMoney(total)}</td>
             <td style="text-align:center;">
               <button type="button" class="btn btn-ghost btn-icon-sm" data-del-item="${idx}" style="color:var(--danger);width:28px;height:28px;min-height:28px;" title="حذف">${UI().icons.trash}</button>
@@ -692,11 +724,15 @@
     if (!it) return null;
     const res = calcPctFromPrice(itemPctRefPrice(it), it.targetPrice);
     if (!res) return null;
-    const eff = itemListPrice(it);
-    if (!(eff > 0)) return null;
-    const internal = Number((((Number(it.targetPrice) - eff) / eff) * 100).toFixed(6));
-    const pct = offer.discountMode === 'markup' ? internal : -internal;
-    it.discount = Number(pct.toFixed(6));
+    if (isHkItem(it)) {
+      it.discount = Number(res.pct.toFixed(6));
+    } else {
+      const eff = itemListPrice(it);
+      if (!(eff > 0)) return null;
+      const internal = Number((((Number(it.targetPrice) - eff) / eff) * 100).toFixed(6));
+      const pct = offer.discountMode === 'markup' ? internal : -internal;
+      it.discount = Number(pct.toFixed(6));
+    }
     it.manualUnitPrice = '';
     return res;
   }
@@ -757,7 +793,7 @@
       unit: item.unit || 'MT',
       qty: q,
       listPrice: hkListPrice(item.basePrice),
-      discount: 0,
+      discount: hkPercentValue(),
       manualUnitPrice: ''
     });
     saveDraft();
@@ -986,7 +1022,7 @@
           if (loadBtn) {
             const found = hist.find((x) => x.id === loadBtn.dataset.loadHist);
             if (found) {
-              const data = upgradeLegacyHkPercent(JSON.parse(JSON.stringify(found.data)));
+              const data = upgradeLegacyHkPricing(upgradeLegacyHkPercent(JSON.parse(JSON.stringify(found.data))));
               offer = { ...defaultOffer(), ...data };
               saveDraft();
               renderAll();
@@ -1412,7 +1448,10 @@
     $('btnOffApplyDiscount')?.addEventListener('click', () => {
       const pct = Number($('offGlobalDiscount').value) || 0;
       offer.globalDiscount = pct;
-      offer.items.forEach((it) => { it.discount = pct; it.manualUnitPrice = ''; });
+      offer.items.forEach((it) => {
+        it.discount = isHkItem(it) ? (offer.discountMode === 'markup' ? pct : -pct) : pct;
+        it.manualUnitPrice = '';
+      });
       saveDraft();
       renderItemsTable();
       renderPreview();
@@ -1446,6 +1485,7 @@
       offer.hkPercent = Number.isFinite(pct) ? pct : DEFAULT_HK_PERCENT;
       offer.items.forEach((it) => {
         if (!isHkItem(it)) return;
+        it.discount = Number(offer.hkPercent) || 0;
         it.listPrice = hkListPrice(it.hkBasePrice);
         it.manualUnitPrice = '';
       });
@@ -1542,7 +1582,18 @@
       const it = offer.items[idx];
       if (!it || !k) return;
       if (k === 'listPrice' && isHkItem(it)) return;
-      if (k === 'listPrice' || k === 'discount') {
+      if (k === 'manualUnitPrice' && isHkItem(it)) {
+        // حياة كريمة: كتابة السعر المطلوب تحسب النسبة على المتوسط فورًا: (السعر - المتوسط) ÷ المتوسط × 100
+        const raw = e.target.value;
+        if (raw === '' || !Number.isFinite(Number(raw))) return;
+        const avg = Number(it.hkBasePrice) || 0;
+        if (!(avg > 0)) return;
+        const pct = Number((((Number(raw) - avg) / avg) * 100).toFixed(6));
+        it.discount = pct;
+        it.manualUnitPrice = '';
+        const discInp = tr.querySelector('[data-k="discount"]');
+        if (discInp) discInp.value = pct;
+      } else if (k === 'listPrice' || k === 'discount') {
         it[k] = e.target.value;
         it.manualUnitPrice = '';
       } else {
