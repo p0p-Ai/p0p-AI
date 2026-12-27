@@ -695,7 +695,10 @@
     document.body.appendChild(overlay);
 
     // Wait for layout, fonts & attached images to decode cleanly
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 220))));
+    await Promise.race([
+      new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 220)))),
+      new Promise((r) => setTimeout(r, 700))
+    ]);
 
     try {
       if (window.html2pdf) {
@@ -708,8 +711,21 @@
             scale: 2,
             useCORS: true,
             backgroundColor: '#ffffff',
+            x: 0,
+            y: 0,
             scrollX: 0,
-            scrollY: 0
+            scrollY: 0,
+            onclone: (clonedDoc) => {
+              // Pin html2pdf's print container to the top-left of the clone so the
+              // capture never shifts/crops the page on wide screens or RTL layouts.
+              const cont = clonedDoc.querySelector('.html2pdf__container');
+              if (cont) {
+                cont.style.left = '0';
+                cont.style.right = 'auto';
+                cont.style.top = '0';
+                cont.style.margin = '0';
+              }
+            }
           },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
           pagebreak: { mode: ['css', 'legacy'] }
