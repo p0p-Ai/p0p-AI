@@ -446,7 +446,7 @@
     document.querySelectorAll('[data-offer-step]').forEach((b) => {
       b.classList.toggle('active', Number(b.dataset.offerStep) === step);
     });
-    for (let i = 1; i <= 3; i++) {
+    for (let i = 1; i <= 4; i++) {
       $(`offerStepPane${i}`)?.classList.toggle('hidden', i !== step);
     }
   }
@@ -537,6 +537,7 @@
         const total = up * (Number(it.qty) || 0);
         const hk = isHkItem(it);
         const discVal = it.discount ?? (hk ? 0 : offer.globalDiscount) ?? 0;
+        const discDisplay = discVal !== '' && discVal !== null && Number.isFinite(Number(discVal)) ? Number(Number(discVal).toFixed(4)) : discVal;
         const listVal = hk ? hkListPrice(it.hkBasePrice) : (it.listPrice ?? '');
         const listInputStyle = hk
           ? 'min-width:84px;direction:ltr;text-align:center;background:var(--surface-2);color:var(--text-muted);cursor:not-allowed;'
@@ -550,7 +551,7 @@
             <td><input type="text" data-k="unit" value="${UI().escapeHtml(it.unit || 'Mt')}" style="min-width:64px;direction:ltr;text-align:center;"></td>
             <td><input type="number" step="any" data-k="qty" value="${UI().escapeHtml(it.qty)}" style="min-width:82px;direction:ltr;text-align:center;font-weight:700;"></td>
             <td><input type="number" step="any" data-k="listPrice" value="${UI().escapeHtml(listVal)}" placeholder="0" style="${listInputStyle}"${hk ? ' readonly tabindex="-1" title="سعر حياة كريمة يُحسب تلقائياً من النسبة"' : ''}></td>
-            <td><input type="number" step="any" data-k="discount" value="${UI().escapeHtml(discVal)}" style="min-width:62px;direction:ltr;text-align:center;"></td>
+            <td><input type="number" step="any" data-k="discount" value="${UI().escapeHtml(discDisplay)}" style="min-width:62px;direction:ltr;text-align:center;"></td>
             <td><input type="number" step="any" data-k="manualUnitPrice" value="${UI().escapeHtml(it.manualUnitPrice !== null && it.manualUnitPrice !== undefined && it.manualUnitPrice !== '' ? it.manualUnitPrice : up)}" style="min-width:92px;direction:ltr;text-align:center;font-weight:800;color:var(--primary-text);"></td>
             <td style="text-align:center;font-weight:800;white-space:nowrap;padding:0 8px;direction:ltr;">${formatMoney(total)}</td>
             <td style="text-align:center;">
@@ -564,6 +565,81 @@
     if ($('offSubTotal')) $('offSubTotal').textContent = formatMoney(subtotal) + ' ' + (offer.currency || 'L.E');
     if ($('offVatTotal')) $('offVatTotal').textContent = formatMoney(vat) + ' ' + (offer.currency || 'L.E');
     if ($('offGrandTotal')) $('offGrandTotal').textContent = formatMoney(total) + ' ' + (offer.currency || 'L.E');
+    renderPricePct();
+  }
+
+  /* ---------------- Price percentage calculator (increase / discount) ---------------- */
+  function itemListPrice(it) {
+    return isHkItem(it) ? hkListPrice(it.hkBasePrice) : (Number(it.listPrice) || 0);
+  }
+
+  function calcPctFromPrice(listPrice, targetPrice) {
+    if (listPrice === '' || listPrice === null || listPrice === undefined) return null;
+    if (targetPrice === '' || targetPrice === null || targetPrice === undefined) return null;
+    const base = Number(listPrice);
+    const target = Number(targetPrice);
+    if (!Number.isFinite(base) || base <= 0 || !Number.isFinite(target) || target < 0) return null;
+    const diff = Number((target - base).toFixed(2));
+    const pct = Number(((diff / base) * 100).toFixed(6));
+    return { diff, pct, type: diff > 0 ? 'increase' : diff < 0 ? 'discount' : 'same' };
+  }
+
+  function formatPctResult(res) {
+    if (!res) return { diff: '—', pct: '—', color: 'var(--text-soft)' };
+    if (res.type === 'increase') return { diff: `+${formatMoney(res.diff)}`, pct: `زيادة ${Math.abs(res.pct).toFixed(2)}%`, color: 'var(--excel)' };
+    if (res.type === 'discount') return { diff: formatMoney(res.diff), pct: `خصم ${Math.abs(res.pct).toFixed(2)}%`, color: 'var(--danger)' };
+    return { diff: formatMoney(0), pct: 'مطابق لسعر اللستة', color: 'var(--text-muted)' };
+  }
+
+  function updatePctQuickCalc() {
+    const listEl = $('offPctListPrice');
+    const targetEl = $('offPctTargetPrice');
+    if (!listEl || !targetEl) return;
+    const res = calcPctFromPrice(listEl.value, targetEl.value);
+    const out = formatPctResult(res);
+    const diffEl = $('offPctQuickDiff');
+    const pctEl = $('offPctQuickPct');
+    if (diffEl) { diffEl.textContent = out.diff; diffEl.style.color = out.color; }
+    if (pctEl) { pctEl.textContent = out.pct; pctEl.style.color = out.color; }
+  }
+
+  function renderPricePct() {
+    updatePctQuickCalc();
+    const tbody = $('offPctBody');
+    if (!tbody) return;
+    if (!offer.items.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:18px;color:var(--text-soft);">أضف بنوداً للعرض أولاً من تبويب «المقاسات والكميات والخصم» ثم ارجع هنا لتحديد نسبة الزيادة أو الخصم لكل بند.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = offer.items.map((it, idx) => {
+      const list = itemListPrice(it);
+      const target = it.targetPrice !== undefined && it.targetPrice !== null ? it.targetPrice : '';
+      const res = calcPctFromPrice(list, target);
+      const out = formatPctResult(res);
+      return `
+        <tr data-pct-idx="${idx}">
+          <td class="row-idx">${idx + 1}</td>
+          <td style="direction:ltr;font-weight:700;text-align:center;">${UI().escapeHtml(it.size)}</td>
+          <td style="direction:ltr;text-align:center;">${UI().escapeHtml(it.voltage)}</td>
+          <td data-pct-list="${idx}" style="direction:ltr;text-align:center;font-weight:700;">${list > 0 ? formatMoney(list) : '—'}</td>
+          <td><input type="number" step="any" data-pct-target="${idx}" value="${UI().escapeHtml(target)}" placeholder="${list > 0 ? list : '0'}" style="min-width:105px;direction:ltr;text-align:center;font-weight:700;"></td>
+          <td data-pct-diff="${idx}" style="direction:ltr;text-align:center;font-weight:700;color:${out.color};">${out.diff}</td>
+          <td data-pct-pct="${idx}" style="text-align:center;font-weight:800;white-space:nowrap;color:${out.color};">${out.pct}</td>
+          <td style="text-align:center;"><button type="button" class="btn btn-sm btn-primary" data-pct-apply="${idx}" ${list > 0 && res ? '' : 'disabled'} title="تطبيق السعر والنسبة على البند">تطبيق</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function applyDerivedPercentToItem(idx) {
+    const it = offer.items[idx];
+    if (!it) return null;
+    const res = calcPctFromPrice(itemListPrice(it), it.targetPrice);
+    if (!res) return null;
+    const pct = offer.discountMode === 'markup' ? res.pct : -res.pct;
+    it.discount = Number(pct.toFixed(6));
+    it.manualUnitPrice = '';
+    return res;
   }
 
   function renderTermsEditor() {
@@ -1318,6 +1394,50 @@
       renderPreview();
     });
 
+    // Step 4: price percentage calculator (increase / discount from list price)
+    $('offPctListPrice')?.addEventListener('input', updatePctQuickCalc);
+    $('offPctTargetPrice')?.addEventListener('input', updatePctQuickCalc);
+    $('offPctBody')?.addEventListener('input', (e) => {
+      const inp = e.target.closest('[data-pct-target]');
+      if (!inp) return;
+      const idx = Number(inp.dataset.pctTarget);
+      const it = offer.items[idx];
+      if (!it) return;
+      it.targetPrice = inp.value === '' ? '' : Number(inp.value);
+      saveDraft();
+      const res = calcPctFromPrice(itemListPrice(it), it.targetPrice);
+      const out = formatPctResult(res);
+      const tr = inp.closest('tr');
+      const diffTd = tr?.querySelector('[data-pct-diff]');
+      const pctTd = tr?.querySelector('[data-pct-pct]');
+      const applyBtn = tr?.querySelector('[data-pct-apply]');
+      if (diffTd) { diffTd.textContent = out.diff; diffTd.style.color = out.color; }
+      if (pctTd) { pctTd.textContent = out.pct; pctTd.style.color = out.color; }
+      if (applyBtn) applyBtn.disabled = !res;
+    });
+    $('offPctBody')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pct-apply]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.pctApply);
+      const it = offer.items[idx];
+      if (!it) return;
+      const res = applyDerivedPercentToItem(idx);
+      if (!res) { UI().toast('اكتب السعر المطلوب أولاً.', 'warn'); return; }
+      saveDraft();
+      renderItemsTable();
+      renderPreview();
+      UI().toast(`تم تطبيق السعر على ${it.size} (${formatPctResult(res).pct})`);
+    });
+    $('btnOffPctApplyAll')?.addEventListener('click', () => {
+      let count = 0;
+      offer.items.forEach((it, idx) => { if (applyDerivedPercentToItem(idx)) count++; });
+      if (!count) { UI().toast('اكتب السعر المطلوب لبند واحد على الأقل أولاً.', 'warn'); return; }
+      saveDraft();
+      renderItemsTable();
+      renderPreview();
+      UI().toast(`تم تطبيق الأسعار والنسب على ${count} بند`);
+    });
+
     // Bulk paste
     $('btnOffBulkAdd')?.addEventListener('click', applyBulkPaste);
 
@@ -1378,6 +1498,7 @@
       if ($('offSubTotal')) $('offSubTotal').textContent = formatMoney(totals.subtotal) + ' ' + (offer.currency || 'L.E');
       if ($('offVatTotal')) $('offVatTotal').textContent = formatMoney(totals.vat) + ' ' + (offer.currency || 'L.E');
       if ($('offGrandTotal')) $('offGrandTotal').textContent = formatMoney(totals.total) + ' ' + (offer.currency || 'L.E');
+      renderPricePct();
       renderPreview();
     });
     $('offItemsBody')?.addEventListener('click', (e) => {
