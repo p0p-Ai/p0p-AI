@@ -573,6 +573,10 @@
     return isHkItem(it) ? hkListPrice(it.hkBasePrice) : (Number(it.listPrice) || 0);
   }
 
+  function itemPctRefPrice(it) {
+    return isHkItem(it) ? (Number(it.hkBasePrice) || 0) : (Number(it.listPrice) || 0);
+  }
+
   function calcPctFromPrice(listPrice, targetPrice) {
     if (listPrice === '' || listPrice === null || listPrice === undefined) return null;
     if (targetPrice === '' || targetPrice === null || targetPrice === undefined) return null;
@@ -598,7 +602,7 @@
     if (!val) return null;
     if (val.startsWith('hk:')) {
       const item = HK_ITEMS.find((x) => 'hk:' + x.id === val);
-      return item ? hkListPrice(item.basePrice) : null;
+      return item ? Number(item.basePrice) : null;
     }
     const item = catalog.find((x) => x.id === val);
     if (!item || item.price === null || item.price === undefined) return null;
@@ -624,7 +628,7 @@
       groups.push(`<optgroup label="مقاسات أخرى">${others.map((it) => `<option value="${UI().escapeHtml(it.id)}">${UI().escapeHtml(it.size)} — ${UI().escapeHtml(it.description)} — ${UI().escapeHtml(it.voltage)} — ${formatMoney(it.price)}</option>`).join('')}</optgroup>`);
     }
     if (HK_ITEMS.length) {
-      groups.push(`<optgroup label="حياة كريمة">${HK_ITEMS.map((it) => `<option value="hk:${UI().escapeHtml(it.id)}">${UI().escapeHtml(it.size)} — ${UI().escapeHtml(it.voltage)} — ${formatMoney(hkListPrice(it.basePrice))}</option>`).join('')}</optgroup>`);
+      groups.push(`<optgroup label="حياة كريمة">${HK_ITEMS.map((it) => `<option value="hk:${UI().escapeHtml(it.id)}">${UI().escapeHtml(it.size)} — ${UI().escapeHtml(it.voltage)} — ${formatMoney(it.basePrice)}</option>`).join('')}</optgroup>`);
     }
     sel.innerHTML = `<option value="">— اختر المقاس —</option>${groups.join('')}`;
     const hasCurrent = current && [...sel.options].some((o) => o.value === current);
@@ -636,10 +640,15 @@
     const base = quickPickBasePrice();
     const target = $('offPctTargetPrice')?.value;
     const baseHint = $('offPctQuickBase');
+    const pickVal = $('offPctQuickSize')?.value || '';
     if (baseHint) {
-      baseHint.textContent = base !== null
-        ? `سعر اللستة للمقاس المختار: ${formatMoney(base)} ${offer?.currency || 'L.E'}`
-        : 'كل مقاسات لستة الأسعار الرسمية وحياة كريمة';
+      if (base !== null) {
+        baseHint.textContent = pickVal.startsWith('hk:')
+          ? `متوسط السعر (so) للمقاس المختار: ${formatMoney(base)} ${offer?.currency || 'L.E'}`
+          : `سعر اللستة للمقاس المختار: ${formatMoney(base)} ${offer?.currency || 'L.E'}`;
+      } else {
+        baseHint.textContent = 'كل مقاسات لستة الأسعار الرسمية وحياة كريمة';
+      }
     }
     const res = calcPctFromPrice(base === null ? '' : base, target);
     const out = formatPctResult(res);
@@ -659,7 +668,7 @@
       return;
     }
     tbody.innerHTML = offer.items.map((it, idx) => {
-      const list = itemListPrice(it);
+      const list = itemPctRefPrice(it);
       const target = it.targetPrice !== undefined && it.targetPrice !== null ? it.targetPrice : '';
       const res = calcPctFromPrice(list, target);
       const out = formatPctResult(res);
@@ -681,9 +690,12 @@
   function applyDerivedPercentToItem(idx) {
     const it = offer.items[idx];
     if (!it) return null;
-    const res = calcPctFromPrice(itemListPrice(it), it.targetPrice);
+    const res = calcPctFromPrice(itemPctRefPrice(it), it.targetPrice);
     if (!res) return null;
-    const pct = offer.discountMode === 'markup' ? res.pct : -res.pct;
+    const eff = itemListPrice(it);
+    if (!(eff > 0)) return null;
+    const internal = Number((((Number(it.targetPrice) - eff) / eff) * 100).toFixed(6));
+    const pct = offer.discountMode === 'markup' ? internal : -internal;
     it.discount = Number(pct.toFixed(6));
     it.manualUnitPrice = '';
     return res;
@@ -1457,7 +1469,7 @@
       if (!it) return;
       it.targetPrice = inp.value === '' ? '' : Number(inp.value);
       saveDraft();
-      const res = calcPctFromPrice(itemListPrice(it), it.targetPrice);
+      const res = calcPctFromPrice(itemPctRefPrice(it), it.targetPrice);
       const out = formatPctResult(res);
       const tr = inp.closest('tr');
       const diffTd = tr?.querySelector('[data-pct-diff]');
