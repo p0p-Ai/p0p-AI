@@ -2856,9 +2856,9 @@ a { color: var(--primary-text); }
                     <button type="button" class="seg-tab" data-offer-list="hk">قائمة حياة كريمة</button>
                   </div>
                   <div id="offHkPercentWrap" class="hidden" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px 10px;">
-                    <label for="offHkPercent" style="font-size:0.82rem;font-weight:800;color:var(--primary-text);">نسبة حياة كريمة المضافة</label>
-                    <input type="number" step="any" class="input" id="offHkPercent" value="2.2" style="width:96px;direction:ltr;text-align:center;font-weight:800;">
-                    <span class="hint" id="offHkPercentHint">السعر النهائي = الأساسي × (1 + النسبة)</span>
+                    <label for="offHkPercent" style="font-size:0.82rem;font-weight:800;color:var(--primary-text);">نسبة حياة كريمة المضافة (%)</label>
+                    <input type="number" step="any" class="input" id="offHkPercent" value="220" style="width:96px;direction:ltr;text-align:center;font-weight:800;">
+                    <span class="hint" id="offHkPercentHint">السعر النهائي = الأساسي × (1 + 220%) = ×3.2</span>
                   </div>
                 </div>
 
@@ -6399,9 +6399,10 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     { label: '9- Packing', value: 'التوريد بكر خشب ولفات' }
   ];
 
-  const DEFAULT_HK_PERCENT = 2.2;
+  const DEFAULT_HK_PERCENT = 220;
+  const HK_PERCENT_VERSION = 2;
 
-  // قائمة حياة كريمة (من شيت حياة كريمة.xlsx): السعر النهائي = السعر الأساسي × (1 + النسبة)
+  // قائمة حياة كريمة (من شيت حياة كريمة.xlsx): السعر النهائي = السعر الأساسي × (1 + النسبة ÷ 100)
   const HK_ITEMS = [
     { id: 'hk_1', size: '3X400', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 730 },
     { id: 'hk_2', size: '3X300', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 617 },
@@ -6431,7 +6432,19 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
   }
 
   function hkListPrice(basePrice) {
-    return Number(((Number(basePrice) || 0) * (1 + hkPercentValue())).toFixed(2));
+    return Number(((Number(basePrice) || 0) * (1 + hkPercentValue() / 100)).toFixed(2));
+  }
+
+  function upgradeLegacyHkPercent(obj) {
+    if (!obj || typeof obj !== 'object') return obj;
+    if (obj.hkPercentVersion !== HK_PERCENT_VERSION) {
+      const legacy = Number(obj.hkPercent);
+      if (obj.hkPercent !== undefined && Number.isFinite(legacy)) {
+        obj.hkPercent = Number((legacy * 100).toFixed(4));
+      }
+      obj.hkPercentVersion = HK_PERCENT_VERSION;
+    }
+    return obj;
   }
 
   function $(id) { return document.getElementById(id); }
@@ -6481,6 +6494,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       vatRate: 14,
       currency: 'L.E',
       hkPercent: DEFAULT_HK_PERCENT,
+      hkPercentVersion: HK_PERCENT_VERSION,
       items: [],
       terms: DEFAULT_TERMS.map((t) => ({ ...t }))
     };
@@ -6492,6 +6506,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
+          upgradeLegacyHkPercent(parsed);
           return {
             ...defaultOffer(),
             ...parsed,
@@ -6823,8 +6838,9 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
   function updateHkPercentHint() {
     const hint = $('offHkPercentHint');
     if (!hint) return;
-    const factor = 1 + hkPercentValue();
-    hint.textContent = `السعر النهائي = الأساسي × (1 + النسبة) = ×${Number(factor.toFixed(4))}`;
+    const pct = hkPercentValue();
+    const factor = 1 + pct / 100;
+    hint.textContent = `السعر النهائي = الأساسي × (1 + ${Number(pct.toFixed(4))}%) = ×${Number(factor.toFixed(4))}`;
   }
 
   function renderHkPicker() {
@@ -7199,7 +7215,8 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
           if (loadBtn) {
             const found = hist.find((x) => x.id === loadBtn.dataset.loadHist);
             if (found) {
-              offer = { ...defaultOffer(), ...found.data };
+              const data = upgradeLegacyHkPercent(JSON.parse(JSON.stringify(found.data)));
+              offer = { ...defaultOffer(), ...data };
               saveDraft();
               renderAll();
               UI().closeModal();

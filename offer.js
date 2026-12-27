@@ -33,9 +33,10 @@
     { label: '9- Packing', value: 'التوريد بكر خشب ولفات' }
   ];
 
-  const DEFAULT_HK_PERCENT = 2.2;
+  const DEFAULT_HK_PERCENT = 220;
+  const HK_PERCENT_VERSION = 2;
 
-  // قائمة حياة كريمة (من شيت حياة كريمة.xlsx): السعر النهائي = السعر الأساسي × (1 + النسبة)
+  // قائمة حياة كريمة (من شيت حياة كريمة.xlsx): السعر النهائي = السعر الأساسي × (1 + النسبة ÷ 100)
   const HK_ITEMS = [
     { id: 'hk_1', size: '3X400', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 730 },
     { id: 'hk_2', size: '3X300', description: 'AL/XLPE/STA/PVC', voltage: '18/30', unit: 'MT', basePrice: 617 },
@@ -65,7 +66,19 @@
   }
 
   function hkListPrice(basePrice) {
-    return Number(((Number(basePrice) || 0) * (1 + hkPercentValue())).toFixed(2));
+    return Number(((Number(basePrice) || 0) * (1 + hkPercentValue() / 100)).toFixed(2));
+  }
+
+  function upgradeLegacyHkPercent(obj) {
+    if (!obj || typeof obj !== 'object') return obj;
+    if (obj.hkPercentVersion !== HK_PERCENT_VERSION) {
+      const legacy = Number(obj.hkPercent);
+      if (obj.hkPercent !== undefined && Number.isFinite(legacy)) {
+        obj.hkPercent = Number((legacy * 100).toFixed(4));
+      }
+      obj.hkPercentVersion = HK_PERCENT_VERSION;
+    }
+    return obj;
   }
 
   function $(id) { return document.getElementById(id); }
@@ -115,6 +128,7 @@
       vatRate: 14,
       currency: 'L.E',
       hkPercent: DEFAULT_HK_PERCENT,
+      hkPercentVersion: HK_PERCENT_VERSION,
       items: [],
       terms: DEFAULT_TERMS.map((t) => ({ ...t }))
     };
@@ -126,6 +140,7 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
+          upgradeLegacyHkPercent(parsed);
           return {
             ...defaultOffer(),
             ...parsed,
@@ -457,8 +472,9 @@
   function updateHkPercentHint() {
     const hint = $('offHkPercentHint');
     if (!hint) return;
-    const factor = 1 + hkPercentValue();
-    hint.textContent = `السعر النهائي = الأساسي × (1 + النسبة) = ×${Number(factor.toFixed(4))}`;
+    const pct = hkPercentValue();
+    const factor = 1 + pct / 100;
+    hint.textContent = `السعر النهائي = الأساسي × (1 + ${Number(pct.toFixed(4))}%) = ×${Number(factor.toFixed(4))}`;
   }
 
   function renderHkPicker() {
@@ -833,7 +849,8 @@
           if (loadBtn) {
             const found = hist.find((x) => x.id === loadBtn.dataset.loadHist);
             if (found) {
-              offer = { ...defaultOffer(), ...found.data };
+              const data = upgradeLegacyHkPercent(JSON.parse(JSON.stringify(found.data)));
+              offer = { ...defaultOffer(), ...data };
               saveDraft();
               renderAll();
               UI().closeModal();
