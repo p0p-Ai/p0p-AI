@@ -3314,6 +3314,8 @@ a { color: var(--primary-text); }
                   <option value="Ahmed ElSarkawy">Ahmed ElSarkawy</option>
                   <option value="Karim Maher">Karim Maher</option>
                   <option value="Badr Youssef">Badr Youssef</option>
+                  <option value="Marina">Marina</option>
+                  <option value="Abdalhamed">Abdalhamed</option>
                 </select>
               </div>
 
@@ -3328,8 +3330,8 @@ a { color: var(--primary-text); }
               </div>
 
               <div class="field">
-                <label for="colDate">Collection Date <span style="font-size:11px;color:#64748b;">(يدوياً)</span></label>
-                <input type="date" class="input" id="colDate" style="direction:ltr;text-align:left;">
+                <label for="colDate">Collection Date <span style="font-size:11px;color:#64748b;">(يوم/شهر/سنة)</span></label>
+                <input type="text" class="input" id="colDate" placeholder="1/1/2026" inputmode="numeric" style="direction:ltr;text-align:left;">
               </div>
 
               <div class="field">
@@ -14084,11 +14086,11 @@ window.P0P.Collections = (function () {
     try {
       const prompt = [
         'Analyze this bank cheque image carefully.',
-        'Look at the colored highlighted boxes drawn on the cheque:',
-        '1. YELLOW highlighted box -> extract the text into "directedToMe" (beneficiary / Pay To name, keep Arabic or English exactly as written).',
-        '2. BLUE highlighted box -> extract the numeric amount into "amount" (e.g. "407,698.20").',
-        '3. BLACK highlighted box -> extract the company / account holder name into "companyName" (exact text).',
-        'If no colored boxes are visible, infer the same three fields from the standard cheque layout.',
+        'The image will usually NOT have any colored boxes drawn on it, so read the standard cheque positions directly:',
+        '1. "directedToMe": the beneficiary / "Pay To" / "إدفعوا بموجب هذا الشيك إلى" line in the middle-right area (e.g., Arabic company name like "الكابلات الكهربائية المصرية"). Keep Arabic or English exactly as written.',
+        '2. "amount": the numeric amount inside the box on the right side next to EGP (e.g., "407,698.20").',
+        '3. "companyName": the issuing company / account holder name printed on the bottom-left side below the A/C number (e.g., "ORASCOM CONSTUCTION").',
+        'If colored boxes are drawn on the cheque, prioritize: YELLOW -> directedToMe, BLUE -> amount, BLACK -> companyName.',
         'Return ONLY a valid JSON object with keys: "directedToMe", "amount", "companyName". No markdown, no extra text.'
       ].join('\n');
 
