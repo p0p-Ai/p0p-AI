@@ -3266,6 +3266,7 @@ a { color: var(--primary-text); }
             </div>
             <div class="toolbar-row" style="gap:8px;">
               <button type="button" class="btn btn-excel" id="btnColExportExcel">تصدير Excel (.xlsx)</button>
+              <button type="button" class="btn btn-primary" id="btnColExportPdf">تصدير PDF</button>
               <button type="button" class="btn btn-sm" id="btnColClearAll" style="color:#dc2626;">مسح الجدول</button>
             </div>
           </div>
@@ -3274,6 +3275,13 @@ a { color: var(--primary-text); }
             <div class="card-head" style="margin-bottom:12px;">
               <h3>إضافة شيك جديد</h3>
               <span class="badge" id="colAiStatus" style="display:none;"></span>
+            </div>
+
+            <!-- Inline Gemini API Key Bar -->
+            <div style="margin-bottom:14px;padding:10px 12px;border-radius:10px;background:var(--surface-2,#f8fafc);border:1px solid var(--border,#cbd5e1);display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label for="colGeminiKey" style="font-size:13px;font-weight:600;white-space:nowrap;">مفتاح Gemini API:</label>
+              <input type="password" class="input" id="colGeminiKey" placeholder="الصق المفتاح هنا لتفعيل التحليل التلقائي..." style="flex:1;min-width:200px;direction:ltr;text-align:left;padding:6px 10px;">
+              <button type="button" class="btn btn-sm btn-primary" id="btnColSaveKey">حفظ المفتاح</button>
             </div>
 
             <!-- Add Image Button -->
@@ -3342,9 +3350,9 @@ a { color: var(--primary-text); }
           </div>
 
           <!-- Live Excel Sheet Preview Table -->
-          <div class="card">
+          <div class="card" id="colExcelSheetWrap">
             <div class="card-head" style="margin-bottom:12px;">
-              <h3>معاينة شيت الإكسيل (تحديث تلقائي)</h3>
+              <h3>شيت الإكسيل المباشر (تحديث تلقائي)</h3>
               <span class="hint" id="colSummaryLabel">0 سجل</span>
             </div>
             <div style="overflow-x:auto;">
@@ -14113,8 +14121,23 @@ window.P0P.Collections = (function () {
       if (parsed.amount && $('colAmount')) $('colAmount').value = String(parsed.amount).trim();
       if (parsed.companyName && $('colCompanyName')) $('colCompanyName').value = String(parsed.companyName).trim();
 
-      setStatus('تم استخراج البيانات من الصورة بنجاح', 'ok');
-      toast('تم تحليل الشيك وتعبئة الخانات المحددة بالألوان تلقائياً.', 'ok');
+      // Add the analyzed row directly into the live Excel sheet below
+      const autoRow = {
+        salesName: ($('colSalesName')?.value || '').trim(),
+        companyName: ($('colCompanyName')?.value || '').trim(),
+        amount: ($('colAmount')?.value || '').trim(),
+        collectionDate: ($('colDate')?.value || '').trim(),
+        directedToMe: ($('colDirectedToMe')?.value || '').trim(),
+        orderStatus: ($('colOrderStatus')?.value || '').trim(),
+      };
+      if (autoRow.companyName || autoRow.amount || autoRow.directedToMe) {
+        rows.push(autoRow);
+        saveRows();
+        renderTable();
+      }
+
+      setStatus('تم التحليل والإضافة تلقائياً إلى الشيت', 'ok');
+      toast('تم تحليل الشيك وإضافة البيانات تلقائياً إلى شيت الإكسيل بالأسفل.', 'ok');
     } catch (err) {
       setStatus('تعذّر التحليل التلقائي', 'error');
       toast('حدث خطأ أثناء تحليل الصورة: ' + err.message, 'error');
@@ -14148,6 +14171,61 @@ window.P0P.Collections = (function () {
     toast('تم تصدير ملف Excel بنجاح.', 'ok');
   }
 
+  function exportToPdf() {
+    if (!rows.length) {
+      toast('لا توجد بيانات لتصديرها إلى PDF.', 'error');
+      return;
+    }
+    const dateTag = new Date().toISOString().slice(0, 10);
+    const pdfRows = rows.map((r) => '<tr>' +
+      '<td style="padding:8px;border:1px solid #cbd5e1;">' + escapeHtml(r.salesName) + '</td>' +
+      '<td style="padding:8px;border:1px solid #cbd5e1;">' + escapeHtml(r.companyName) + '</td>' +
+      '<td style="padding:8px;border:1px solid #cbd5e1;">' + escapeHtml(r.amount) + '</td>' +
+      '<td style="padding:8px;border:1px solid #cbd5e1;">' + escapeHtml(r.collectionDate) + '</td>' +
+      '<td style="padding:8px;border:1px solid #cbd5e1;direction:auto;">' + escapeHtml(r.directedToMe) + '</td>' +
+      '<td style="padding:8px;border:1px solid #cbd5e1;direction:auto;">' + escapeHtml(r.orderStatus) + '</td>' +
+    '</tr>').join('');
+
+    const container = document.createElement('div');
+    container.style.cssText = 'padding:16px;font-family:Arial,Tahoma,sans-serif;color:#0f172a;background:#fff;direction:ltr;';
+    container.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:2px solid #0f766e;padding-bottom:8px;">' +
+        '<h2 style="margin:0;font-size:18px;color:#0f766e;">Collections Report — تقرير التحصيلات</h2>' +
+        '<span style="font-size:12px;color:#475569;">Date: ' + dateTag + ' | Total Rows: ' + rows.length + '</span>' +
+      '</div>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;">' +
+        '<thead><tr style="background:#f1f5f9;">' +
+          '<th style="padding:8px;border:1px solid #cbd5e1;">Sales Name</th>' +
+          '<th style="padding:8px;border:1px solid #cbd5e1;">Company Name</th>' +
+          '<th style="padding:8px;border:1px solid #cbd5e1;">Amount</th>' +
+          '<th style="padding:8px;border:1px solid #cbd5e1;">Collection date</th>' +
+          '<th style="padding:8px;border:1px solid #cbd5e1;">Directed to me</th>' +
+          '<th style="padding:8px;border:1px solid #cbd5e1;">Order status</th>' +
+        '</tr></thead>' +
+        '<tbody>' + pdfRows + '</tbody>' +
+      '</table>';
+
+    if (window.html2pdf) {
+      window.html2pdf()
+        .set({
+          margin: 10,
+          filename: 'Collections_Report_' + dateTag + '.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+        })
+        .from(container)
+        .save()
+        .then(() => toast('تم تصدير ملف PDF بنجاح.', 'ok'))
+        .catch(() => {
+          toast('تعذّر التصدير المباشر، سيتم فتح نافذة الطباعة لحفظ PDF.', 'info');
+          window.print();
+        });
+    } else {
+      window.print();
+    }
+  }
+
   function init() {
     loadRows();
     renderTable();
@@ -14176,6 +14254,25 @@ window.P0P.Collections = (function () {
     if ($('btnColAddRow')) $('btnColAddRow').addEventListener('click', addRowFromForm);
     if ($('btnColResetForm')) $('btnColResetForm').addEventListener('click', resetForm);
     if ($('btnColExportExcel')) $('btnColExportExcel').addEventListener('click', exportToExcel);
+    if ($('btnColExportPdf')) $('btnColExportPdf').addEventListener('click', exportToPdf);
+    const keyInput = $('colGeminiKey');
+    const btnSaveKey = $('btnColSaveKey');
+    if (keyInput) {
+      const existing = getGeminiSettings().apiKey;
+      if (existing) keyInput.value = existing;
+    }
+    if (btnSaveKey && keyInput) {
+      btnSaveKey.addEventListener('click', () => {
+        const val = keyInput.value.trim();
+        try {
+          const s = JSON.parse(localStorage.getItem('p0p_settings_v1') || '{}');
+          s.geminiKey = val;
+          localStorage.setItem('p0p_settings_v1', JSON.stringify(s));
+        } catch (_) {}
+        if ($('settingGeminiKey')) $('settingGeminiKey').value = val;
+        toast(val ? 'تم حفظ مفتاح Gemini API بنجاح!' : 'تم مسح المفتاح.', val ? 'ok' : 'info');
+      });
+    }
     if ($('btnColClearAll')) {
       $('btnColClearAll').addEventListener('click', () => {
         if (!rows.length) return;
