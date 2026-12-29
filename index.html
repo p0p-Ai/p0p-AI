@@ -14118,7 +14118,7 @@ window.P0P.Collections = (function () {
         }
         const errText = await attempt.text().catch(() => '');
         lastErr = 'HTTP ' + attempt.status + (errText ? ' - ' + errText.slice(0, 140) : '');
-        if (attempt.status !== 404) break;
+        if (attempt.status !== 404 && attempt.status !== 503 && attempt.status !== 429) break;
       }
 
       if (!res) {
