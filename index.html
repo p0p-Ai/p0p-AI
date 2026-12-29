@@ -14092,24 +14092,35 @@ window.P0P.Collections = (function () {
         'Return ONLY a valid JSON object with keys: "directedToMe", "amount", "companyName". No markdown, no extra text.'
       ].join('\n');
 
-      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              { text: prompt },
-              { inline_data: { mime_type: currentImageMime || 'image/jpeg', data: base64Data } }
-            ]
-          }],
-          generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
-        })
-      });
+      const candidateModels = [...new Set(['gemini-2.0-flash', 'gemini-flash-latest', model, 'gemini-2.5-flash'].filter(Boolean))];
+      let res = null;
+      let lastErr = '';
+      for (const m of candidateModels) {
+        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent?key=' + encodeURIComponent(apiKey);
+        const attempt = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: currentImageMime || 'image/jpeg', data: base64Data } }
+              ]
+            }],
+            generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+          })
+        });
+        if (attempt.ok) {
+          res = attempt;
+          break;
+        }
+        const errText = await attempt.text().catch(() => '');
+        lastErr = 'HTTP ' + attempt.status + (errText ? ' - ' + errText.slice(0, 140) : '');
+        if (attempt.status !== 404) break;
+      }
 
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        throw new Error('HTTP ' + res.status + (errText ? ' - ' + errText.slice(0, 120) : ''));
+      if (!res) {
+        throw new Error(lastErr || 'تعذّر الوصول إلى نموذج Gemini متاح');
       }
 
       const data = await res.json();
