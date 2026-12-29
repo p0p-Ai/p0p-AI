@@ -14094,7 +14094,15 @@ window.P0P.Collections = (function () {
         'Return ONLY a valid JSON object with keys: "directedToMe", "amount", "companyName". No markdown, no extra text.'
       ].join('\n');
 
-      const candidateModels = [...new Set(['gemini-2.0-flash', 'gemini-flash-latest', model, 'gemini-2.5-flash'].filter(Boolean))];
+      const candidateModels = [...new Set([
+        'gemini-2.0-flash-lite',
+        'gemini-2.0-flash',
+        'gemini-1.5-flash',
+        'gemini-1.5-flash-8b',
+        'gemini-flash-latest',
+        model,
+        'gemini-2.5-flash'
+      ].filter(Boolean))];
       let res = null;
       let lastErr = '';
       for (const m of candidateModels) {
