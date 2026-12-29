@@ -27,6 +27,7 @@
     { label: '1- Delivery Period', value: 'خلال 2-3 شهور من استلام امر التوريد والدفعه المقدمة' },
     { label: '2- Delivery Place', value: 'التسليم مخازننا' },
     { label: '3- Payment', value: '50% دفعه مقدمة & 50% عند الاستلام' },
+    { label: '4- Price', value: 'الأسعار غير شامله ضريبه القيمه المضافه' },
     { label: '5- Warranty', value: 'الضمان 12 شهر من الاستلام' },
     { label: '6- Validity', value: '48 ساعة' },
     { label: '7- Lengths', value: 'الاطوال +او - 5%' },
