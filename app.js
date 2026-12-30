@@ -1057,6 +1057,12 @@
     });
 
     // Selection bar
+    $('btnSelAll')?.addEventListener('click', () => {
+      document.querySelectorAll('#fileGrid .file-card').forEach((card) => {
+        if (card.dataset.fileId) state.selectedIds.add(card.dataset.fileId);
+      });
+      renderLibrary();
+    });
     $('btnSelClear')?.addEventListener('click', () => { state.selectedIds.clear(); renderLibrary(); });
     $('btnSelToReport')?.addEventListener('click', () => {
       state.reportSelectedIds = new Set(state.selectedIds);
