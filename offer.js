@@ -477,7 +477,7 @@
               return `
                 <tr class="${isPay ? 'ece-t-tall' : ''}">
                   <td class="ece-t-lbl">${esc(t.label)}</td>
-                  <td class="ece-t-val">${esc(t.value)}</td>
+                  <td class="ece-t-val">${esc(t.value).replace(/ +/g, '&nbsp;&nbsp;')}</td>
                 </tr>
               `;
             }).join('')}
@@ -640,7 +640,7 @@
     const termRows = slots.map((s) => `
             <tr>
               <td class="gpi-term-lbl">${esc(s.labelOverride || s.label)}</td>
-              <td class="gpi-term-val" colspan="7">${esc(s.value === null ? s.defaultValue : s.value)}</td>
+              <td class="gpi-term-val" colspan="7">${esc(s.value === null ? s.defaultValue : s.value).replace(/ +/g, '&nbsp;&nbsp;')}</td>
             </tr>`).join('');
     const page3 = `
       <div class="ece-page gpi-page gpi-page-3">
