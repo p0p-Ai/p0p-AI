@@ -216,7 +216,7 @@
     } catch { return []; }
   }
 
-  function saveOfferToHistory() {
+  function saveOfferToHistory(silent = false) {
     const list = loadHistory();
     const entry = {
       id: 'off_' + Date.now().toString(36),
@@ -227,7 +227,7 @@
     };
     list.unshift(entry);
     localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 25)));
-    UI().toast('تم حفظ العرض في سجل العروض!');
+    if (!silent) UI().toast('تم حفظ العرض في سجل العروض!');
   }
 
   function applyPct(base, pct) {
@@ -2272,9 +2272,14 @@
     $('btnOffPrintPdf')?.addEventListener('click', printOfferPDF);
     $('btnOffDownloadPdf')?.addEventListener('click', downloadOfferPDF);
     $('btnOffExportExcel')?.addEventListener('click', exportOfferExcel);
+    $('btnOffEditExcel')?.addEventListener('click', openImportOfferModal);
     $('btnOffSaveLib')?.addEventListener('click', async () => {
+      saveOfferToHistory(true);
       const res = await exportOfferExcel();
-      if (!res || !res.buffer) return;
+      if (!res || !res.buffer) {
+        UI().toast('تم حفظ العرض في السجل (تعذّر حفظ ملف Excel في المكتبة حالياً).', 'warn');
+        return;
+      }
       const analysis = await window.P0P.Parsers.analyzeFile({ kind: 'excel', ext: res.ext, name: res.filename }, res.buffer);
       await window.P0P.DB.saveFile({
         name: res.filename, ext: res.ext, kind: 'excel', mime: res.mime, size: res.blob.size,
@@ -2282,7 +2287,213 @@
         reportDate: offer.date || UI().todayISO(), source: 'generated', buffer: res.buffer, analysis
       });
       if (window.P0P.refreshLibrary) await window.P0P.refreshLibrary();
-      UI().toast('تم حفظ عرض السعر في مكتبة p0p وتحميل نسخة منه!');
+      UI().toast('تم حفظ عرض السعر في مكتبة p0p وفي السجل بنجاح!');
+    });
+  }
+
+  function parseImportedDateToISO(val) {
+    if (val === null || val === undefined || val === '') return UI().todayISO();
+    const s = String(val).trim();
+    const iso = UI().dmyToISO ? UI().dmyToISO(s) : '';
+    if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+    if (m) {
+      const y = m[3].length === 2 ? '20' + m[3] : m[3];
+      return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    return UI().todayISO();
+  }
+
+  function parseOfferFromWorkbook(wb, filename) {
+    const XLSX = window.XLSX;
+    const names = wb.SheetNames || [];
+    const findSheet = (re, fallbackIdx) => {
+      const found = names.find((n) => re.test(n));
+      return found ? wb.Sheets[found] : (names[fallbackIdx] ? wb.Sheets[names[fallbackIdx]] : null);
+    };
+    const toRows = (ws) => ws ? XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' }) : [];
+
+    const wsInfo = findSheet(/info|information/i, 0);
+    const wsPrice = findSheet(/price/i, 1);
+    const wsTerms = findSheet(/term/i, 2);
+
+    const rowsInfo = toRows(wsInfo);
+    const rowsPrice = toRows(wsPrice);
+    const rowsTerms = toRows(wsTerms);
+
+    const imported = defaultOffer();
+    imported.fileName = String(filename || '').replace(/\.(xlsx?|xlsm|csv)$/i, '').trim();
+
+    let detectedMode = mode;
+    const allInfoText = rowsInfo.flat().map((v) => String(v || '')).join(' ');
+    if (/SAF-08-02-02|GPI/i.test(allInfoText) || /GPI/i.test(filename || '')) {
+      detectedMode = 'gpi';
+    } else if (/CR\.F-08-02-02|Electro Cable/i.test(allInfoText)) {
+      detectedMode = 'ece';
+    }
+
+    // Parse Sheet 1: Information
+    for (let r = 0; r < rowsInfo.length; r++) {
+      const row = rowsInfo[r] || [];
+      const firstCell = String(row[0] ?? '').trim();
+      const firstNorm = firstCell.toLowerCase().replace(/[:\s]+/g, '');
+      const val = row.slice(1).map((v) => String(v ?? '').trim()).find((v) => v !== '') || '';
+      if (firstNorm === 'to') imported.to = val;
+      else if (firstNorm === 'attention') imported.attention = val;
+      else if (firstNorm === 'date') imported.date = parseImportedDateToISO(val);
+      else if (firstNorm === 'subject') imported.subject = val;
+      else if (firstNorm === 'ref') imported.ref = val;
+      else if (/dear\s*sir/i.test(firstCell)) {
+        for (let k = r + 1; k < Math.min(r + 6, rowsInfo.length); k++) {
+          const ltr = String((rowsInfo[k] || []).find((v) => String(v || '').trim().length > 20) || '').trim();
+          if (ltr) { imported.letter = ltr; break; }
+        }
+      }
+      // Signatures row
+      const rowJoined = row.map((v) => String(v || '')).join(' ');
+      if (/account\s*sales|private\s*sales|commercial\s*manager/i.test(rowJoined)) {
+        const nextRow = rowsInfo[r + 1] || [];
+        row.forEach((cellVal, cIdx) => {
+          const lbl = String(cellVal || '').trim();
+          const name = String(nextRow[cIdx] || '').trim();
+          if (/account\s*sales/i.test(lbl)) { imported.salesTitle = lbl; if (name) imported.salesName = name; }
+          else if (/private\s*sales/i.test(lbl)) { imported.managerTitle = lbl; if (name) imported.managerName = name; }
+          else if (/commercial\s*manager/i.test(lbl)) { imported.commercialTitle = lbl; if (name) imported.commercialName = name; }
+        });
+      }
+    }
+
+    // Parse Sheet 2: Price items
+    let headerIdx = -1;
+    for (let r = 0; r < rowsPrice.length; r++) {
+      const rowText = (rowsPrice[r] || []).map((v) => String(v || '').toLowerCase()).join('|');
+      if (rowText.includes('size') && (rowText.includes('qty') || rowText.includes('description'))) {
+        headerIdx = r;
+        break;
+      }
+    }
+    const items = [];
+    let foundVatRow = false;
+    let parsedVatRate = imported.vatRate;
+    if (headerIdx >= 0) {
+      for (let r = headerIdx + 1; r < rowsPrice.length; r++) {
+        const row = rowsPrice[r] || [];
+        const joined = row.map((v) => String(v || '').trim()).join(' ');
+        if (!joined) continue;
+        if (/total\s+excluding\s+vat/i.test(joined)) continue;
+        if (/total\s+including\s+vat/i.test(joined)) {
+          foundVatRow = true;
+          const m = joined.match(/(\d+(?:\.\d+)?)\s*%/);
+          if (m) parsedVatRate = Number(m[1]);
+          continue;
+        }
+        if (/^(CR\.F-|SAF-)/i.test(joined) || /page\s+\d+\s+of\s+\d+/i.test(joined)) break;
+        const size = String(row[1] ?? '').trim();
+        const desc = String(row[2] ?? '').trim();
+        if (!size && !desc) continue;
+        const voltage = String(row[3] ?? '').trim();
+        const unit = String(row[4] ?? '').trim() || 'Mt';
+        const qty = Number(String(row[5] ?? '0').replace(/,/g, '')) || 0;
+        const unitPrice = Number(String(row[6] ?? '0').replace(/,/g, ''));
+        const listPriceRaw = row[8];
+        const targetRaw = row[10];
+        const discRaw = row[11];
+        const hasList = listPriceRaw !== '' && listPriceRaw !== null && listPriceRaw !== undefined && Number.isFinite(Number(listPriceRaw));
+        const hasDisc = discRaw !== '' && discRaw !== null && discRaw !== undefined && Number.isFinite(Number(discRaw));
+        const hasTarget = targetRaw !== '' && targetRaw !== null && targetRaw !== undefined && Number.isFinite(Number(targetRaw));
+        const upVal = Number.isFinite(unitPrice) ? unitPrice : 0;
+        items.push({
+          size,
+          description: desc,
+          voltage,
+          unit,
+          qty,
+          listPrice: hasList ? Number(listPriceRaw) : upVal,
+          discount: hasDisc ? Number(discRaw) : 0,
+          targetPrice: hasTarget ? Number(targetRaw) : '',
+          manualUnitPrice: upVal
+        });
+      }
+      imported.vatEnabled = foundVatRow;
+      imported.vatRate = parsedVatRate;
+    }
+    imported.items = items;
+
+    // Parse Sheet 3: Terms & Conditions
+    const terms = [];
+    for (let r = 0; r < rowsTerms.length; r++) {
+      const row = rowsTerms[r] || [];
+      const lbl = String(row[0] ?? '').trim();
+      if (!lbl) continue;
+      if (/terms\s*&\s*conditions/i.test(lbl)) continue;
+      if (/page\s+\d+\s+of\s+\d+/i.test(lbl)) continue;
+      if (/^(CR\.F-|SAF-)/i.test(lbl)) continue;
+      const val = row.slice(1).map((v) => String(v ?? '').trim()).find((v) => v !== '') || '';
+      terms.push({ label: lbl, value: val });
+    }
+    if (terms.length) imported.terms = terms;
+
+    return { imported, detectedMode };
+  }
+
+  function openImportOfferModal() {
+    UI().openModal({
+      title: 'تعديل عرض سعر من ملف Excel',
+      body: `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <p style="margin:0;font-size:0.9rem;color:var(--text-muted);line-height:1.6;">
+            اختر شيت الإكسيل الخاص بعرض السعر (ECE أو GPI) ليتم استيراد <strong>العرض بالكامل</strong> داخل التطبيق (بيانات العميل، التوقيعات، جدول المقاسات والكميات والأسعار، الضريبة، والشروط والأحكام) وكأنك تنشئه من جديد، مع إمكانية التعديل عليه بالكامل.
+          </p>
+          <input type="file" id="offImportExcelInput" accept=".xlsx,.xls,.xlsm,.csv" class="input" style="padding:12px;cursor:pointer;">
+          <div id="offImportExcelStatus" style="font-size:0.84rem;color:var(--text-soft);"></div>
+        </div>
+      `,
+      footer: `
+        <button type="button" class="btn" data-modal-close>إلغاء</button>
+        <button type="button" class="btn btn-primary" id="btnOffImportExcelDo">استيراد العرض للتعديل</button>
+      `,
+      onOpen: (m) => {
+        const input = m.querySelector('#offImportExcelInput');
+        const status = m.querySelector('#offImportExcelStatus');
+        const btn = m.querySelector('#btnOffImportExcelDo');
+        btn.onclick = async () => {
+          const file = input?.files?.[0];
+          if (!file) {
+            UI().toast('اختر ملف Excel أولاً.', 'warn');
+            return;
+          }
+          if (!window.XLSX) {
+            status.textContent = 'جاري تحميل مكتبة قراءة Excel...';
+            try { if (window.P0P.Parsers?.reloadMissingLibs) await window.P0P.Parsers.reloadMissingLibs(); } catch {}
+          }
+          if (!window.XLSX) {
+            UI().toast('تعذّر تحميل مكتبة قراءة Excel — اتصل بالإنترنت وأعد المحاولة.', 'error');
+            return;
+          }
+          try {
+            status.textContent = 'جاري قراءة واستيراد بيانات العرض...';
+            const buf = await file.arrayBuffer();
+            const wb = window.XLSX.read(buf, { type: 'array' });
+            const { imported, detectedMode } = parseOfferFromWorkbook(wb, file.name);
+            if (detectedMode !== mode) {
+              saveDraft();
+              mode = detectedMode;
+              updateModeUI();
+              syncModeNav();
+            }
+            offer = imported;
+            saveDraft();
+            renderAll();
+            setStep(1);
+            UI().closeModal();
+            UI().toast(`تم استيراد العرض (${imported.items.length} بند) — يمكنك الآن التعديل عليه بالكامل!`);
+          } catch (err) {
+            status.textContent = '';
+            UI().toast('تعذّر قراءة ملف Excel: ' + (err && err.message ? err.message : err), 'error', 5000);
+          }
+        };
+      }
     });
   }
 
