@@ -1714,7 +1714,11 @@ a { color: var(--primary-text); }
   vertical-align: middle;
 }
 .gpi-doc .gpi-info-table .gpi-i-lbl { text-align: right; white-space: nowrap; }
-.gpi-doc .gpi-info-table .gpi-i-val { text-align: left; }
+.gpi-doc .gpi-info-table .gpi-i-val {
+  text-align: left;
+  unicode-bidi: plaintext;
+  word-spacing: 0.25em;
+}
 .gpi-doc .gpi-box {
   border-left: 2px solid #000000;
   border-right: 2px solid #000000;
@@ -1737,13 +1741,18 @@ a { color: var(--primary-text); }
   line-height: 1.45;
 }
 .gpi-doc .gpi-sig-table td {
-  padding: 1px 4px !important;
+  padding: 2px 6px !important;
   text-align: center;
-  line-height: 1.25;
+  line-height: 1.3;
   font-size: 10.5pt !important;
   font-weight: 400 !important;
+  white-space: nowrap;
 }
-.gpi-doc .gpi-sig-table td.gpi-sig-n { font-size: 10pt !important; }
+.gpi-doc .gpi-sig-table td.gpi-sig-n {
+  font-size: 10pt !important;
+  unicode-bidi: plaintext;
+  word-spacing: 0.25em;
+}
 
 /* GPI page 2 — Price */
 .gpi-doc .gpi-price-table th,
@@ -2009,6 +2018,7 @@ a { color: var(--primary-text); }
   color: #16365c;
   font-size: 11pt;
   unicode-bidi: plaintext;
+  word-spacing: 0.25em;
 }
 
 .ece-letter {
@@ -2045,12 +2055,20 @@ a { color: var(--primary-text); }
   font-weight: 400;
   color: #16365c;
   margin-bottom: 8px;
+  white-space: nowrap;
+}
+.ece-doc .ar-txt {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: 'Times New Roman', 'Traditional Arabic', 'Segoe UI', serif;
+  word-spacing: 0.35em;
 }
 .ece-sig-name {
   font-size: 11pt;
   color: #16365c;
   font-weight: 400;
   unicode-bidi: plaintext;
+  white-space: nowrap;
 }
 
 .ece-page1-bottom {
@@ -7234,16 +7252,21 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
       sigs.push({ title: offer.commercialTitle || 'Commercial manager', name: offer.commercialName || '' });
     }
 
+    const arSpace = (v) => {
+      const s = esc(v);
+      return /[\u0600-\u06FF]/.test(s) ? `<span dir="rtl" class="ar-txt">${s.replace(/ +/g, '&nbsp;&nbsp;')}</span>` : s;
+    };
+
     const page1 = `
       <div class="ece-page">
         ${buildHeaderHTML('default')}
         <div class="ece-cover-title">Commercial Offer</div>
         <table class="ece-meta-table">
           <tbody>
-            <tr><td class="ece-lbl">TO:</td><td class="ece-val">${esc(offer.to)}</td></tr>
-            <tr><td class="ece-lbl">Attention:</td><td class="ece-val">${esc(offer.attention)}</td></tr>
+            <tr><td class="ece-lbl">TO:</td><td class="ece-val">${arSpace(offer.to)}</td></tr>
+            <tr><td class="ece-lbl">Attention:</td><td class="ece-val">${arSpace(offer.attention)}</td></tr>
             <tr><td class="ece-lbl">Date</td><td class="ece-val">${esc(dateStr)}</td></tr>
-            <tr><td class="ece-lbl">Subject</td><td class="ece-val">${esc(offer.subject)}</td></tr>
+            <tr><td class="ece-lbl">Subject</td><td class="ece-val">${arSpace(offer.subject)}</td></tr>
             <tr><td class="ece-lbl">Ref:</td><td class="ece-val">${esc(offer.ref)}</td></tr>
           </tbody>
         </table>
@@ -7255,7 +7278,7 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
           ${sigs.map((s) => `
             <div class="ece-sig">
               <div class="ece-sig-title">${esc(s.title)}</div>
-              <div class="ece-sig-name">${esc(s.name)}</div>
+              <div class="ece-sig-name">${arSpace(s.name)}</div>
             </div>
           `).join('')}
         </div>
@@ -7376,9 +7399,14 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
     `;
     const txtOr = (v, d) => String(v ?? '').trim() || d;
 
+    const arSpace = (v) => {
+      const s = esc(v);
+      return /[\u0600-\u06FF]/.test(s) ? `<span dir="rtl" class="ar-txt">${s.replace(/ +/g, '&nbsp;&nbsp;')}</span>` : s;
+    };
+
     /* Page 1 — Information */
     const infoRow = (label, val) => `
-            <tr><td class="gpi-i-lbl">${esc(label)}</td><td class="gpi-i-val" colspan="8">${esc(val || '')}</td></tr>`;
+            <tr><td class="gpi-i-lbl">${esc(label)}</td><td class="gpi-i-val" colspan="8">${arSpace(val || '')}</td></tr>`;
     const gpiCols = `
             <colgroup>
               <col style="width:11.96%"><col style="width:21.2%"><col style="width:8.32%"><col style="width:8.32%"><col style="width:8.32%"><col style="width:9.23%"><col style="width:9.23%"><col style="width:15.09%"><col style="width:8.33%">
@@ -7402,23 +7430,20 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
           <div class="gpi-box-gap-2"></div>
           <div class="gpi-letter">${esc(offer.letter || company.letter || DEFAULT_COMPANY.letter)}</div>
           <div class="gpi-box-fill"></div>
-          <table class="gpi-sig-table">${gpiCols}
+          <table class="gpi-sig-table">
+            <colgroup>
+              <col style="width:36%"><col style="width:34%"><col style="width:30%">
+            </colgroup>
             <tbody>
               <tr>
-                <td class="gpi-sig-t" colspan="3">${esc(txtOr(offer.salesTitle, 'Account Sales Manager'))}</td>
-                <td></td>
-                <td class="gpi-sig-t" colspan="2">${esc(txtOr(offer.managerTitle, 'Private Sales Manager'))}</td>
-                <td></td>
+                <td class="gpi-sig-t">${esc(txtOr(offer.salesTitle, 'Account Sales Manager'))}</td>
+                <td class="gpi-sig-t">${esc(txtOr(offer.managerTitle, 'Private Sales Manager'))}</td>
                 <td class="gpi-sig-t">${esc(txtOr(offer.commercialTitle, 'Commercial manager'))}</td>
-                <td></td>
               </tr>
               <tr>
-                <td class="gpi-sig-n" colspan="3">${esc(String(offer.salesName || '').trim())}</td>
-                <td></td>
-                <td class="gpi-sig-n" colspan="2">${esc(txtOr(offer.managerName, 'Mostafa Al anany'))}</td>
-                <td></td>
-                <td class="gpi-sig-n">${esc(txtOr(offer.commercialName, 'Haitham Aly'))}</td>
-                <td></td>
+                <td class="gpi-sig-n">${arSpace(String(offer.salesName || '').trim())}</td>
+                <td class="gpi-sig-n">${arSpace(txtOr(offer.managerName, 'Mostafa Al anany'))}</td>
+                <td class="gpi-sig-n">${arSpace(txtOr(offer.commercialName, 'Haitham Aly'))}</td>
               </tr>
             </tbody>
           </table>

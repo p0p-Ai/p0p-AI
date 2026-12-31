@@ -2036,9 +2036,11 @@ a { color: var(--primary-text); }
   margin-bottom: 8px;
   white-space: nowrap;
 }
-.ece-doc .ar-sp {
-  display: inline-block;
-  width: 0.35em;
+.ece-doc .ar-txt {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: 'Times New Roman', 'Traditional Arabic', 'Segoe UI', serif;
+  word-spacing: 0.35em;
 }
 .ece-sig-name {
   font-size: 11pt;

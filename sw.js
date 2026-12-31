@@ -1,5 +1,5 @@
 /* p0p Service Worker — Offline App Shell + Vendor Caching */
-const CACHE_NAME = 'p0p-cache-v1.18.5';
+const CACHE_NAME = 'p0p-cache-v1.18.7';
 const APP_SHELL = [
   './',
   './index.html'
