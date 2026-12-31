@@ -373,7 +373,7 @@
 
     const arSpace = (v) => {
       const s = esc(v);
-      return /[\u0600-\u06FF]/.test(s) ? s.replace(/ +/g, '&nbsp;&nbsp;') : s;
+      return /[\u0600-\u06FF]/.test(s) ? s.replace(/ +/g, '<span class="ar-sp"></span>') : s;
     };
 
     const page1 = `
@@ -520,7 +520,7 @@
 
     const arSpace = (v) => {
       const s = esc(v);
-      return /[\u0600-\u06FF]/.test(s) ? s.replace(/ +/g, '&nbsp;&nbsp;') : s;
+      return /[\u0600-\u06FF]/.test(s) ? s.replace(/ +/g, '<span class="ar-sp"></span>') : s;
     };
 
     /* Page 1 — Information */
