@@ -1693,7 +1693,11 @@ a { color: var(--primary-text); }
   vertical-align: middle;
 }
 .gpi-doc .gpi-info-table .gpi-i-lbl { text-align: right; white-space: nowrap; }
-.gpi-doc .gpi-info-table .gpi-i-val { text-align: left; }
+.gpi-doc .gpi-info-table .gpi-i-val {
+  text-align: left;
+  unicode-bidi: plaintext;
+  word-spacing: 0.25em;
+}
 .gpi-doc .gpi-box {
   border-left: 2px solid #000000;
   border-right: 2px solid #000000;
@@ -1716,11 +1720,12 @@ a { color: var(--primary-text); }
   line-height: 1.45;
 }
 .gpi-doc .gpi-sig-table td {
-  padding: 1px 4px !important;
+  padding: 2px 6px !important;
   text-align: center;
-  line-height: 1.25;
+  line-height: 1.3;
   font-size: 10.5pt !important;
   font-weight: 400 !important;
+  white-space: nowrap;
 }
 .gpi-doc .gpi-sig-table td.gpi-sig-n { font-size: 10pt !important; }
 
@@ -1988,6 +1993,7 @@ a { color: var(--primary-text); }
   color: #16365c;
   font-size: 11pt;
   unicode-bidi: plaintext;
+  word-spacing: 0.25em;
 }
 
 .ece-letter {
@@ -2024,12 +2030,14 @@ a { color: var(--primary-text); }
   font-weight: 400;
   color: #16365c;
   margin-bottom: 8px;
+  white-space: nowrap;
 }
 .ece-sig-name {
   font-size: 11pt;
   color: #16365c;
   font-weight: 400;
   unicode-bidi: plaintext;
+  white-space: nowrap;
 }
 
 .ece-page1-bottom {

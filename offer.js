@@ -371,16 +371,21 @@
       sigs.push({ title: offer.commercialTitle || 'Commercial manager', name: offer.commercialName || '' });
     }
 
+    const arSpace = (v) => {
+      const s = esc(v);
+      return /[\u0600-\u06FF]/.test(s) ? s.replace(/ +/g, '&nbsp;&nbsp;') : s;
+    };
+
     const page1 = `
       <div class="ece-page">
         ${buildHeaderHTML('default')}
         <div class="ece-cover-title">Commercial Offer</div>
         <table class="ece-meta-table">
           <tbody>
-            <tr><td class="ece-lbl">TO:</td><td class="ece-val">${esc(offer.to)}</td></tr>
-            <tr><td class="ece-lbl">Attention:</td><td class="ece-val">${esc(offer.attention)}</td></tr>
+            <tr><td class="ece-lbl">TO:</td><td class="ece-val">${arSpace(offer.to)}</td></tr>
+            <tr><td class="ece-lbl">Attention:</td><td class="ece-val">${arSpace(offer.attention)}</td></tr>
             <tr><td class="ece-lbl">Date</td><td class="ece-val">${esc(dateStr)}</td></tr>
-            <tr><td class="ece-lbl">Subject</td><td class="ece-val">${esc(offer.subject)}</td></tr>
+            <tr><td class="ece-lbl">Subject</td><td class="ece-val">${arSpace(offer.subject)}</td></tr>
             <tr><td class="ece-lbl">Ref:</td><td class="ece-val">${esc(offer.ref)}</td></tr>
           </tbody>
         </table>
@@ -513,9 +518,14 @@
     `;
     const txtOr = (v, d) => String(v ?? '').trim() || d;
 
+    const arSpace = (v) => {
+      const s = esc(v);
+      return /[\u0600-\u06FF]/.test(s) ? s.replace(/ +/g, '&nbsp;&nbsp;') : s;
+    };
+
     /* Page 1 — Information */
     const infoRow = (label, val) => `
-            <tr><td class="gpi-i-lbl">${esc(label)}</td><td class="gpi-i-val" colspan="8">${esc(val || '')}</td></tr>`;
+            <tr><td class="gpi-i-lbl">${esc(label)}</td><td class="gpi-i-val" colspan="8">${arSpace(val || '')}</td></tr>`;
     const gpiCols = `
             <colgroup>
               <col style="width:11.96%"><col style="width:21.2%"><col style="width:8.32%"><col style="width:8.32%"><col style="width:8.32%"><col style="width:9.23%"><col style="width:9.23%"><col style="width:15.09%"><col style="width:8.33%">
@@ -539,23 +549,20 @@
           <div class="gpi-box-gap-2"></div>
           <div class="gpi-letter">${esc(offer.letter || company.letter || DEFAULT_COMPANY.letter)}</div>
           <div class="gpi-box-fill"></div>
-          <table class="gpi-sig-table">${gpiCols}
+          <table class="gpi-sig-table">
+            <colgroup>
+              <col style="width:36%"><col style="width:34%"><col style="width:30%">
+            </colgroup>
             <tbody>
               <tr>
-                <td class="gpi-sig-t" colspan="3">${esc(txtOr(offer.salesTitle, 'Account Sales Manager'))}</td>
-                <td></td>
-                <td class="gpi-sig-t" colspan="2">${esc(txtOr(offer.managerTitle, 'Private Sales Manager'))}</td>
-                <td></td>
+                <td class="gpi-sig-t">${esc(txtOr(offer.salesTitle, 'Account Sales Manager'))}</td>
+                <td class="gpi-sig-t">${esc(txtOr(offer.managerTitle, 'Private Sales Manager'))}</td>
                 <td class="gpi-sig-t">${esc(txtOr(offer.commercialTitle, 'Commercial manager'))}</td>
-                <td></td>
               </tr>
               <tr>
-                <td class="gpi-sig-n" colspan="3">${esc(String(offer.salesName || '').trim())}</td>
-                <td></td>
-                <td class="gpi-sig-n" colspan="2">${esc(txtOr(offer.managerName, 'Mostafa Al anany'))}</td>
-                <td></td>
+                <td class="gpi-sig-n">${esc(String(offer.salesName || '').trim())}</td>
+                <td class="gpi-sig-n">${esc(txtOr(offer.managerName, 'Mostafa Al anany'))}</td>
                 <td class="gpi-sig-n">${esc(txtOr(offer.commercialName, 'Haitham Aly'))}</td>
-                <td></td>
               </tr>
             </tbody>
           </table>
