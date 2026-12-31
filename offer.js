@@ -397,7 +397,7 @@
           ${sigs.map((s) => `
             <div class="ece-sig">
               <div class="ece-sig-title">${esc(s.title)}</div>
-              <div class="ece-sig-name">${esc(s.name)}</div>
+              <div class="ece-sig-name">${arSpace(s.name)}</div>
             </div>
           `).join('')}
         </div>
@@ -560,9 +560,9 @@
                 <td class="gpi-sig-t">${esc(txtOr(offer.commercialTitle, 'Commercial manager'))}</td>
               </tr>
               <tr>
-                <td class="gpi-sig-n">${esc(String(offer.salesName || '').trim())}</td>
-                <td class="gpi-sig-n">${esc(txtOr(offer.managerName, 'Mostafa Al anany'))}</td>
-                <td class="gpi-sig-n">${esc(txtOr(offer.commercialName, 'Haitham Aly'))}</td>
+                <td class="gpi-sig-n">${arSpace(String(offer.salesName || '').trim())}</td>
+                <td class="gpi-sig-n">${arSpace(txtOr(offer.managerName, 'Mostafa Al anany'))}</td>
+                <td class="gpi-sig-n">${arSpace(txtOr(offer.commercialName, 'Haitham Aly'))}</td>
               </tr>
             </tbody>
           </table>

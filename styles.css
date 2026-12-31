@@ -1727,7 +1727,11 @@ a { color: var(--primary-text); }
   font-weight: 400 !important;
   white-space: nowrap;
 }
-.gpi-doc .gpi-sig-table td.gpi-sig-n { font-size: 10pt !important; }
+.gpi-doc .gpi-sig-table td.gpi-sig-n {
+  font-size: 10pt !important;
+  unicode-bidi: plaintext;
+  word-spacing: 0.25em;
+}
 
 /* GPI page 2 — Price */
 .gpi-doc .gpi-price-table th,
