@@ -9276,10 +9276,11 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
           if (m) parsedVatRate = Number(m[1]);
           continue;
         }
-        if (/^(CR\.F-|SAF-)/i.test(joined) || /page\s+\d+\s+of\s+\d+/i.test(joined)) break;
+        if (/(CR\.F-|SAF-|issue\s*date|rev\s*no\.?|rev\.\s*\d|page\s+\d+\s+of\s+\d+)/i.test(joined)) break;
         const size = String(row[1] ?? '').trim();
         const desc = String(row[2] ?? '').trim();
         if (!size && !desc) continue;
+        if (/(CR\.F-|SAF-)/i.test(size)) continue;
         const voltage = String(row[3] ?? '').trim();
         const unit = String(row[4] ?? '').trim() || 'Mt';
         const qty = Number(String(row[5] ?? '0').replace(/,/g, '')) || 0;
@@ -9287,21 +9288,67 @@ window.P0P.OFFER_BANNER = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlUAAAB
         const listPriceRaw = row[8];
         const targetRaw = row[10];
         const discRaw = row[11];
-        const hasList = listPriceRaw !== '' && listPriceRaw !== null && listPriceRaw !== undefined && Number.isFinite(Number(listPriceRaw));
+        const hasList = listPriceRaw !== '' && listPriceRaw !== null && listPriceRaw !== undefined && Number.isFinite(Number(listPriceRaw)) && Number(listPriceRaw) > 0;
         const hasDisc = discRaw !== '' && discRaw !== null && discRaw !== undefined && Number.isFinite(Number(discRaw));
         const hasTarget = targetRaw !== '' && targetRaw !== null && targetRaw !== undefined && Number.isFinite(Number(targetRaw));
         const upVal = Number.isFinite(unitPrice) ? unitPrice : 0;
-        items.push({
+        if (!desc && qty === 0 && upVal === 0 && !/\d+\s*[xX×]\s*\d+/.test(size)) continue;
+
+        const normKey = (v) => String(v || '').toLowerCase().replace(/[\s\-_/]+/g, '').trim();
+        const nSize = normKey(size);
+        const nDesc = normKey(desc);
+        const nVolt = normKey(voltage);
+
+        let resolvedListPrice = hasList ? Number(listPriceRaw) : upVal;
+        let resolvedDiscount = hasDisc ? Number(discRaw) : 0;
+        let resolvedHkBasePrice = '';
+
+        // Match against Haya Karima list first, then main price catalog to recover original percentage
+        const hkMatch =
+          HK_ITEMS.find((m) => normKey(m.size) === nSize && normKey(m.voltage) === nVolt && normKey(m.description) === nDesc) ||
+          (nVolt ? HK_ITEMS.find((m) => normKey(m.size) === nSize && normKey(m.voltage) === nVolt) : null);
+
+        if (hkMatch && (!hasList || !hasDisc)) {
+          resolvedHkBasePrice = hkMatch.basePrice;
+          if (!hasList) resolvedListPrice = hkListPrice(hkMatch.basePrice);
+          if (!hasDisc && hkMatch.basePrice > 0 && upVal > 0) {
+            resolvedDiscount = Number((((upVal / hkMatch.basePrice) - 1) * 100).toFixed(2));
+          }
+        } else if (!hasList || !hasDisc) {
+          const validCat = catalog.filter((m) => m && m.price !== null && m.price !== undefined && Number(m.price) > 0);
+          const catMatch =
+            validCat.find((m) => normKey(m.size) === nSize && normKey(m.voltage) === nVolt && normKey(m.description) === nDesc) ||
+            validCat.find((m) => normKey(m.size) === nSize && normKey(m.description) === nDesc) ||
+            (nVolt ? validCat.find((m) => normKey(m.size) === nSize && normKey(m.voltage) === nVolt) : null);
+
+          if (catMatch) {
+            const catPrice = Number(catMatch.price);
+            if (!hasList) resolvedListPrice = catPrice;
+            if (!hasDisc && resolvedListPrice > 0 && upVal > 0) {
+              resolvedDiscount = imported.discountMode === 'markup'
+                ? Number((((upVal / resolvedListPrice) - 1) * 100).toFixed(2))
+                : Number(((1 - (upVal / resolvedListPrice)) * 100).toFixed(2));
+            }
+          } else if (hasList && !hasDisc && resolvedListPrice > 0 && upVal > 0) {
+            resolvedDiscount = imported.discountMode === 'markup'
+              ? Number((((upVal / resolvedListPrice) - 1) * 100).toFixed(2))
+              : Number(((1 - (upVal / resolvedListPrice)) * 100).toFixed(2));
+          }
+        }
+
+        const newItem = {
           size,
           description: desc,
           voltage,
           unit,
           qty,
-          listPrice: hasList ? Number(listPriceRaw) : upVal,
-          discount: hasDisc ? Number(discRaw) : 0,
+          listPrice: resolvedListPrice,
+          discount: resolvedDiscount,
           targetPrice: hasTarget ? Number(targetRaw) : '',
           manualUnitPrice: upVal
-        });
+        };
+        if (resolvedHkBasePrice !== '') newItem.hkBasePrice = resolvedHkBasePrice;
+        items.push(newItem);
       }
       imported.vatEnabled = foundVatRow;
       imported.vatRate = parsedVatRate;
